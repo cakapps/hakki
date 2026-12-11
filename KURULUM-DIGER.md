@@ -54,7 +54,7 @@ Google'ın [duyurusuna](https://developers.googleblog.com/an-important-update-tr
 Uzantı olarak (`gemini-extension.json`; `skills/` kendiliğinden gelir):
 
 ```bash
-gemini extensions install https://github.com/ckamilk/hakki
+gemini extensions install https://github.com/cakapps/hakki
 ```
 
 Uzantı `agents/` klasörünü de alt ajan olarak yüklemeye çalışır (belgede önizleme özelliği). O dosyalar Claude için yazıldı; yüklenmeyebilir, denenmedi.
