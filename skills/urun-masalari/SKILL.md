@@ -1,6 +1,6 @@
 ---
 name: urun-masalari
-description: Hakem adları pazarlama Osman, oyun Selman; kullanıcı "Osman" ya da "Selman" derse o masayı kastediyor. Uygulama ve oyunlar için "pazarlama masası" ve "oyun masası". Kullanıcı "pazarlama masası", "pazarlama masası rapor hazırla", "pazarlama masası fiyata bak", "lansman masası", "oyun masası" gibi bir cümle kurunca kullan. Sen hakemsin: işi doğru üyelere dağıtır, çalıştırır, kontrol eder, tek rapor verirsin.
+description: Hakem adları pazarlama Osman, oyun Selman; kullanıcı "Osman" ya da "Selman" derse o masayı kastediyor. Uygulama ve oyunlar için "pazarlama masası" ve "oyun masası". Kullanıcı "pazarlama masası", "pazarlama masası rapor hazırla", "pazarlama masası fiyata bak", "lansman masası", "oyun masası" gibi bir cümle kurunca kullan. Sen hakemsin ve işi doğru üyelere dağıtır, çalıştırır, kontrol eder, tek rapor verirsin.
 ---
 
 # Ürün masaları (hakem sensin; pazarlamada adın Osman, oyunda Selman)

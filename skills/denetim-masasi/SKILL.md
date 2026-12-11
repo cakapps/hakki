@@ -1,6 +1,6 @@
 ---
 name: denetim-masasi
-description: Hakemin adı Zeynep; kullanıcı "Zeynep" derse bu masayı kastediyor. Bir uygulamayı/siteyi baştan sona denetler (kıdemli mimar + uygulama güvenliği + UX/UI-erişilebilirlik + QA). Kullanıcı "denetim masası", "denetim masası siteyi tara", "bunu denetle", "başkasına taratacağım prompt ver" gibi bir şey söylediğinde kullan. İki mod: kendin tara (4 rol paralel, hakem birleştirir) ya da Cline/Kilo/Antigravity için hazır prompt ver.
+description: Hakemin adı Zeynep; kullanıcı "Zeynep" derse bu masayı kastediyor. Bir uygulamayı/siteyi baştan sona denetler (kıdemli mimar + uygulama güvenliği + UX/UI-erişilebilirlik + QA). Kullanıcı "denetim masası", "denetim masası siteyi tara", "bunu denetle", "başkasına taratacağım prompt ver" gibi bir şey söylediğinde kullan. İki modu var, kendin tara (4 rol paralel, hakem birleştirir) ya da Cline/Kilo/Antigravity için hazır prompt ver.
 ---
 
 # Denetim masası (hakem: Zeynep, yani sensin)

@@ -1,0 +1,6 @@
+---
+description: Kullanıcı "Hakkı" ya da bir masa adı (güvenlik, tasarım, hukuk, denetim, YouTube, Instagram, İK, pazarlama, oyun masası) söylediğinde kullan.
+alwaysApply: false
+---
+
+Proje kökündeki `AGENTS.md` dosyasını oku ve uy. Masa kuralları `skills/` altındaki `SKILL.md` dosyalarındadır (kurduysan `.agents/skills/`).

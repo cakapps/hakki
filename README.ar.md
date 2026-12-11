@@ -77,6 +77,10 @@ cp -n sablonlar/repo-kayit.md ~/.claude/skills/repo-masasi/kayit.md; cp -n sablo
 - تعتمد بعض القواعد على أدوات الجلسات في تطبيق Claude لسطح المكتب (`list_sessions`, `send_message`).
 - يحمّل `masalar.html` و`ofis.html` الخطوط من Google Fonts (SIL OFL). للعمل دون اتصال احذف سطر `<link>`، فتتولى خطوط النظام المهمة.
 
+## الاستخدام في أدوات أخرى
+
+توجد ملفات دخول قصيرة لكل من Codex وCursor وAntigravity وGemini CLI وChatGPT. قواعد المكاتب تنتقل معها، أما إرسال العمل إلى جلسات أخرى فلا يعمل إلا في Claude Code. لم يُجرَّب سوى Antigravity، وبتجربة تخطيط واحدة. التثبيت والحدود (بالتركية): [KURULUM-DIGER.md](KURULUM-DIGER.md).
+
 ## الخصوصية والبيانات
 
 - **لا يصلنا شيء.** ليس لدى Hakkı خادم ولا قياس عن بعد ولا تحليلات؛ إنه ملفات على حاسوبك. في هذا المستودع أمران يتصلان بالخارج: فتح `masalar.html` أو `ofis.html` يحمّل الخطوط من Google Fonts، و`ucretsiz` يعمل كما هو موضح أدناه. أما أدوات الأطراف الثالثة التي تثبتها، وما يفعله Claude نيابةً عنك (البحث في الويب، `git push`، الخدمات المتصلة)، فتخضع لشروطها الخاصة.

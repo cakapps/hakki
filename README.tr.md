@@ -69,6 +69,10 @@ Sonra metinlerdeki `<kök>` (projelerinin klasörü) ve `<proje>` (tek proje) ye
 - Bazı kurallar Claude masaüstü uygulamasının oturum araçlarına (`list_sessions`, `send_message`) dayanır.
 - `masalar.html` ve `ofis.html` yazı tiplerini Google Fonts'tan yükler (SIL OFL). İnternetsiz kullanacaksan `<link>` satırını sil, sistem fontu devreye girer.
 
+## Diğer araçlarda kullanım
+
+Codex, Cursor, Antigravity, Gemini CLI ve ChatGPT için kısa giriş dosyaları var. Masa kuralları oralara da taşınır; başka oturuma iş yollamak yalnız Claude Code'da çalışır. Denenen tek araç Antigravity, o da tek bir planlama denemesiyle. Kurulum ve sınırlar: [KURULUM-DIGER.md](KURULUM-DIGER.md).
+
 ## Gizlilik ve veri
 
 - **Bize veri gelmez.** Hakkı'nın sunucusu, telemetrisi, analitiği yok; bilgisayarında duran dosyalardan ibaret. Depoda dışarıya uzanan iki şey var: `masalar.html` ve `ofis.html` açılınca yazı tiplerini Google Fonts'tan yükler, `ucretsiz` de aşağıda anlatıldığı gibi çalışır. Kurduğun üçüncü taraf araçlar ve Claude'un senin için yaptıkları (web araması, `git push`, bağladığın servisler) kendi şartlarına tabidir.

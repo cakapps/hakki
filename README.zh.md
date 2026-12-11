@@ -71,6 +71,10 @@ cp -n sablonlar/repo-kayit.md ~/.claude/skills/repo-masasi/kayit.md; cp -n sablo
 - 部分规则依赖 Claude 桌面应用的会话工具（`list_sessions`, `send_message`）。
 - `masalar.html` 和 `ofis.html` 从 Google Fonts 加载字体（SIL OFL）。想离线使用就删掉 `<link>` 那一行，系统字体会接手。
 
+## 在其他工具中使用
+
+为 Codex、Cursor、Antigravity、Gemini CLI 和 ChatGPT 准备了简短的入口文件。工作台规则可以带过去；向其他会话派活只有 Claude Code 支持。目前只试过 Antigravity，且只做了一次规划测试。安装方法与限制（土耳其语）：[KURULUM-DIGER.md](KURULUM-DIGER.md)。
+
 ## 隐私与数据
 
 - **我们收不到任何数据。** Hakkı 没有服务器、没有遥测、没有分析统计，只是你电脑上的一些文件。本仓库中有两处会向外访问：打开 `masalar.html` 或 `ofis.html` 时会从 Google Fonts 加载字体；`ucretsiz` 的工作方式见下文。你安装的第三方工具，以及 Claude 替你做的事（网页搜索、`git push`、已连接的服务），适用它们各自的条款。

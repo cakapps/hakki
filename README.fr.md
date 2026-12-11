@@ -71,6 +71,10 @@ Remplacez ensuite les repères `<kök>` (votre dossier de projets) et `<proje>` 
 - Certaines règles dépendent des outils de session de l'application de bureau Claude (`list_sessions`, `send_message`).
 - `masalar.html` et `ofis.html` chargent des polices depuis Google Fonts (SIL OFL). Supprimez la ligne `<link>` pour travailler hors ligne ; les polices système prennent le relais.
 
+## Utilisation dans d'autres outils
+
+De courts fichiers d'entrée existent pour Codex, Cursor, Antigravity, Gemini CLI et ChatGPT. Les règles des bureaux suivent ; envoyer du travail à d'autres sessions ne fonctionne que dans Claude Code. Seul Antigravity a été essayé, avec un unique test de planification. Installation et limites (en turc) : [KURULUM-DIGER.md](KURULUM-DIGER.md).
+
 ## Confidentialité et données
 
 - **Rien ne nous parvient.** Hakkı n'a ni serveur, ni télémétrie, ni mesure d'audience ; ce sont des fichiers sur votre ordinateur. Deux éléments de ce dépôt sortent vers l'extérieur : l'ouverture de `masalar.html` ou `ofis.html` charge des polices depuis Google Fonts, et `ucretsiz` fonctionne comme décrit ci-dessous. Les outils tiers que vous installez et ce que Claude fait pour vous (recherche web, `git push`, services connectés) relèvent de leurs propres conditions.

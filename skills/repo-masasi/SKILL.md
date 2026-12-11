@@ -1,6 +1,6 @@
 ---
 name: repo-masasi
-description: Hakemin adı Rasim; kullanıcı "Rasim" derse bu masayı kastediyor. Hakkı'nın ve masaların istediği harici repoları kayda göre süzer: tekrar mı, lisansı uygun mu, güvenli mi, işe yarar mı. Karar kutusu: kurulu, kenarda, bekleyen, elenen, güvenlik red. Kullanıcı "İK masası", "ik", "repo masası" (eski ad), "bu repoyu alalım mı", "kayda bak", "kur" dediğinde kullan.
+description: Hakemin adı Rasim; kullanıcı "Rasim" derse bu masayı kastediyor. Hakkı'nın ve masaların istediği harici repoları kayda göre süzer - tekrar mı, lisansı uygun mu, güvenli mi, işe yarar mı. Karar kutuları kurulu, kenarda, bekleyen, elenen ve güvenlik red. Kullanıcı "İK masası", "ik", "repo masası" (eski ad), "bu repoyu alalım mı", "kayda bak", "kur" dediğinde kullan.
 ---
 
 # İK masası (repo masası; hakem: Rasim, yani sensin)

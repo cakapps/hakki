@@ -1,0 +1,6 @@
+{
+  "name": "hakki",
+  "version": "0.1.0",
+  "description": "Hakkı: CEO and desks setup (Turkish). Skills are loaded from skills/.",
+  "contextFileName": "AGENTS.md"
+}
