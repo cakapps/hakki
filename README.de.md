@@ -148,3 +148,7 @@ skills/hakki/sayfalar/
 ## Lizenz
 
 MIT, siehe [LICENSE](LICENSE).
+
+## Kontakt
+
+Fragen und Rückmeldungen: [info@cakapps.com](mailto:info@cakapps.com) · GitHub Issues

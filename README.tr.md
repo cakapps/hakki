@@ -146,3 +146,7 @@ skills/hakki/sayfalar/
 ## Lisans
 
 MIT, bkz. [LICENSE](LICENSE).
+
+## İletişim
+
+Soru ve geri bildirim: [info@cakapps.com](mailto:info@cakapps.com) · GitHub Issues

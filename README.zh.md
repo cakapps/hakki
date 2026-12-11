@@ -148,3 +148,7 @@ skills/hakki/sayfalar/
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。
+
+## 联系方式
+
+问题和反馈: [info@cakapps.com](mailto:info@cakapps.com) · GitHub Issues

@@ -156,3 +156,7 @@ skills/hakki/sayfalar/
 MIT، انظر [LICENSE](LICENSE).
 
 </div>
+
+## التواصل
+
+للأسئلة والملاحظات: [info@cakapps.com](mailto:info@cakapps.com) · GitHub Issues
