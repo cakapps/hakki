@@ -1,6 +1,6 @@
 # Yayın öncesi kontrol listesi
 
-Fikir: shiplaunchpad/launchpad README'sindeki başlıklar; maddeler yeniden yazıldı, eklenti kurulmadı.
+Fikir: shiplaunchpad/launchpad README'sindeki başlıklar; maddeler yeniden yazıldı, metin kopyalanmadı (o paket tescillidir), eklenti kurulmadı.
 
 Kullanım: "yayına hazır mı", "yayın öncesi", lansman işlerinde her maddeyi projeye uyan kadarıyla geç; "var / yok / uygulanmaz / kullanıcıda" + kanıt (dosya:satır ya da komut çıktısı). Kanıt yoksa "[DOĞRULANACAK]". Salt okunur: düzeltme ve panel işlemi ayrıca onay ister, mağaza yüklemesi her zaman kullanıcıda.
 

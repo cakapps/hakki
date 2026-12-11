@@ -1,3 +1,11 @@
+> **UYARI: Bu dosya Claude'a sormadan merge ve push izni verir.**
+> Yalnız kendi deponuzda, geri alınabilir işlerde ve ne yaptığınızı bilerek kullanın.
+> DUR listesini silmeyin. Emin değilseniz bu bölümü atlayın.
+>
+> **WARNING: This section lets Claude merge and push without asking you.**
+> Use it only on your own repository, for reversible work, and only if you understand what it does.
+> Do not delete the stop list ("DUR"). If you are not sure, skip this section.
+
 # "Canlıya al" (tek komut, her projede aynı)
 <!-- İSTEĞE BAĞLI. Bu bölümü ~/.claude/CLAUDE.md dosyana ancak ne verdiğini okuyup kabul ediyorsan ekle. -->
 Kullanıcı "canlıya al" (ya da "yayınla", "merge et ve pushla") derse bu, o projedeki hazır işi tek seferde bitirme izni demektir; "bekleyeyim mi, merge edeyim mi, push edeyim mi" diye ayrı ayrı sorma. Sırayla:
