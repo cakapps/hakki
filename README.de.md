@@ -71,6 +71,25 @@ Ersetze dann die Platzhalter `<kök>` (dein Projektordner) und `<proje>` (ein Pr
 - Einige Regeln setzen die Sitzungswerkzeuge der Claude-Desktop-App voraus (`list_sessions`, `send_message`).
 - `masalar.html` und `ofis.html` laden Schriften von Google Fonts (SIL OFL). Für den Offline-Betrieb die `<link>`-Zeile löschen; dann greifen die Systemschriften.
 
+## Datenschutz und Daten
+
+- **Bei uns kommt nichts an.** Hakkı hat keinen Server, keine Telemetrie und keine Analyse; es sind Dateien auf deinem Rechner. Zwei Dinge in diesem Repository greifen nach außen: Beim Öffnen von `masalar.html` oder `ofis.html` werden Schriften von Google Fonts geladen, und `ucretsiz` arbeitet wie unten beschrieben. Für Werkzeuge von Dritten, die du installierst, und für das, was Claude für dich tut (Websuche, `git push`, verbundene Dienste), gelten deren eigene Bedingungen.
+- **Was du tippst, geht an deinen KI-Anbieter.** Deine Nachrichten und die Dateien, die Claude liest, werden an den Anbieter deines Kontos gesendet (bei Claude: Anthropic) und unterliegen seinen Bedingungen.
+- **`ucretsiz` ist freiwillig.** Das Skript verbindet sich nur mit einem Router auf deinem eigenen Rechner (`127.0.0.1`), und dieser leitet den Text an externe kostenlose Modelldienste weiter. Gib ihm keine Passwörter, Schlüssel oder personenbezogenen Daten. Es lehnt Dateinamen ab, die nach Geheimnisdateien aussehen, prüft aber den Inhalt nicht. Ist es installiert, können die Tische ihm von sich aus Textarbeit schicken.
+- **Deine Protokolle bleiben auf deiner Platte.** `kayit.md`, `zevk.md` und `karne.md` sind lokale Dateien; liest Claude sie, geht ihr Inhalt wie alles andere an deinen Anbieter. Wenn du `~/.claude` in git führst, ergänze die `.gitignore` um:
+
+```gitignore
+kayit.md
+zevk.md
+karne.md
+.son-tarama
+skills/hakki/oneriler/
+skills/hakki/denetim/
+skills/hakki/sayfalar/
+```
+
+`duzeltmeler.py` liest deinen Sitzungsverlauf auf deinem Rechner und sendet selbst nichts; es schreibt nur den Zeitpunkt des letzten Durchlaufs in `.son-tarama`. Führt Hakkı es aber in einer Sitzung aus, wird die Ausgabe Teil des Gesprächs und geht damit an deinen Anbieter.
+
 ## Lizenz
 
 MIT, siehe [LICENSE](LICENSE).

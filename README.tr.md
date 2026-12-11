@@ -69,6 +69,25 @@ Sonra metinlerdeki `<kök>` (projelerinin klasörü) ve `<proje>` (tek proje) ye
 - Bazı kurallar Claude masaüstü uygulamasının oturum araçlarına (`list_sessions`, `send_message`) dayanır.
 - `masalar.html` ve `ofis.html` yazı tiplerini Google Fonts'tan yükler (SIL OFL). İnternetsiz kullanacaksan `<link>` satırını sil, sistem fontu devreye girer.
 
+## Gizlilik ve veri
+
+- **Bize veri gelmez.** Hakkı'nın sunucusu, telemetrisi, analitiği yok; bilgisayarında duran dosyalardan ibaret. Depoda dışarıya uzanan iki şey var: `masalar.html` ve `ofis.html` açılınca yazı tiplerini Google Fonts'tan yükler, `ucretsiz` de aşağıda anlatıldığı gibi çalışır. Kurduğun üçüncü taraf araçlar ve Claude'un senin için yaptıkları (web araması, `git push`, bağladığın servisler) kendi şartlarına tabidir.
+- **Yazdıkların yapay zekâ sağlayıcına gider.** Mesajların ve Claude'un okuduğu dosyalar, kullandığın hesabın sağlayıcısına (Claude kullanıyorsan Anthropic) gönderilir ve onun şartlarına tabidir.
+- **`ucretsiz` isteğe bağlı.** Betik yalnız kendi bilgisayarındaki yönlendiriciye (`127.0.0.1`) bağlanır, yönlendirici de metni dışarıdaki ücretsiz model servislerine iletir. Ona şifre, anahtar ya da kişisel veri verme. Sır dosyasına benzeyen dosya adlarını reddeder ama içeriği incelemez. Kurduysan masalar angarya metin işini kendiliğinden ona gönderebilir.
+- **Kayıtlar diskinde durur.** `kayit.md`, `zevk.md` ve `karne.md` yerel dosyalardır. Claude bunları okuduğunda içerikleri her şey gibi sağlayıcına gider. `~/.claude` klasörünü git'te tutuyorsan `.gitignore` dosyasına şunları ekle:
+
+```gitignore
+kayit.md
+zevk.md
+karne.md
+.son-tarama
+skills/hakki/oneriler/
+skills/hakki/denetim/
+skills/hakki/sayfalar/
+```
+
+`duzeltmeler.py` oturum geçmişini bilgisayarında okur ve kendisi hiçbir yere bir şey göndermez; yalnız son taramanın zamanını `.son-tarama` dosyasına yazar. Ama Hakkı onu bir oturumda çalıştırırsa çıktısı konuşmaya girer, yani sağlayıcına gider.
+
 ## Lisans
 
 MIT, bkz. [LICENSE](LICENSE).

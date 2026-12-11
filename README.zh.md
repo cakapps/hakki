@@ -71,6 +71,25 @@ cp -n sablonlar/repo-kayit.md ~/.claude/skills/repo-masasi/kayit.md; cp -n sablo
 - 部分规则依赖 Claude 桌面应用的会话工具（`list_sessions`, `send_message`）。
 - `masalar.html` 和 `ofis.html` 从 Google Fonts 加载字体（SIL OFL）。想离线使用就删掉 `<link>` 那一行，系统字体会接手。
 
+## 隐私与数据
+
+- **我们收不到任何数据。** Hakkı 没有服务器、没有遥测、没有分析统计，只是你电脑上的一些文件。本仓库中有两处会向外访问：打开 `masalar.html` 或 `ofis.html` 时会从 Google Fonts 加载字体；`ucretsiz` 的工作方式见下文。你安装的第三方工具，以及 Claude 替你做的事（网页搜索、`git push`、已连接的服务），适用它们各自的条款。
+- **你输入的内容会发给你的 AI 提供商。** 你的消息和 Claude 读取的文件会发送给你所用账户的提供商（用 Claude 就是 Anthropic），并受其条款约束。
+- **`ucretsiz` 是可选的。** 脚本只连接你本机上的路由器（`127.0.0.1`），再由路由器把文本转发给外部的免费模型服务。不要把密码、密钥或个人数据交给它。它会拒绝看起来像机密文件的文件名，但不检查内容。一旦安装，各工作台可能会自行把文字杂活发给它。
+- **记录保存在你的磁盘上。** `kayit.md`、`zevk.md` 和 `karne.md` 是本地文件；当 Claude 读取它们时，内容和其他东西一样会发给你的提供商。如果你用 git 管理 `~/.claude`，请在其 `.gitignore` 中加入：
+
+```gitignore
+kayit.md
+zevk.md
+karne.md
+.son-tarama
+skills/hakki/oneriler/
+skills/hakki/denetim/
+skills/hakki/sayfalar/
+```
+
+`duzeltmeler.py` 在你的电脑上读取会话历史，脚本本身不发送任何内容，只把上次扫描时间写入 `.son-tarama`。但当 Hakkı 在会话里运行它时，输出会进入对话，也就会发给你的提供商。
+
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。

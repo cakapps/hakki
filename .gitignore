@@ -4,3 +4,9 @@ __pycache__/
 *.env
 TEMIZLIK-RAPORU.md
 .omc/
+skills/**/kayit.md
+skills/**/zevk.md
+skills/**/karne.md
+skills/hakki/oneriler/
+skills/hakki/denetim/
+skills/hakki/sayfalar/

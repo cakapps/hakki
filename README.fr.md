@@ -71,6 +71,25 @@ Remplacez ensuite les repères `<kök>` (votre dossier de projets) et `<proje>` 
 - Certaines règles dépendent des outils de session de l'application de bureau Claude (`list_sessions`, `send_message`).
 - `masalar.html` et `ofis.html` chargent des polices depuis Google Fonts (SIL OFL). Supprimez la ligne `<link>` pour travailler hors ligne ; les polices système prennent le relais.
 
+## Confidentialité et données
+
+- **Rien ne nous parvient.** Hakkı n'a ni serveur, ni télémétrie, ni mesure d'audience ; ce sont des fichiers sur votre ordinateur. Deux éléments de ce dépôt sortent vers l'extérieur : l'ouverture de `masalar.html` ou `ofis.html` charge des polices depuis Google Fonts, et `ucretsiz` fonctionne comme décrit ci-dessous. Les outils tiers que vous installez et ce que Claude fait pour vous (recherche web, `git push`, services connectés) relèvent de leurs propres conditions.
+- **Ce que vous écrivez va chez votre fournisseur d'IA.** Vos messages et les fichiers lus par Claude sont envoyés au fournisseur du compte que vous utilisez (Anthropic si vous utilisez Claude) et relèvent de ses conditions.
+- **`ucretsiz` est facultatif.** Le script se connecte uniquement à un routeur sur votre propre ordinateur (`127.0.0.1`), qui transmet le texte à des services externes de modèles gratuits. Ne lui confiez ni mots de passe, ni clés, ni données personnelles. Il refuse les noms de fichiers qui ressemblent à des fichiers secrets, mais n'examine pas le contenu. Une fois installé, les bureaux peuvent lui envoyer des corvées de texte d'eux-mêmes.
+- **Vos journaux restent sur votre disque.** `kayit.md`, `zevk.md` et `karne.md` sont des fichiers locaux ; quand Claude les lit, leur contenu part chez votre fournisseur comme le reste. Si vous versionnez `~/.claude` avec git, ajoutez ceci à son `.gitignore` :
+
+```gitignore
+kayit.md
+zevk.md
+karne.md
+.son-tarama
+skills/hakki/oneriler/
+skills/hakki/denetim/
+skills/hakki/sayfalar/
+```
+
+`duzeltmeler.py` lit votre historique de sessions sur votre ordinateur et n'envoie rien lui-même ; il écrit seulement l'heure du dernier passage dans `.son-tarama`. Mais quand Hakkı l'exécute dans une session, sa sortie entre dans la conversation et part donc chez votre fournisseur.
+
 ## Licence
 
 MIT, voir [LICENSE](LICENSE).
