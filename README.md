@@ -1,21 +1,42 @@
+[English](README.md) · [Türkçe](README.tr.md) · [中文](README.zh.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [العربية](README.ar.md)
+
+> Machine-translated, not reviewed.
+
 # Hakkı
 
-Claude Code için "CEO + masalar" düzeni: işi bir kez söylersin, Hakkı hangi masanın, hangi oturumun ve hangi ajanın çalışacağına karar verir, sonucu denetler, tek rapor verir.
+**Jarvis is a story. Hakkı is real.** No suit, no hologram, no velvet voice: a "CEO and desks" setup for Claude Code that runs on plain text files.
 
-## Neler var
+You state a job once. Hakkı decides which desk, which session and which agent will work on it, checks the result and gives you one report.
 
-| Klasör | İçerik |
+## Careful with tokens
+
+Saving tokens is Hakkı's home turf. These rules are written into its skill:
+
+- Project sessions run on a cheaper model.
+- Only one session works at a time.
+- Grunt text work goes to free models (`ucretsiz`).
+- Long histories are shortened with `/compact`.
+- A session gets a short message with a single job.
+- Results are verified with one cheap command.
+
+**Why not voice?** Voice assistants turn your speech into text and carry the conversation context along, and all of that costs tokens. Here you type the job instead: one short sentence, no voice layer. We have not measured the difference, so you get no percentage from us.
+
+## What is inside
+
+The skill files, agents and pages are written in Turkish. Only the READMEs are translated.
+
+| Folder | Contents |
 |---|---|
-| `skills/hakki/` | CEO skill'i, ortak "takılınca" sırası, `duzeltmeler.py` (senin yazdığın mesajları oturum dökümlerinden toplar; model ve ağ kullanmaz) |
-| `skills/*-masasi/`, `skills/urun-masalari/` | Masalar: güvenlik, tasarım, hukuk, denetim, YouTube, Instagram, İK/repo, pazarlama ve oyun |
-| `agents/` | Kaynak doğrulayıcı, kullanıcı test uzmanı, video yapımcısı ve eleştirmeni, içerik yazarı, stil danışmanı, Kamil |
-| `sablonlar/` | Boş kayıt, zevk, karne, kadro, repo kaydı; denetim standartları; "Canlıya al" kuralı örneği |
-| `sayfalar/` | Yerel HTML ofis sayfaları (örnek veriyle) |
-| `araclar/ucretsiz` | Angarya metin işini yerel bir yönlendirici üzerinden ücretsiz modele gönderen küçük betik |
+| `skills/hakki/` | The CEO skill, the shared "when stuck" routine, `duzeltmeler.py` (collects your own messages from session transcripts; no model, no network) |
+| `skills/*-masasi/`, `skills/urun-masalari/` | Desks: security, design, legal, audit, YouTube, Instagram, hiring and repos, marketing and games |
+| `agents/` | Source checker, user tester, video producer and critic, content writer, style advisor, Kamil |
+| `sablonlar/` | Empty logs and scorecards, audit standards, an example "ship it" rule |
+| `sayfalar/` | Local HTML office pages with sample data |
+| `araclar/ucretsiz` | A small script that sends grunt text work to free models through a local router |
 
-Öne çıkan kurallar: oturumlara tek tek iş verme, tasarruf kuralları, arşivden ajan çağırma ve pasife alma, "denetleyen üretmez" komisyon düzeni, DUR listesi, takılınca sırası.
+Rules worth stealing: hiring agents from your own archive and retiring them, "the checker does not produce", a stop list for actions that cannot be undone, and a fixed order for getting unstuck.
 
-## Kurulum
+## Install
 
 ```bash
 cp -Rn skills/* ~/.claude/skills/
@@ -37,21 +58,19 @@ mkdir -p ~/.claude/skills/hakki/denetim ~/.claude/skills/hakki/oneriler && cp -n
 cp -n sablonlar/repo-kayit.md ~/.claude/skills/repo-masasi/kayit.md; cp -n sablonlar/kadro.md ~/.claude/skills/repo-masasi/
 ```
 
-İsteğe bağlı: `araclar/ucretsiz` dosyasını `~/.local/bin/` altına koy. Yerel bir [OmniRoute](KAYNAKLAR.md) sunucusu ve `~/.config/ucretsiz.env` içinde anahtar ister.
+Optional: put `araclar/ucretsiz` in `~/.local/bin/`. It needs a local [OmniRoute](KAYNAKLAR.md) server and a key in `~/.config/ucretsiz.env`.
 
-Sonra metinlerdeki `<kök>` ve `<proje>` yer tutucularını kendi klasörlerinle değiştir.
+Then replace the `<kök>` (your projects folder) and `<proje>` (one project) placeholders with your own paths.
 
-## Dikkat
+## Read before you use it
 
-- `sablonlar/CLAUDE.md.ornek` oturumlara **sormadan merge ve push** izni verebilir. Okumadan ekleme.
-- `duzeltmeler.py` bilgisayarındaki tüm Claude Code oturum dökümlerini okur; çıktısını dışarı gönderme.
-- Hukuk masası hukuki tavsiye vermez.
-- Üçüncü taraf skill, ajan ve araçlar bu depoda yoktur; adları ve lisansları [KAYNAKLAR.md](KAYNAKLAR.md) içinde. Kuruluysa Hakkı onları da kullanır, değilse o satırı atlar.
-- Bazı kurallar masaüstü uygulamasının oturum araçlarına (`list_sessions`, `send_message`) dayanır.
-- `masalar.html` ve `ofis.html` yazı tiplerini Google Fonts'tan yükler (SIL OFL); internetsiz kullanımda ya da istemiyorsan `<link>` satırını sil, sistem fontu devreye girer.
+- `sablonlar/CLAUDE.md.ornek` can let sessions **merge and push without asking**. Do not add it unread.
+- `duzeltmeler.py` reads every Claude Code session transcript on your computer. Do not send its output anywhere.
+- The legal desk does not give legal advice.
+- Third-party skills, agents and tools are not in this repository; see [KAYNAKLAR.md](KAYNAKLAR.md). Hakkı uses them if you have them installed and skips them if you do not.
+- Some rules depend on the session tools of the Claude desktop app (`list_sessions`, `send_message`).
+- `masalar.html` and `ofis.html` load fonts from Google Fonts (SIL OFL). Delete the `<link>` line to work offline; system fonts take over.
 
-## English
+## License
 
-Hakkı is a "CEO and desks" setup for Claude Code, written in Turkish. You state a job once; a main-session skill picks the desk (security, design, legal, audit, YouTube, Instagram, tooling, marketing/game), hands work to sessions one at a time, "hires" agents from your own archive, checks the results and reports once. Third-party skills and agents are not included; see `KAYNAKLAR.md`. Review `sablonlar/CLAUDE.md.ornek` before using it, since it can grant unattended merge and push.
-
-License: MIT (see `LICENSE`).
+MIT, see [LICENSE](LICENSE).
