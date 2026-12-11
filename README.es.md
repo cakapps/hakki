@@ -21,6 +21,57 @@ Ahorrar tokens es el terreno de Hakkı. Estas reglas están escritas en su skill
 
 **¿Y por qué no por voz?** Un asistente de voz convierte lo que dices en texto y además arrastra el contexto de la conversación, y todo eso cuesta tokens. Aquí escribes el encargo: una frase corta, sin capa de voz. No hemos medido la diferencia, así que no te vamos a dar ningún porcentaje.
 
+## La plantilla: quién hace qué
+
+### Cómo trabaja Hakkı
+
+1. **Recibe el encargo.** Lo reescribe en una frase; solo pregunta algo, una vez, si de verdad no está claro.
+2. **Mira el inventario.** ¿Qué mesas, sesiones y agentes hay?
+3. **Planifica.** Quién hace qué, en qué orden y a qué coste aproximado.
+4. **Reparte.** A las sesiones les llega un solo encargo a la vez.
+5. **Revisa.** Vuelve a comprobar en el código los hallazgos críticos y altos.
+6. **Un solo informe.** Qué está hecho, qué espera y qué decisión es tuya.
+
+Si falta un agente, mira primero los activos y luego tu propio archivo (`~/.claude/agents-disabled`) y contrata el adecuado. Si no hay ninguno, escribe uno nuevo, pero antes te pregunta. El agente que deja de hacer falta vuelve al archivo en la revisión mensual.
+
+### Mesas
+
+| Mesa | Árbitro | Qué hace | Llámalo así |
+|---|---|---|---|
+| Seguridad | Sina (`guvenlik-masasi`) | Agujeros, secretos filtrados, bloqueo de pago, endurecimiento. Primero solo lee. | “Sina, ¿hay algún agujero en esta app?” |
+| Diseño | Lale (`tasarim-masasi`) | Interfaz, coherencia de marca, accesibilidad, diagramas. Primero propone un rumbo. | “Lale, esta pantalla parece hecha por una IA.” |
+| Legal | Faruk (`hukuk-masasi`) | Borradores de privacidad, condiciones y contratos. No es asesoramiento jurídico. | “Faruk, mira la página de privacidad.” |
+| Auditoría | Zeynep (`denetim-masasi`) | Revisión de principio a fin: arquitectura, seguridad, usabilidad, pruebas. | “Zeynep, revisa este sitio.” |
+| YouTube | Kamil (`youtube-masasi`) | Temas, guiones, títulos, miniaturas, SEO, Shorts. | “Kamil, búscame una idea de vídeo.” |
+| Instagram | Hilmi (`instagram-masasi`) | Análisis de la cuenta, Reels y publicaciones de tu archivo, seguimiento. | “Hilmi, prepara las publicaciones de la semana.” |
+| Fichajes y repos | Rasim (`repo-masasi`) | Filtra herramientas externas por duplicado, licencia y seguridad; lleva la plantilla de agentes. | “Rasim, ¿nos quedamos con este repo?” |
+| Marketing | Osman (`urun-masalari`) | Precios, competidores, ficha de la tienda, borradores de lanzamiento. | “Osman, mira el precio.” |
+| Juegos | Selman (`urun-masalari`) | Bucle de juego, economía, ritmo de niveles. No toca el código. | “Selman, ¿son demasiado difíciles los niveles?” |
+
+### Agentes
+
+| Agente | Qué hace | Quién lo llama |
+|---|---|---|
+| `kaynak-dogrulayici` | Contrasta referencias religiosas, citas, fechas y nombres con las fuentes; no cambia el texto. | YouTube, Instagram, Hakkı |
+| `kullanici-test-uzmani` | Usa la app en un simulador como quien la abre por primera vez y anota dónde se atasca, con capturas. | Diseño, Juegos |
+| `video-yapimcisi` | A partir de un guion aprobado genera por código un vídeo vertical con voz y subtítulos. | YouTube, Instagram |
+| `video-elestirmeni` | Mide el vídeo con una lista de 15 puntos antes de publicar. | YouTube, Instagram |
+| `icerik-yazari` | Escribe ganchos, guiones, descripciones y comentarios fijados. | YouTube, Instagram |
+| `stil-danismani` | Propone 2-3 estilos para un vídeo o imagen (Lemo-Opuscar se instala aparte). | YouTube, Instagram |
+| `kamil` | Planifica el contenido de principio a fin y pasa la producción al productor de vídeo. | YouTube |
+
+Algunos skills y agentes que usan las mesas son de terceros y no vienen en este repositorio.
+
+### Lo que Hakkı no hace
+
+- No publica ni envía mensajes por ti; prepara el borrador y tú pulsas "Enviar".
+- No sube apps a ninguna tienda.
+- No hace force push.
+- No escribe el valor de secretos ni claves en ninguna parte.
+- No instala herramientas hasta que digas "instala".
+
+Son reglas escritas en los archivos de skills, no un candado técnico. Los permisos siguen en tus manos.
+
 ## Qué hay dentro
 
 Los archivos de skills, los agentes y las páginas están en turco. Solo se han traducido los README.

@@ -21,6 +21,57 @@ Vous demandez le travail une seule fois. Hakkı décide quel bureau, quelle sess
 
 **Et la voix ?** Un assistant vocal transforme votre parole en texte et transporte en plus le contexte de la conversation, et tout cela coûte des tokens. Ici, vous écrivez la demande : une phrase courte, sans couche vocale. Nous n'avons pas mesuré l'écart, vous n'aurez donc aucun pourcentage de notre part.
 
+## L'équipe : qui fait quoi
+
+### Comment Hakkı travaille
+
+1. **Il prend la demande.** Il la reformule en une phrase ; une seule question, et seulement si c'est vraiment flou.
+2. **Il fait l'inventaire.** Quels bureaux, sessions et agents sont disponibles ?
+3. **Il planifie.** Qui fait quoi, dans quel ordre, à quel coût approximatif.
+4. **Il distribue.** Les sessions reçoivent une seule tâche à la fois.
+5. **Il contrôle.** Les constats critiques et élevés, il les revérifie lui-même dans le code.
+6. **Un seul rapport.** Ce qui est fait, ce qui attend, la décision qui vous revient.
+
+S'il manque un agent, il regarde d'abord les actifs, puis votre propre archive (`~/.claude/agents-disabled`) et recrute le bon. S'il n'y en a pas, il en écrit un nouveau, mais vous demande d'abord. L'agent devenu inutile retourne à l'archive lors de la revue mensuelle.
+
+### Les bureaux
+
+| Bureau | Arbitre | Ce qu'il fait | Dites-lui |
+|---|---|---|---|
+| Sécurité | Sina (`guvenlik-masasi`) | Failles, secrets qui fuient, verrou de paiement, durcissement. Lecture seule d'abord. | «Sina, il y a une faille dans cette appli ?» |
+| Design | Lale (`tasarim-masasi`) | Interface, cohérence de marque, accessibilité, schémas. Propose d'abord une direction. | «Lale, cet écran fait « généré par IA ».» |
+| Juridique | Faruk (`hukuk-masasi`) | Brouillons de confidentialité, conditions et contrats. Pas un conseil juridique. | «Faruk, regarde la page de confidentialité.» |
+| Audit | Zeynep (`denetim-masasi`) | Revue de bout en bout : architecture, sécurité, ergonomie, tests. | «Zeynep, passe ce site au crible.» |
+| YouTube | Kamil (`youtube-masasi`) | Sujets, scripts, titres, miniatures, SEO, Shorts. | «Kamil, trouve-moi une idée de vidéo.» |
+| Instagram | Hilmi (`instagram-masasi`) | Analyse du compte, Reels et posts tirés de votre archive, suivi. | «Hilmi, prépare les posts de la semaine.» |
+| Recrutement et dépôts | Rasim (`repo-masasi`) | Filtre les outils externes : doublon, licence, sécurité ; tient l'effectif des agents. | «Rasim, on prend ce dépôt ?» |
+| Marketing | Osman (`urun-masalari`) | Prix, concurrents, fiche de boutique, brouillons de lancement. | «Osman, regarde le prix.» |
+| Jeux | Selman (`urun-masalari`) | Boucle de jeu, économie, rythme des niveaux. Ne touche pas au code. | «Selman, les niveaux sont-ils trop durs ?» |
+
+### Les agents
+
+| Agent | Ce qu'il fait | Appelé par |
+|---|---|---|
+| `kaynak-dogrulayici` | Vérifie versets, citations, dates et noms à la source ; ne modifie pas le texte. | YouTube, Instagram, Hakkı |
+| `kullanici-test-uzmani` | Utilise l'appli dans un simulateur comme un nouveau venu et note, captures à l'appui, où ça coince. | Design, Jeux |
+| `video-yapimcisi` | Produit par code une vidéo verticale, avec voix et sous-titres, à partir d'un script validé. | YouTube, Instagram |
+| `video-elestirmeni` | Passe la vidéo à une liste de 15 points avant publication. | YouTube, Instagram |
+| `icerik-yazari` | Écrit accroches, scripts, descriptions et commentaires épinglés. | YouTube, Instagram |
+| `stil-danismani` | Propose 2-3 styles pour une vidéo ou un visuel (Lemo-Opuscar s'installe à part). | YouTube, Instagram |
+| `kamil` | Planifie le contenu de bout en bout et confie la production au producteur vidéo. | YouTube |
+
+Certains skills et agents utilisés par les bureaux appartiennent à des tiers et ne sont pas fournis dans ce dépôt.
+
+### Ce que Hakkı ne fait pas
+
+- Il ne publie ni n'envoie rien à votre place ; il rédige, vous appuyez sur « Envoyer ».
+- Il ne téléverse pas d'appli sur une boutique.
+- Il ne fait pas de force push.
+- Il n'écrit nulle part la valeur d'un secret ou d'une clé.
+- Il n'installe aucun outil tant que vous n'avez pas dit « installe ».
+
+Ce sont des règles écrites dans les fichiers de skills, pas un verrou technique. Les autorisations restent entre vos mains.
+
 ## Ce qu'il y a dedans
 
 Les fichiers de skills, les agents et les pages sont en turc. Seuls les README sont traduits.

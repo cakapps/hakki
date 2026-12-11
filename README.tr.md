@@ -19,6 +19,57 @@ Tasarruf Hakkı'nın uzmanlık alanı. Skill'inde yazan kurallar şunlar:
 
 **Peki sesli kontrol?** Sesli asistan konuşmanı yazıya döker, konuşmanın bağlamını da yanında taşır. Bunların hepsi token demek. Burada işi yazarsın: kısa bir cümle, arada ses katmanı yok. Aradaki farkı ölçmedik, o yüzden bizden yüzde duymayacaksın.
 
+## Kadro: kim ne yapar
+
+### Hakkı nasıl çalışır
+
+1. **İşi alır.** Tek cümleyle yeniden yazar; gerçekten belirsizse tek soru sorar.
+2. **Envantere bakar.** Elinde hangi masa, oturum ve ajan var?
+3. **Plan yapar.** Kim, ne yapacak, hangi sırayla, aşağı yukarı kaça.
+4. **Dağıtır.** Oturumlara aynı anda yalnız bir iş gider.
+5. **Denetler.** Kritik ve yüksek bulguyu kodda kendisi yeniden doğrular.
+6. **Tek rapor verir.** Ne bitti, ne bekliyor, hangi karar sende.
+
+Ajan eksikse önce eldekilere, sonra senin arşivine (`~/.claude/agents-disabled`) bakar ve uygun olanı işe alır. Orada da yoksa yenisini yazar, ama önce sana sorar. Gereksizleşen ajan aylık kadro bakışında arşive döner.
+
+### Masalar
+
+| Masa | Hakem | Ne yapar | Şöyle seslen |
+|---|---|---|---|
+| Güvenlik | Sina (`guvenlik-masasi`) | Açık, sır sızıntısı, ödeme kilidi, sertleştirme. Önce yalnız okur. | “Sina, şu uygulamada açık var mı?” |
+| Tasarım | Lale (`tasarim-masasi`) | Arayüz, marka tutarlılığı, erişilebilirlik, diyagram. Önce yön önerir. | “Lale, bu ekran yapay zekâ işi gibi duruyor.” |
+| Hukuk | Faruk (`hukuk-masasi`) | Gizlilik politikası, kullanım şartları, sözleşme taslağı. Hukuki tavsiye değildir. | “Faruk, gizlilik sayfasına bak.” |
+| Denetim | Zeynep (`denetim-masasi`) | Baştan sona tarama: mimari, güvenlik, kullanılabilirlik, test. | “Zeynep, bu siteyi tara.” |
+| YouTube | Kamil (`youtube-masasi`) | Konu, senaryo, başlık, kapak, SEO, Shorts. | “Kamil, video fikri bul.” |
+| Instagram | Hilmi (`instagram-masasi`) | Hesap analizi, arşivinden Reels ve gönderi, takip. | “Hilmi, bu haftanın paylaşımlarını hazırla.” |
+| İK ve repo | Rasim (`repo-masasi`) | Dış araç için tekrar, lisans ve güvenlik süzgeci; ajan kadrosu. | “Rasim, bu repoyu alalım mı?” |
+| Pazarlama | Osman (`urun-masalari`) | Fiyat, rakipler, mağaza sayfası, lansman taslakları. | “Osman, fiyata bir bak.” |
+| Oyun | Selman (`urun-masalari`) | Oyun döngüsü, ekonomi, bölüm akışı. Koda dokunmaz. | “Selman, bölümler çok mu zor?” |
+
+### Ajanlar
+
+| Ajan | Ne yapar | Kim çağırır |
+|---|---|---|
+| `kaynak-dogrulayici` | Ayet, hadis, alıntı, tarih ve isimleri kaynaktan kontrol eder; metni değiştirmez. | YouTube, Instagram, Hakkı |
+| `kullanici-test-uzmani` | Uygulamayı simülatörde ilk kez açan biri gibi kullanır, takıldığı yeri ekran görüntüsüyle yazar. | Tasarım, Oyun |
+| `video-yapimcisi` | Onaylı senaryodan kodla seslendirmeli, altyazılı dikey video üretir. | YouTube, Instagram |
+| `video-elestirmeni` | Videoyu yayından önce 15 maddelik listeyle ölçer. | YouTube, Instagram |
+| `icerik-yazari` | Kanca, senaryo, açıklama ve sabit yorum yazar. | YouTube, Instagram |
+| `stil-danismani` | Videoya ya da görsele 2-3 stil önerir (Lemo-Opuscar ayrıca kurulur). | YouTube, Instagram |
+| `kamil` | İçeriği baştan sona planlar, üretimi video yapımcısına verir. | YouTube |
+
+Masaların kullandığı bazı skill ve ajanlar üçüncü tarafa ait, bu depoda gelmez.
+
+### Hakkı'nın yapmadıkları
+
+- Senin adına gönderi ya da mesaj yollamaz; taslağı hazırlar, "Gönder"e sen basarsın.
+- Mağazaya uygulama yüklemez.
+- Force push yapmaz.
+- Sır ya da anahtar değerini hiçbir yere yazmaz.
+- Sen "kur" demeden araç kurmaz.
+
+Bunlar skill dosyalarına yazılmış kurallar, teknik bir kilit değil. İzin ayarları yine senin elinde.
+
 ## İçinde ne var
 
 Skill dosyaları, ajanlar ve sayfalar Türkçe. Yalnız README'ler çevrildi.

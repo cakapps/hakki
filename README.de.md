@@ -21,6 +21,57 @@ Tokens sparen ist Hakkıs Heimspiel. Diese Regeln stehen in seinem Skill:
 
 **Und Sprachsteuerung?** Ein Sprachassistent macht aus deinen Worten Text und schleppt dazu den Gesprächskontext mit, und das alles kostet Tokens. Hier tippst du den Auftrag: ein kurzer Satz, ohne Sprachschicht. Den Unterschied haben wir nicht gemessen, deshalb bekommst du von uns keine Prozentzahl.
 
+## Die Mannschaft: wer macht was
+
+### So arbeitet Hakkı
+
+1. **Nimmt den Auftrag an.** Fasst ihn in einem Satz neu; fragt nur einmal nach, wenn er wirklich unklar ist.
+2. **Sichtet den Bestand.** Welche Tische, Sitzungen und Agenten gibt es?
+3. **Plant.** Wer macht was, in welcher Reihenfolge, zu welchen ungefähren Kosten.
+4. **Verteilt.** Sitzungen bekommen immer nur einen Auftrag gleichzeitig.
+5. **Prüft.** Kritische und hohe Befunde prüft er selbst noch einmal im Code.
+6. **Ein Bericht.** Was fertig ist, was wartet, welche Entscheidung bei dir liegt.
+
+Fehlt ein Agent, schaut er erst bei den aktiven, dann in deinem eigenen Archiv (`~/.claude/agents-disabled`) und stellt den passenden ein. Gibt es keinen, schreibt er einen neuen, fragt dich aber vorher. Ein überflüssiger Agent geht bei der monatlichen Durchsicht zurück ins Archiv.
+
+### Die Tische
+
+| Tisch | Leitung | Aufgabe | So rufst du |
+|---|---|---|---|
+| Sicherheit | Sina (`guvenlik-masasi`) | Lücken, geleakte Geheimnisse, Bezahlschranke, Härtung. Zuerst nur lesend. | “Sina, hat diese App eine Lücke?” |
+| Design | Lale (`tasarim-masasi`) | Oberfläche, Markenbild, Barrierefreiheit, Diagramme. Schlägt erst eine Richtung vor. | “Lale, dieser Bildschirm sieht nach KI aus.” |
+| Recht | Faruk (`hukuk-masasi`) | Entwürfe für Datenschutz, Bedingungen und Verträge. Keine Rechtsberatung. | “Faruk, schau dir die Datenschutzseite an.” |
+| Audit | Zeynep (`denetim-masasi`) | Prüfung von vorn bis hinten: Architektur, Sicherheit, Bedienbarkeit, Tests. | “Zeynep, scanne diese Website.” |
+| YouTube | Kamil (`youtube-masasi`) | Themen, Skripte, Titel, Vorschaubilder, SEO, Shorts. | “Kamil, such mir eine Videoidee.” |
+| Instagram | Hilmi (`instagram-masasi`) | Kontoanalyse, Reels und Beiträge aus deinem Archiv, Zahlen verfolgen. | “Hilmi, bereite die Beiträge der Woche vor.” |
+| Personal und Repos | Rasim (`repo-masasi`) | Prüft fremde Werkzeuge auf Doppelung, Lizenz und Sicherheit; führt die Agentenliste. | “Rasim, nehmen wir dieses Repo?” |
+| Marketing | Osman (`urun-masalari`) | Preise, Wettbewerber, Store-Seite, Entwürfe zum Start. | “Osman, schau dir den Preis an.” |
+| Spiele | Selman (`urun-masalari`) | Spielschleife, Ökonomie, Levelverlauf. Fasst den Code nicht an. | “Selman, sind die Level zu schwer?” |
+
+### Die Agenten
+
+| Agent | Aufgabe | Gerufen von |
+|---|---|---|
+| `kaynak-dogrulayici` | Prüft Schriftstellen, Zitate, Daten und Namen an den Quellen; ändert den Text nicht. | YouTube, Instagram, Hakkı |
+| `kullanici-test-uzmani` | Bedient die App im Simulator wie beim ersten Mal und hält mit Screenshots fest, wo es hakt. | Design, Spiele |
+| `video-yapimcisi` | Baut aus einem freigegebenen Skript per Code ein Hochformatvideo mit Sprecher und Untertiteln. | YouTube, Instagram |
+| `video-elestirmeni` | Misst das Video vor der Veröffentlichung an 15 Punkten. | YouTube, Instagram |
+| `icerik-yazari` | Schreibt Aufhänger, Skripte, Beschreibungen und angeheftete Kommentare. | YouTube, Instagram |
+| `stil-danismani` | Schlägt 2-3 Stile für Video oder Grafik vor (Lemo-Opuscar wird separat installiert). | YouTube, Instagram |
+| `kamil` | Plant den Inhalt komplett und gibt die Produktion an den Videoproduzenten. | YouTube |
+
+Manche Skills und Agenten, die die Tische nutzen, stammen von Dritten und liegen nicht in diesem Repository.
+
+### Was Hakkı nicht tut
+
+- Er postet und verschickt nichts in deinem Namen; er entwirft, du drückst auf "Senden".
+- Er lädt keine App in einen Store hoch.
+- Er macht keinen Force-Push.
+- Er schreibt nirgends den Wert eines Geheimnisses oder Schlüssels hin.
+- Er installiert nichts, bevor du "installieren" sagst.
+
+Das sind Regeln in den Skill-Dateien, keine technische Sperre. Die Berechtigungen bleiben in deiner Hand.
+
 ## Was drin ist
 
 Skill-Dateien, Agenten und Seiten sind auf Türkisch. Übersetzt sind nur die READMEs.

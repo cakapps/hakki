@@ -21,6 +21,57 @@ Saving tokens is Hakkı's home turf. These rules are written into its skill:
 
 **Why not voice?** Voice assistants turn your speech into text and carry the conversation context along, and all of that costs tokens. Here you type the job instead: one short sentence, no voice layer. We have not measured the difference, so you get no percentage from us.
 
+## The crew: who does what
+
+### How Hakkı works
+
+1. **Takes the job.** Restates it in one sentence; asks a single question only if it is truly unclear.
+2. **Checks the inventory.** Which desks, sessions and agents are available?
+3. **Plans.** Who does what, in which order, at roughly what cost.
+4. **Hands it out.** Sessions get only one job at a time.
+5. **Checks.** Re-verifies critical and high findings in the code itself.
+6. **Reports once.** What is done, what is waiting, which decision is yours.
+
+If an agent is missing, it looks at the active ones first, then in your own archive (`~/.claude/agents-disabled`) and hires the right one. If there is none, it writes a new agent, but asks you first. An agent that is no longer needed goes back to the archive at the monthly roster review.
+
+### Desks
+
+| Desk | Referee | What it does | Say this |
+|---|---|---|---|
+| Security | Sina (`guvenlik-masasi`) | Holes, leaked secrets, payment locks, hardening. Read-only first. | “Sina, is there a hole in this app?” |
+| Design | Lale (`tasarim-masasi`) | Interface, brand consistency, accessibility, diagrams. Suggests a direction first. | “Lale, this screen looks AI-made.” |
+| Legal | Faruk (`hukuk-masasi`) | Drafts privacy policies, terms and contracts. Not legal advice. | “Faruk, look at the privacy page.” |
+| Audit | Zeynep (`denetim-masasi`) | End-to-end review: architecture, security, usability, tests. | “Zeynep, scan this site.” |
+| YouTube | Kamil (`youtube-masasi`) | Topics, scripts, titles, thumbnails, SEO, Shorts. | “Kamil, find me a video idea.” |
+| Instagram | Hilmi (`instagram-masasi`) | Account analysis, Reels and posts from your archive, tracking. | “Hilmi, prepare this week’s posts.” |
+| Hiring and repos | Rasim (`repo-masasi`) | Screens outside tools for overlap, license and safety; keeps the agent roster. | “Rasim, should we take this repo?” |
+| Marketing | Osman (`urun-masalari`) | Pricing, competitors, store page, launch drafts. | “Osman, look at the price.” |
+| Games | Selman (`urun-masalari`) | Game loop, economy, level flow. Does not touch the code. | “Selman, are the levels too hard?” |
+
+### Agents
+
+| Agent | What it does | Called by |
+|---|---|---|
+| `kaynak-dogrulayici` | Checks scripture references, quotes, dates and names against sources; does not edit the text. | YouTube, Instagram, Hakkı |
+| `kullanici-test-uzmani` | Uses the app in a simulator like a first-time user and reports where it got stuck, with screenshots. | Design, Games |
+| `video-yapimcisi` | Builds a voiced, subtitled vertical video in code from an approved script. | YouTube, Instagram |
+| `video-elestirmeni` | Measures a video against a 15-point list before publishing. | YouTube, Instagram |
+| `icerik-yazari` | Writes hooks, scripts, captions and pinned comments. | YouTube, Instagram |
+| `stil-danismani` | Suggests 2-3 styles for a video or visual (Lemo-Opuscar is installed separately). | YouTube, Instagram |
+| `kamil` | Plans the content end to end and hands production to the video producer. | YouTube |
+
+Some skills and agents the desks use belong to third parties and do not ship in this repository.
+
+### What Hakkı does not do
+
+- Does not send posts or messages for you; it drafts, you press "Send".
+- Does not upload apps to a store.
+- Does not force push.
+- Does not write secret or key values anywhere.
+- Does not install a tool until you say "install".
+
+These are rules written into the skill files, not a technical lock. Permission settings stay in your hands.
+
 ## What is inside
 
 The skill files, agents and pages are written in Turkish. Only the READMEs are translated.
