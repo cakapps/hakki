@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Angarya işi ücretsiz modele yaptırır (OmniRoute üzerinden Gemini, NVIDIA, Groq). Claude kotası harcamaz.
+  ucretsiz "görev"
+  komut | ucretsiz -f - "görev"         stdin'i ekler (yalnız -f - verilirse okunur)
+  ucretsiz -f a.md -f b.txt "görev"     dosyaları ekler
+  ucretsiz --hepsi -f soru.md "görev"   her modele ayrı sorar (bağımsız ikinci görüş)
+  ucretsiz -m gemini/gemini-pro-latest "görev"
+  ucretsiz --test
+Ne gider: özet, sınıflandırma, çeviri taslağı, ilk taslak, kayıt/log ayıklama, tekrarlayan kontrol.
+Ne GİTMEZ: sır/anahtar, kişi verisi (öğrenci, bağışçı, personel, müşteri), yayınlanmamış sözleşme.
+Çıktı ham maddedir: rakamı ve iddiayı Claude kaynağından doğrular, karar ve canlıya giden iş buradan çıkmaz."""
+import argparse, fnmatch, json, sys, urllib.request
+from pathlib import Path
+
+URL = "http://127.0.0.1:20128/v1/chat/completions"
+# Sıra: ilk model yanıt vermezse sonraki denenir. Model adları değişebilir; `ucretsiz --test` ile kontrol et, kendi sağlayıcının adlarını yaz.
+# Sağlayıcının ücretsiz katmanda olup olmadığını ve kullanım şartlarını kendin doğrula.
+ZINCIR = ["nvidia/nvidia/nemotron-3-ultra-550b-a55b", "groq/openai/gpt-oss-120b", "auto/gemini"]
+YASAK = [".env*", "*.jks", "*.keystore", "key.properties", "*recovery-codes*", "*.pem", "*.p12"]
+MAXCH = 200_000  # shortcut: daha uzun girdi sondan kesilir; büyük dosyada parçalayıp ayrı ayrı çağır
+
+
+def anahtar():
+    for l in (Path.home() / ".config/ucretsiz.env").read_text().splitlines():
+        if l.startswith("OPENAI_COMPATIBLE_API_KEY="):
+            return l.split("=", 1)[1].strip()
+    sys.exit("OmniRoute anahtarı yok: ~/.config/ucretsiz.env  (satır: OPENAI_COMPATIBLE_API_KEY=...)")
+
+
+def sor(model, metin, key):
+    body = json.dumps({"model": model, "messages": [{"role": "user", "content": metin}], "temperature": 0.2}).encode()
+    req = urllib.request.Request(URL, body, {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        txt = (json.load(r)["choices"][0]["message"]["content"] or "").strip()
+    if not txt:
+        raise RuntimeError("boş yanıt")
+    return txt
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("gorev", nargs="?")
+    ap.add_argument("-f", action="append", default=[], metavar="DOSYA")
+    ap.add_argument("-m", metavar="MODEL")
+    ap.add_argument("--hepsi", action="store_true")
+    ap.add_argument("--test", action="store_true")
+    a = ap.parse_args()
+    if a.test:
+        a.gorev, a.hepsi = "Reply with the single word: tamam", True
+    if not a.gorev:
+        ap.error("görev gerekli")
+    for f in a.f:
+        if any(fnmatch.fnmatch(Path(f).name, y) for y in YASAK):
+            sys.exit(f"DUR: {f} sır dosyası gibi görünüyor, ücretsiz modele gönderilmez.")
+    oku = lambda f: sys.stdin.read() if f == "-" else Path(f).read_text(errors="replace")
+    metin = a.gorev + "".join(f"\n\n--- {f} ---\n{oku(f)}" for f in a.f)
+    metin = metin[:MAXCH]
+    key, modeller, hata = anahtar(), ([a.m] if a.m else ZINCIR), []
+    for m in modeller:
+        try:
+            out = sor(m, metin, key)
+        except Exception as e:
+            hata.append(f"{m}: {e}")
+            if a.hepsi:
+                print(f"## {m}\n(yanıt alınamadı: {e})\n")
+            continue
+        if not a.hepsi:
+            print(out)
+            print(f"[ucretsiz: {m}]", file=sys.stderr)
+            return
+        print(f"## {m}\n{out}\n")
+    if not a.hepsi or len(hata) == len(modeller):
+        sys.exit("Hiçbir model yanıt vermedi:\n" + "\n".join(hata) +
+                 "\nOmniRoute kapalıysa: OMNIROUTE_SERVER_HOST=127.0.0.1 omniroute serve --daemon --no-open")
+
+
+if __name__ == "__main__":
+    main()

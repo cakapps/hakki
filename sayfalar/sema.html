@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>c'aK · Şema</title>
+<style>
+/* Veri akışı şeması: balonlar birim, oklar iş (aşağı, kızıl) ve rapor (yukarı, yeşil). Balona tıklayınca içindekiler açılır. Veri ofis-veri.js'ten. */
+:root{--paper:#f3eee3;--sheet:#fbf8f1;--ink:#23211d;--soft:#6b665c;--rule:#cfc6b4;--slab:#d9d1c0;--down:#a4472f;--up:#4f6b3a;
+  --c-pat:#b8862b;--c-ceo:#b8862b;--c-den:#a4472f;--c-guv:#8c3a2b;--c-huk:#5c6670;--c-tas:#9a5b3c;--c-ekip:#3f6b63;
+  --c-std:#4c6a7d;--c-yt:#a4472f;--c-ig:#8a5a6b;--c-paz:#4c6a7d;--c-oyun:#6b5a3c;--c-fin:#4f6b3a;
+  --skin1:#f1c9a5;--skin2:#d9a37a;--skin3:#a86f48;--skin4:#7a4b2e;
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--body:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14.5px/1.5 var(--body);padding:28px 16px 40px;
+  background-image:linear-gradient(var(--rule) .5px,transparent .5px),linear-gradient(90deg,var(--rule) .5px,transparent .5px);background-size:24px 24px}
+header{max-width:1100px;margin:0 auto 14px;text-align:center}
+h1,h2{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:clamp(26px,4vw,38px)}
+.lead{color:var(--soft);max-width:66ch;margin:6px auto 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin-top:10px;font-size:13px;color:var(--soft)}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:4px;margin-right:6px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}}
+svg.map{width:100%;height:auto;background:var(--sheet);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.grp{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:8 6}
+.gl{font:600 13px var(--mono);letter-spacing:.12em;fill:var(--soft)}
+.flow{fill:none;stroke-width:3}
+.flow.d{stroke:var(--down)} .flow.u{stroke:var(--up)} .flow.n{stroke:var(--soft);stroke-width:1.6;stroke-dasharray:5 5}
+.fl{font:600 12px var(--mono)} .fl.d{fill:var(--down)} .fl.u{fill:var(--up)} .fl.n{fill:var(--soft)}
+@media (prefers-reduced-motion:no-preference){.flow.d,.flow.u{stroke-dasharray:12 8;animation:akis 1.4s linear infinite}@keyframes akis{to{stroke-dashoffset:-20}}}
+.b{cursor:pointer}
+.b circle.o{stroke:var(--ink);stroke-width:2.5;fill:var(--sheet);transition:stroke-width .12s}
+.b circle.i{stroke:none}
+.b text{pointer-events:none}
+.b .bn{font:700 15px var(--display);fill:var(--ink)} .b .bs{font:500 11px var(--mono);fill:var(--soft)}
+.b:hover circle.o,.b:focus-visible circle.o{stroke-width:4.5}
+.b,.b:focus{outline:none}.b:focus-visible circle.o{stroke:var(--down)}
+.b.sec circle.o{stroke-width:5;stroke:var(--down)}
+aside{background:var(--sheet);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:14px 16px;position:sticky;top:70px}
+aside .bar{height:6px;margin:-14px -16px 12px}
+aside h2{font-size:21px}
+aside .say{font:500 12px var(--mono);color:var(--soft);margin-top:2px}
+aside .d{color:var(--soft);font-size:13.5px;margin:8px 0 10px}
+aside ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:56vh;overflow:auto}
+aside li{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--rule);padding-top:6px}
+aside li svg{width:34px;height:34px;flex:none}
+aside li b{display:block;font-size:13.5px} aside li span{font-size:12.5px;color:var(--soft)} aside li code{font:500 11px var(--mono);color:var(--soft)}
+aside a{color:var(--ink);font:600 12px var(--mono)}
+.hint{color:var(--soft);font-size:13.5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Şema: iş nasıl akar</h1>
+  <p class="lead">Patron söyler, Hakkı masalara dağıtır, masalar şubelere (proje oturumlarına) iş verir, şube teslim eder, komisyon denetler, rapor yukarı çıkar. Balona tıkla, içindekiler açılsın.</p>
+  <div class="legend"><span><i style="border-color:var(--down)"></i>görev aşağı</span><span><i style="border-color:var(--up)"></i>rapor yukarı</span><span><i style="border-color:var(--soft);border-top-style:dashed"></i>destek</span><span>balon büyüklüğü = kişi sayısı</span></div>
+</header>
+<div class="wrap">
+  <svg class="map" id="map" viewBox="0 0 1000 900" role="group" aria-label="Veri akışı şeması">
+    <defs>
+      <marker id="ad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a4472f"/></marker>
+      <marker id="au" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#4f6b3a"/></marker>
+    </defs>
+    <rect class="grp" x="70" y="262" width="380" height="490" rx="22"/><text class="gl" x="90" y="290">MASALAR · üretir</text>
+    <rect class="grp" x="550" y="262" width="380" height="490" rx="22"/><text class="gl" x="570" y="290">KOMİSYON · denetler</text>
+    <g id="flows"></g>
+    <g id="bubbles"></g>
+  </svg>
+  <aside id="panel" aria-live="polite">
+    <div class="bar" id="pbar" style="background:var(--ink)"></div>
+    <h2 id="pt">Bir balona tıkla</h2>
+    <div class="say" id="ps"></div>
+    <p class="d" id="pd">Her balon bir birim: Hakkı, bir masa, bir komisyon ya da şubeler. Tıklayınca kimlerin çalıştığı burada açılır.</p>
+    <ul id="pl"></ul>
+    <p class="hint" id="pg"></p>
+  </aside>
+</div>
+
+<script src="ofis-veri.js"></script>
+<script src="nav.js"></script>
+<script>
+const R=Object.fromEntries(ROOMS.map(r=>[r.k,r]));
+// Yerleşim: x, y; balon yarıçapı kişi sayısından.
+const N=[
+  [PATRON,500,62],[R.ceo,500,178],
+  [R.yt,330,340],[STUDIO,165,400],[R.ig,330,450],[R.paz,330,560],[R.oyun,190,640],[R.fin,330,680],
+  [R.den,670,340],[R.guv,810,400],[R.huk,670,470],[R.tas,810,560],[R.repo,670,660],[ARSIV,850,690],
+  [R.ekip,500,830]
+];
+const P=Object.fromEntries(N.map(([r,x,y])=>[r.k,{r,x,y,rad:Math.round(30+Math.min(r.staff.length,16)*1.6)}]));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const SV="http://www.w3.org/2000/svg",mk=(t,a)=>{const e=document.createElementNS(SV,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+// Akışlar: [yol, tür, etiket, etiket x, y]
+const F=[
+  ["M486 100V128","d"],["M514 128V100","u"],
+  ["M455 200C400 220 360 250 345 300","d","görev",360,238],
+  ["M300 720C330 790 390 820 420 826","d","iş emri",292,790],
+  ["M580 826C620 810 650 760 660 720","u","teslim → denetim",585,790],
+  ["M660 300C640 250 600 215 545 196","u","rapor",612,232],
+  ["M236 386L295 350M236 414L295 442","n"],["M705 676L812 690","n","işe alma",712,708],
+  ["M620 770C600 790 590 800 600 810","n"]
+];
+const fg=document.getElementById("flows");
+for(const [d,t,l,lx,ly] of F){
+  fg.append(mk("path",{d,class:"flow "+t,...(t!=="n"?{"marker-end":`url(#a${t})`}:{})}));
+  if(l){const x=mk("text",{x:lx,y:ly,class:"fl "+t});x.textContent=l;fg.append(x)}
+}
+const bg=document.getElementById("bubbles");let sec=null;
+for(const k in P){
+  const {r,x,y,rad}=P[k],c=css(r.c)||"#6b665c";
+  const g=mk("g",{class:"b",tabindex:0,role:"button","aria-label":`${r.ad}: ${r.staff.length} kişi. Aç.`});
+  g.append(mk("circle",{class:"o",cx:x,cy:y,r:rad}),mk("circle",{class:"i",cx:x,cy:y,r:rad-8,fill:c,opacity:.16}),mk("circle",{cx:x,cy:y-rad+8,r:4,fill:c}));
+  const ad=r.k==="ekip"?"Şubeler":r.k==="arsiv"?"Arşiv":r.k==="ceo"?"Hakkı":r.ad.replace(" ve tanıtım","");
+  const t1=mk("text",{x,y:y+2,"text-anchor":"middle",class:"bn"});t1.textContent=ad;
+  const t2=mk("text",{x,y:y+18,"text-anchor":"middle",class:"bs"});t2.textContent=r.staff.length+" kişi";
+  g.append(t1,t2);
+  const ac=()=>ac_(k,g);g.addEventListener("click",ac);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();ac()}});
+  bg.append(g);
+}
+function ac_(k,g){
+  const {r}=P[k];if(sec)sec.classList.remove("sec");sec=g;g.classList.add("sec");
+  document.getElementById("pbar").style.background=`var(${r.c})`;
+  document.getElementById("pt").textContent=r.ad;
+  document.getElementById("ps").textContent=r.say?`"${r.say}"`:"";
+  document.getElementById("pd").textContent=r.desc||"";
+  const ul=document.getElementById("pl");ul.replaceChildren();
+  for(const [n,id,d,lead] of r.staff){
+    const li=document.createElement("li");li.innerHTML=avatar(n,id,r.c,lead&&(k==="ceo"||k==="pat"));
+    const s=document.createElement("div");const b=document.createElement("b");b.textContent=n;
+    const cd=document.createElement("code");cd.textContent=id;const sp=document.createElement("span");sp.textContent=" "+d;
+    s.append(b,cd,sp);li.append(s);ul.append(li);
+  }
+  const pg=document.getElementById("pg");pg.replaceChildren();
+  const a=document.createElement("a");a.href="gokdelen.html";a.textContent="Gökdelende katına git →";pg.append(a);
+  if(matchMedia("(max-width:860px)").matches)document.getElementById("panel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+</script>
+</body>
+</html>

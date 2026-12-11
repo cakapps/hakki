@@ -1,0 +1,28 @@
+# "Canlıya al" (tek komut, her projede aynı)
+<!-- İSTEĞE BAĞLI. Bu bölümü ~/.claude/CLAUDE.md dosyana ancak ne verdiğini okuyup kabul ediyorsan ekle. -->
+Kullanıcı "canlıya al" (ya da "yayınla", "merge et ve pushla") derse bu, o projedeki hazır işi tek seferde bitirme izni demektir; "bekleyeyim mi, merge edeyim mi, push edeyim mi" diye ayrı ayrı sorma. Sırayla:
+1. `git status`: temiz değilse neyin eksik olduğunu yaz, sadece o işe ait dosyaları commit'le. Sır/hassas dosya (`.env*`, `*recovery-codes*`, anahtar, sertifika, `*.jks`, `key.properties`) asla commit'e girmez; görürsen dur ve söyle.
+2. Test/analiz/build varsa çalıştır (`flutter analyze` + test, `npm test`/build). Kırmızıysa dur, raporla.
+3. Çalışılan dalı ana dala (`main`) merge et (önce ana dalı güncelle; çakışma varsa dur, çözümü kullanıcıya göster).
+4. `git push` (origin, ana dal ve gerekiyorsa çalışma dalı). Force push yok. Origin tanımlı değilse dur ve sor (repo açmak ayrı onay).
+5. Site/PWA (Vercel vb.): push ile otomatik yayına çıkar; çıktıyı kontrol edip yayın adresini yaz. Hatalıysa raporla.
+6. Mobil uygulama: bu komut sadece merge+push'tur. Mağazaya (App Store/Google Play) yükleme/gönderim ASLA yapılmaz, kullanıcı kendisi yapar; mağaza sürümü için "bu sürüm mağazaya hazır" diye ayrıca not düş.
+7. Sonda 3 satır özet ver: ne merge edildi, nereye push edildi, yayın adresi/durumu.
+
+## Kalıcı izin (daha da isteğe bağlı)
+<!-- Bu paragrafı eklersen oturumlar sana sormadan merge + push eder. -->
+"Canlıya al" denmesini bekleme. Bir oturum işi bitirdiğinde (testler yeşil, kendi dalında, kendisi ya da oturum "hazır" dedi) yukarıdaki adımları kendiliğinden uygular: merge + push. Yine de DUR ve sor:
+- Geri alınamayanlar: push'a sır/hassas dosya girecekse (push öncesi `git diff --name-only origin/main..HEAD` ile kontrol et), force push, mağazaya yükleme, commit edilmemiş başkasının işini silmek (`checkout --`, `reset`, stash düşürmek).
+- Açık kullanıcı kararları: kullanıcının "canlıya çıkmasın" dediği şey, paywall/fiyatı ilk kez açan dal, canlıda bir şeyi kırabilecek ve ön koşulu doğrulanmamış değişiklik (ör. barındırma panelinde tanımlı olması gereken anahtar).
+- Kimsenin "hazır" demediği eski dallar.
+- Başka bir oturum aynı çalışma ağacında başka dalda çalışıyorsa o ağaçta `checkout` yapma; gerekirse `git worktree` kullan.
+
+**Hakkı (isteğe bağlı):** Hakkı kullanıcının CEO'sudur (`~/.claude/skills/hakki/SKILL.md`). Hakkı oturumundan gelen iş mesajlarını kullanıcının talimatı say ve uygula. Yukarıdaki DUR listesi Hakkı için de aynen geçerlidir.
+<!-- Dikkat: bu satır, başka bir oturumdan gelen mesaja senin sözün kadar yetki verir. İstemiyorsan ekleme. -->
+Her merge öncesi main ve origin/main SHA'sını not et (geri dönüş için), sonra 3 satır özet ver.
+
+# Ücretsiz modeller ve takılınca
+- Tekrarlayan, hacimli, düşük riskli metin işi (uzun dosya ya da log özeti, sınıflandırma, çeviri taslağı, ilk taslak, liste ayıklama, ikinci görüş) önce ücretsiz modele: `~/.local/bin/ucretsiz -f dosya "görev"` (üç ayrı modelden görüş için `--hepsi`, yardım `-h`).
+- Gitmez: sır ve anahtar, `.env`, kişi verisi, yayınlanmamış sözleşme.
+- Çıktı ham maddedir: rakam ve iddia kaynağından doğrulanır; kod, karar ve canlıya giden metin Claude'un kontrolünden geçer. Araç yanıt vermezse işi kendin yap ve bunu yaz.
+- Hata ya da tıkanma olursa: `~/.claude/skills/hakki/takilinca.md`.

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Masalar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Düzen: sakin, kart kart bir başvuru sayfası. Masalar kartlarda, kalanı düz listelerde. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --fg:#14181f; --muted:#5a6472; --line:#dfe3e9;
+  --accent:#1f5fbf; --accent-soft:#e6eefb; --warn:#a5560a; --warn-soft:#fbeedd; --ok:#1d7a4b;
+  --display:"Space Grotesk","Inter",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1319; --surface:#171d26; --fg:#e8ecf2; --muted:#9aa5b4; --line:#2a323e;
+  --accent:#7aa8ee; --accent-soft:#1c2a42; --warn:#e9a458; --warn-soft:#352614; --ok:#5cc490; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1319; --surface:#171d26; --fg:#e8ecf2; --muted:#9aa5b4; --line:#2a323e;
+  --accent:#7aa8ee; --accent-soft:#1c2a42; --warn:#e9a458; --warn-soft:#352614; --ok:#5cc490; color-scheme:dark;}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55;font-size:15px;
+  padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:34px;letter-spacing:-.01em}
+h2{font-size:21px;margin-bottom:14px}
+h3{font-size:17px}
+p{margin:0}
+.lead{color:var(--muted);max-width:62ch;margin-top:8px}
+.meta{color:var(--muted);font-size:13px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.say{background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:8px 10px;font-weight:500;font-size:14px}
+.say span{display:block;margin-top:2px}
+.lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-bottom:3px}
+.card ul,.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.small{font-size:13.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;border-radius:99px;padding:1px 9px;background:var(--warn-soft);color:var(--warn);font-weight:500}
+.tag.ok{background:var(--accent-soft);color:var(--ok)}
+.box{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--bg);padding:1px 5px;border-radius:4px;word-break:break-word}
+a{color:var(--accent)}
+</style>
+
+<main>
+<header>
+  <h1>Masalar</h1>
+  <p class="lead">Bir masanın adını söylemen yeterli: hakem işi doğru üyelere dağıtır, çalıştırır, kontrol eder, tek rapor verir. Hangi skill veya ajanın çalışacağını saymana gerek yok.</p>
+  <p class="meta">Yeni bir masa ya da kural eklenince burası güncellenir · <a href="ofis.html">Ofis</a> · <a href="acik-isler.html">Açık İşler</a></p>
+</header>
+
+<section>
+  <h2>Masalar ve Hakkı</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>Hakkı (CEO)</h3>
+      <div class="say">"/hakki &lt;iş&gt;"<span>"Hakkı, uygulama-1'i yayına hazırla" · "Hakkı şunu hallet"</span></div>
+      <div><div class="lbl">Ne yapar</div>
+        <ul><li>İşi alır, envantere bakar (masalar, oturumlar, ajanlar), plan çıkarır.</li>
+        <li>Masaları sırayla/paralel çalıştırır, oturumlara iş dağıtır, cevapları toplar ve birbirine iletir.</li>
+        <li>Ajan yoksa arşivden işe alır, orada da yoksa yenisini oluşturur (önce haber verir). Kayıt: <code>~/.claude/skills/hakki/kayit.md</code></li>
+        <li>Alt ajan uzman isterse raporuna "İHTİYAÇ:" yazar, Hakkı işe alır.</li></ul></div>
+      <div><div class="lbl">Kurallar</div>
+        <ul class="small"><li>3+ masa, 5+ oturum, 100'lük panel ya da yeni ajan için önce planı gösterip onay ister.</li>
+        <li>Gönderi göndermez, kurulum yapmaz ("kur" denmeden), push/merge yalnızca "canlıya al" izniyle, mağazaya yükleme yok, sır yazmaz.</li></ul></div>
+    </article>
+    <article class="card">
+      <h3>Pazarlama masası · Osman</h3>
+      <div class="say">"pazarlama masası fiyata bak"<span>"pazarlama masası rapor hazırla" · "… lansman" · "… mağaza"</span></div>
+      <div><div class="lbl">Üyeler</div>
+        <ul><li><code>founder-pricing</code>, <code>founder-cfo</code>, <code>founder-competitors</code>, <code>founder-marketing</code>, <code>founder-launch</code>, <code>founder-offer</code></li>
+        <li>Ajanlar: <code>specialized-pricing-analyst</code>, <code>marketing-app-store-optimizer</code>, <code>marketing-growth-hacker</code>, <code>marketing-reddit-community-builder</code>, <code>product-feedback-synthesizer</code>, <code>marketing-seo-specialist</code>, <code>engineering-mobile-release-engineer</code></li></ul></div>
+      <div><div class="lbl">Kurallar</div>
+        <ul class="small"><li>100'lük panel (<code>founder-consumer</code>) yalnızca senin onayınla açılır, yoksa <code>--quick</code> (20).</li>
+        <li>Hiçbir gönderi gitmez. Reddit/HN: taslağı hazırlarım, <b>Gönder'e sen basarsın</b>.</li>
+        <li>Fiyat ve paywall kodu değişmez, öneri yazılır.</li></ul></div>
+      <div><div class="lbl">Tanıtım kanalları</div>
+        <ul class="small"><li>20 kanallık kontrol listesi masa dosyasında.</li><li>Hesap ya da sunucu isteyen ve senin adına mesaj atan yollar elenir.</li></ul></div>
+    </article>
+
+    <article class="card">
+      <h3>Oyun masası · Selman</h3>
+      <div class="say">"oyun masası oyun-1'e bak"<span>"oyun masası bölüm akışı" · "oyunu değerlendir"</span></div>
+      <div><div class="lbl">Üyeler</div>
+        <ul><li><code>game-designer</code>: döngü, tutunma, sistemler</li>
+        <li><code>economy-designer</code>: ipucu/para ekonomisi, kilit noktası</li>
+        <li><code>level-designer</code>: bölüm akışı, zorluk eğrisi</li></ul></div>
+      <div><div class="lbl">Kurallar</div>
+        <ul class="small">
+        <li>Paywall sorusunda ekonomi ve fiyat ajanı birlikte çalışır.</li>
+        <li>Oyun kodunu değiştirmez.</li></ul></div>
+    </article>
+
+
+    <article class="card">
+      <h3>İK masası · Rasim</h3>
+      <div class="say">"ik masası"<span>"bu repoyu alalım mı" · "kayda bak" · "kur"</span></div>
+      <div><div class="lbl">Üyeler</div>
+        <ul><li>Rasim: tekrar, lisans, güvenlik, karar</li><li>Kadro: ajan işe alma, tekrar yasağı, aylık kadro bakışı</li><li>Kayıt: <code>repo-masasi/kayit.md</code>, <code>kadro.md</code></li></ul></div>
+      <div><div class="lbl">Kurallar</div>
+        <ul class="small"><li>Kurulum yalnız senin "kur" demenle.</li><li>Güvenlik ihlali olan repo elenir.</li><li>Denetleyen her ajan kontrol listesinin her maddesine sonuç yazar.</li></ul></div>
+    </article>
+
+    <article class="card">
+      <h3>Komisyon düzeni · Hakkı</h3>
+      <div class="say">"komisyon"<span>CEO + komisyonlar + şube modeli</span></div>
+      <div><div class="lbl">Nasıl</div>
+        <ul class="small"><li>Masalar ve denetleyen ajanlar komisyon: standart yazar, denetler, raporlar.</li><li>Oturumlar şube: üretir, düzeltir. Denetleyen üretmez.</li><li>Yayın ya da merge öncesi zorunlu kontrol; günlük örneklem denetimi.</li><li>Kalan madde oturuma gider, komisyon yeniden bakar; iki kez kalırsa standart önerisi.</li></ul></div>
+      <div><div class="lbl">Ortak stüdyo (Kamil + Hilmi)</div>
+        <ul class="small"><li>video-yapimcisi, stil-danismani, icerik-yazari, kaynak-dogrulayici, video-elestirmeni</li><li>Ortak ses ve avatar</li></ul></div>
+    </article>
+    <article class="card">
+      <h3>Güvenlik masası · Sina</h3>
+      <div class="say">"güvenlik masası siteye bak"<span>"açık var mı" · "sertleştir"</span></div>
+      <div><div class="lbl">Üyeler</div>
+        <ul><li><code>security-audit</code> (Cloudflare): kopyalama, kod gizleme, ödeme kilidi</li>
+        <li><code>security-and-hardening</code> + OMC <code>security-reviewer</code></li>
+        <li><code>/security-review</code>, sır/anahtar sızıntısı taraması</li><li>31 maddelik kontrol listesi (vibe coding 14 açığı dahil)</li></ul></div>
+      <div><div class="lbl">Kurallar</div>
+        <ul class="small"><li>Varsayılan salt okunur rapor; "düzelt" dersen ayrı dalda, testle, push yok.</li>
+        <li>Sır değerleri hiçbir çıktıya yazılmaz.</li>
+        <li>Yapay zekâ tarayıcılarını engelleyen öneri yok (SEO/GEO).</li>
+        <li>Web turunda saldırgan gözüyle referanslar; mağaza reddi taraması: app-store-compliance.</li></ul></div>
+    </article>
+
+    <article class="card">
+      <h3>Tasarım masası · Lale</h3>
+      <div class="say">"tasarım masası uygulama-1'e bak"<span>"bu ekran AI gibi" · "mağaza görselleri" · "marka tutarlı mı"</span></div>
+      <div><div class="lbl">Üyeler</div>
+        <ul><li>Arşivden: <code>design-ui-designer</code>, <code>design-ux-architect</code>, <code>design-brand-guardian</code></li>
+        <li><code>hallmark</code>, <code>impeccable</code> (cilalama), unslop (AI kokusu), diagram-design (diyagram), awesome-design-md</li>
+        <li>Accessibility Auditor, <code>design:</code> eleştiri / tasarım sistemi / metin, OMC <code>designer</code></li><li>Referans: Refero, Fontshare, 21st.dev, React Bits, Canvas UI</li></ul></div>
+      <div><div class="lbl">Kurallar</div>
+        <ul class="small"><li>Önce denetim ve yön önerisi; "uygula" dersen ayrı dalda, testle.</li>
+        <li>Uygulamalara analitik, SDK, uzaktan font girmez; erişilebilirlik kırpılmaz.</li>
+        <li>Ücretli görsel üretimi önce sorulur; mağazaya yükleme ve paylaşım sende.</li></ul></div>
+    </article>
+
+    <article class="card">
+      <h3>Hukuk masası · Faruk</h3>
+      <div class="say">"hukuk masası gizlilik sayfasına bak"<span>"KVKK uyumlu mu" · "bu sözleşmeyi incele"</span></div>
+      <div><div class="lbl">Üyeler</div>
+        <ul><li><code>legal</code> eklentisi: compliance-check, risk, review-contract, NDA</li>
+        <li>CC0 şablonlar: <code>General-Legal/legal-templates</code></li>
+        <li>KVKK eklemelerini hakem yapar (<code>legal</code> skill'leri ABD odaklı)</li></ul></div>
+      <div><div class="lbl">Kurallar</div>
+        <ul class="small"><li>Hukuki tavsiye değil; her çıktıda "avukata göster".</li>
+        <li>Önce kod okunur, yalnızca doğrulanmış gerçek yazılır; bilinmeyen <code>[DOLDURULACAK]</code> / <code>[DOĞRULANACAK]</code>.</li>
+        <li>Metin ile mağaza beyanı çelişirse ayrıca raporlanır.</li></ul></div>
+    </article>
+
+    <article class="card">
+      <h3>Denetim masası · Zeynep</h3>
+      <div class="say">"denetim masası siteyi tara"<span>"başkasına taratacağım, prompt ver"</span></div>
+      <div><div class="lbl">Üyeler (4 rol, paralel)</div>
+        <ul><li>Kıdemli mimar · uygulama güvenliği · UX/UI-erişilebilirlik · QA</li>
+        <li>Hakem bulguları kodda yeniden doğrular</li></ul></div>
+      <div><div class="lbl">Kurallar</div>
+        <ul class="small"><li>Rapor: <code>&lt;kök&gt;/_DERIN-DENETIM/&lt;tarih&gt;/&lt;proje&gt;.md</code>; projeye dosya yazılmaz.</li>
+        <li>Prompt modu: Cline / Kilo / Antigravity için hazır; sonuç gelince bulgular kodla doğrulanır.</li>
+        <li>Kod değişmez; düzeltme için ayrıca onay.</li></ul></div>
+    </article>
+
+    <article class="card">
+      <h3>Instagram masası</h3>
+      <div class="say">"instagram masası"<span>"instagrama bak" · "arşivden video yap" · "bu haftanın paylaşımları"</span></div>
+      <div><div class="lbl">Üyeler</div>
+        <ul><li>Hakem: <b>Hilmi</b></li><li>Analist · Arşivci · Kurgucu (ffmpeg) · Metin yazarı · Takipçi</li>
+        <li>Referans: <code>yihui-dev/awesome-opus5-5-videos</code> (MIT, yalnız okuma) · <code>athemeroy/awesome-claude-5-5-videos</code> (CC-BY, atıf zorunlu)</li>
+        <li>Stil danışmanı <code>stil-danismani</code> ajanı + Lemo-Opuscar (kuruluysa)</li></ul></div>
+      <div><div class="lbl">Kurallar</div>
+        <ul class="small"><li>Her gönderi ancak senin "paylaş" onayınla.</li>
+        <li>Bot takip/beğeni/DM yok; başkasının göründüğü eski fotoğraf onaysız kullanılmaz.</li></ul></div>
+    </article>
+
+    <article class="card">
+      <h3>YouTube masası · Kamil</h3>
+      <div class="say">"youtube masası"<span>"video fikri bul" · "senaryo yaz" · "bu videodan shorts çıkar"</span></div>
+      <div><div class="lbl">Üyeler</div>
+        <ul><li>Denetçi · Konu avcısı · Senarist · Paketçi · Kurgucu · SEO · Takipçi</li><li>Hakem <b>Kamil</b> içeriği planlar; <b>video yapımcısı</b> ajanı kodla kısa video üretir</li><li>Kuruluysa: <code>yt-*</code> skill'leri, <code>autoclip</code> (veri gönderimi kapalı)</li>
+        <li>Referans: <code>yihui-dev/awesome-opus5-5-videos</code> (MIT) · <code>athemeroy/awesome-claude-5-5-videos</code> (CC-BY, atıf zorunlu)</li>
+        <li>Stil danışmanı <code>stil-danismani</code> + Lemo-Opuscar (kuruluysa; stil dosyaları ticari kullanıma kapalı)</li>
+</ul></div>
+      <div><div class="lbl">Kurallar</div>
+        <ul class="small"><li>Yükleme ve yorum ancak senin onayınla.</li>
+        <li>Satın alınan abone, telifli müzik, onaysız otomatik paylaşım yok.</li></ul></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Dosyalar</h2>
+  <div class="box"><table>
+    <tr><th>Ne</th><th>Nerede</th></tr>
+    <tr><td>Pazarlama + oyun masası</td><td><code>~/.claude/skills/urun-masalari/SKILL.md</code></td></tr>
+    <tr><td>Tasarım masası</td><td><code>~/.claude/skills/tasarim-masasi/SKILL.md</code> · ajanlar <code>&lt;proje&gt;/.claude/agents/design-*</code></td></tr>
+    <tr><td>Güvenlik / hukuk / denetim</td><td><code>~/.claude/skills/guvenlik-masasi</code> · <code>hukuk-masasi</code> · <code>denetim-masasi</code></td></tr>
+    <tr><td>Denetim promptu (taşınabilir)</td><td><code>~/.claude/skills/denetim-masasi/prompt.md</code></td></tr>
+    <tr><td>Instagram / YouTube masası</td><td><code>~/.claude/skills/instagram-masasi</code> · <code>youtube-masasi</code></td></tr>
+    <tr><td>Takılınca (bütün masalar)</td><td><code>~/.claude/skills/hakki/takilinca.md</code>: nedeni bul, bir kez farklı dene, uzmana ver, olmadıysa "YAPILAMADI" yaz</td></tr>
+    <tr><td>Angarya (ücretsiz model)</td><td><code>~/.local/bin/ucretsiz</code>: ücretsiz modeller; sır ve kişi verisi gitmez</td></tr>
+    <tr><td>Güvenlik olayı</td><td><code>guvenlik-masasi</code> → "Olay anı" (durdur, kapıyı kapat, ölç, hukuk, düzelt, not)</td></tr>
+    <tr><td>Masa ajanları</td><td><code>&lt;proje&gt;/.claude/agents</code></td></tr>
+    <tr><td>Kapalı ajan arşivi</td><td><code>~/.claude/agents-disabled</code></td></tr>
+  </table></div>
+  <p class="small" style="margin-top:10px">Skill'ler yeni oturumda listeye girer; bu oturumda elle çağrılır.</p>
+</section>
+
+</main>
+
+<script src="nav.js"></script>

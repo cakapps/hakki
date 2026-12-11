@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>c'aK · Ev</title>
+<style>
+/* Giriş: dışarıdan ev, kapıdan girince AK Tower ve binalara asılı panolar. Görseller gorsel/ klasöründeki yer tutucu çizimler; kendi fotoğrafınla değiştirirsen data-q köşelerini ayarla. */
+:root{--paper:#f3eee3;--sheet:#fbf8f1;--ink:#23211d;--soft:#6b665c;--rule:#cfc6b4;--terra:#a4472f;--wood:#7a5a36;--wood2:#5e4426;
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--body:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:14.5px/1.5 var(--body);padding:28px 16px 40px;overflow-x:hidden}
+h1{font-family:var(--display);margin:0;text-wrap:balance}
+[hidden]{display:none!important}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--sheet);font:600 13px var(--mono);letter-spacing:.04em;box-shadow:3px 3px 0 var(--ink)}
+.btn:focus-visible,a:focus-visible,.kapi:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.kredi{font:500 11px var(--mono);color:var(--soft);margin-top:14px;text-align:center}
+
+/* Dışarısı */
+#ev{max-width:1100px;margin:0 auto;text-align:center}
+#ev h1{font-size:clamp(28px,4vw,40px)}
+#ev p{color:var(--soft);margin:6px 0 0}
+.sahne{position:relative;margin:26px auto 0;max-width:1000px}
+.sahne img{width:100%;height:auto;display:block;position:relative;z-index:1}
+.sahne::after{content:"";position:absolute;left:6%;right:6%;bottom:-2%;height:9%;background:radial-gradient(closest-side,rgba(35,33,29,.28),transparent);z-index:0}
+.kapi{all:unset;cursor:pointer;position:absolute;z-index:2;left:17.5%;top:50%;width:12.5%;height:38%;border:2px dashed transparent;border-radius:4px}
+.kapi span{position:absolute;left:50%;bottom:104%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--sheet);font:600 12px var(--mono);padding:5px 9px}
+.kapi:hover,.kapi:focus-visible{border-color:var(--terra);background:rgba(164,71,47,.08)}
+@media (prefers-reduced-motion:no-preference){
+  .kapi span{animation:sallan 2.4s ease-in-out infinite}
+  @keyframes sallan{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
+  .sahne{transition:transform 1.1s cubic-bezier(.6,0,.9,.4),opacity .35s .85s;transform-origin:24% 70%}
+  #ev.giriyor .sahne{transform:scale(9);opacity:0}
+  #ev.giriyor h1,#ev.giriyor p,#ev.giriyor .alt{opacity:0;transition:opacity .3s}
+  #ic.show .stage img{animation:acil 2.4s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes acil{from{transform:scale(1.35) translateY(8%);filter:brightness(.6)}to{transform:none;filter:none}}
+}
+.alt{margin-top:22px}
+
+/* İçerisi: fotoğraf 1000x1500 sahnede; panolar fotoğraf pikseliyle verilen dört köşeye matrix3d ile oturur. */
+#ic{max-width:1100px;margin:0 auto}
+.foto{position:relative;overflow:hidden;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:#9fb9c6;
+  width:min(100%,780px,calc((100vh - 120px) * .926));aspect-ratio:1000/1080;margin:0 auto}
+.stage{position:absolute;left:0;top:0;width:1000px;height:1500px;transform-origin:0 0}
+.stage img{width:1000px;height:1500px;display:block}
+.etiket{position:absolute;right:14px;top:14px;background:var(--sheet);border:2px solid var(--ink);padding:9px 13px;max-width:min(300px,46%);z-index:3}
+.etiket h1{font-size:clamp(19px,2.6vw,26px)}
+.etiket p{margin:4px 0 0;color:var(--soft);font-size:13px}
+.q{position:absolute;left:0;top:0;transform-origin:0 0;display:block;text-decoration:none;color:inherit}
+/* AK TOWER: cepheye monte kabartma harfler (channel letters): beyaz yüz, gri kenar, hafif gölge */
+.harf{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 0;
+  font:800 70px/1 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#fdfdfb;
+  text-shadow:1px 1px 0 #d4d7d8,2px 2px 0 #c2c6c8,3px 3px 0 #b0b5b8,4px 4px 0 #9ea4a8,5px 5px 0 #8f959a,8px 10px 7px rgba(10,25,35,.45)}
+.harf span{display:block;height:60px}
+.harf.ince{font-size:27px;padding:0;text-shadow:1px 1px 0 #c2c6c8,2px 2px 0 #9ea4a8,4px 5px 4px rgba(10,25,35,.45)}
+.harf.ince span{height:30px}
+.harf:hover,.harf:focus-visible{color:#fff;text-shadow:1px 1px 0 #d4d7d8,2px 2px 0 #c2c6c8,3px 3px 0 #b0b5b8,4px 4px 0 #9ea4a8,5px 5px 0 #8f959a,6px 6px 0 #858b90,10px 13px 9px rgba(10,25,35,.5)}
+.harf:focus-visible{outline:4px solid #f2b632;outline-offset:6px}
+/* Reklam panoları: ince metal çerçeve, düz renk, alt yazı, köşede ışık yansıması */
+.pano{border:5px solid #3a3a37;outline:2px solid #23211d;box-shadow:6px 8px 0 rgba(20,20,18,.35);overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;padding:10px 18px;font-family:var(--body)}
+.pano::after{content:"";position:absolute;left:58%;top:-30%;width:22%;height:160%;background:rgba(255,255,255,.13);transform:rotate(18deg);pointer-events:none}
+.pano b{display:block;font:900 52px/.95 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;text-transform:uppercase}
+.pano small{display:block;margin-top:10px;font:700 21px var(--mono);letter-spacing:.06em}
+.pano i{position:absolute;right:14px;top:10px;font:700 19px var(--mono);font-style:normal;padding:2px 7px;border:2px solid currentColor}
+.pano.sari{background:#f2b632;color:#23211d}.pano.mavi{background:#2f5d7c;color:#fbf8f1}.pano.yesil{background:#9cb08a;color:#1f2a1a}
+.pano.kizil{background:#a4472f;color:#fbf8f1}.pano.krem{background:#f3eee3;color:#23211d}.pano.krem b{color:#a4472f}
+.pano:hover,.pano:focus-visible{filter:brightness(1.12) saturate(1.05)}
+.pano:focus-visible{outline:5px solid #f2b632}
+.liste{display:none}
+@media (prefers-reduced-motion:no-preference){
+  #ic.show .q{animation:yan .5s both}
+  #ic.show .q:nth-of-type(2){animation-delay:1s}#ic.show .q:nth-of-type(3){animation-delay:1.3s}#ic.show .q:nth-of-type(4){animation-delay:1.5s}
+  #ic.show .q:nth-of-type(5){animation-delay:1.7s}#ic.show .q:nth-of-type(6){animation-delay:1.9s}#ic.show .q:nth-of-type(7){animation-delay:2.1s}
+  @keyframes yan{0%,60%{opacity:0}70%{opacity:1}78%{opacity:.4}100%{opacity:1}}
+  .pano,.harf{transition:filter .2s,text-shadow .2s}
+}
+.geri{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.geri a.btn{color:var(--ink)}
+@media (max-width:620px){
+  .etiket{clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;border:0} /* başlık ekran okuyucuda kalır, dar ekranda harfleri örtmez */
+  .liste{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:780px;margin:14px auto 0}
+  .liste a{min-height:44px;display:flex;align-items:center;padding:6px 10px;border:2px solid var(--ink);font:700 14px var(--body);text-decoration:none;color:var(--ink);background:var(--sheet)}
+}
+</style>
+</head>
+<body>
+
+<section id="ev" aria-labelledby="evb">
+  <h1 id="evb">c'aK</h1>
+  <p>Sıradan bir ev gibi duruyor. Kapıya dokun.</p>
+  <div class="sahne">
+    <img src="gorsel/ev.svg" width="1600" height="582" alt="Bahçeli, modern, iki katlı bir ev">
+    <button class="kapi" id="kapi" type="button" aria-label="Kapıdan içeri gir"><span>kapı burada ↓</span></button>
+  </div>
+  <div class="alt"><button class="btn" id="gir" type="button">İçeri gir →</button></div>
+</section>
+
+<section id="ic" hidden aria-labelledby="icb">
+  <div class="foto">
+    <div class="etiket"><h1 id="icb">İçerisi dışarıdan büyük.</h1><p>Kapının arkasında bütün şirket. Kuleye ya da bir panoya dokun.</p></div>
+    <div class="stage" id="stage">
+      <img src="gorsel/gokdelen.svg" width="1000" height="1500" alt="Çizim: AK Tower ve çevresindeki binalar">
+      <!-- data-q: sol üst, sağ üst, sağ alt, sol alt köşe (fotoğraf pikseli) -->
+      <a class="q harf" href="kule.html" aria-label="AK Tower: binaya gir, katlarda çalışanları gör" style="width:200px;height:540px" data-q="318,480 486,452 488,986 266,1012"><span>A</span><span>K</span><span></span><span>T</span><span>O</span><span>W</span><span>E</span><span>R</span></a>
+      <a class="q harf ince" href="kule.html" aria-label="Hakkı, CEO: AK Tower" tabindex="-1" style="width:40px;height:330px" data-q="507,520 541,514 543,850 507,862"><span>H</span><span>A</span><span>K</span><span>K</span><span>I</span><span>·</span><span>C</span><span>E</span><span>O</span></a>
+      <a class="q pano mavi" href="kule.html#akis" style="width:340px;height:300px" data-q="818,962 984,956 984,1108 818,1114"><i>CANLI</i><b>Veri<br>akışı</b><small>görev iner · rapor çıkar →</small></a>
+      <a class="q pano krem" href="ofis.html" style="width:520px;height:250px" data-q="404,1118 668,1083 670,1212 404,1248"><i>ODA ODA</i><b>Ofis</b><small>oda oda · kim nerede oturur</small></a>
+      <a class="q pano yesil" href="masalar.html" style="width:340px;height:220px" data-q="54,986 224,976 222,1084 56,1094"><b>Masalar</b><small>kim ne yapar</small></a>
+      <a class="q pano kizil" href="acik-isler.html" style="width:400px;height:220px" data-q="246,1224 448,1338 448,1424 246,1342"><b>Açık<br>işler</b><small>sende · sürüyor</small></a>
+    </div>
+  </div>
+  <nav class="liste" aria-label="Panolar (liste)"><a href="kule.html">AK Tower</a><a href="kule.html#akis">Veri akışı</a><a href="ofis.html">Ofis</a><a href="masalar.html">Masalar</a><a href="acik-isler.html">Açık işler</a></nav>
+  <div class="geri"><a class="btn" href="kule.html">Gökdelene çık ↑</a><button class="btn" id="cik" type="button">← Evi dışarıdan gör</button></div>
+</section>
+
+<p class="kredi">Görseller yer tutucu çizimdir (MIT, depoyla birlikte).</p>
+
+<script src="nav.js"></script>
+<script>
+const ev=document.getElementById("ev"),ic=document.getElementById("ic");
+const azHareket=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function icerde(){ev.hidden=true;ev.classList.remove("giriyor");ic.hidden=false;ic.classList.remove("show");void ic.offsetWidth;ic.classList.add("show");sessionStorage.setItem("icerde","1");scrollTo(0,0)}
+function gir(){if(azHareket)return icerde();ev.classList.add("giriyor");setTimeout(icerde,1200)}
+document.getElementById("kapi").addEventListener("click",gir);
+document.getElementById("gir").addEventListener("click",gir);
+document.getElementById("cik").addEventListener("click",()=>{ic.hidden=true;ev.hidden=false;sessionStorage.removeItem("icerde")});
+// Pano yerleştirme: kutunun dört köşesini fotoğraftaki dört noktaya eşleyen perspektif (homografi) matrisi.
+function quad(w,h,[x0,y0,x1,y1,x2,y2,x3,y3]){
+  const dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,det=dx1*dy2-dx2*dy1;
+  const g=(dx3*dy2-dx2*dy3)/det,k=(dx1*dy3-dx3*dy1)/det;
+  const a=x1-x0+g*x1,b=x3-x0+k*x3,d=y1-y0+g*y1,e=y3-y0+k*y3;
+  return `matrix3d(${a/w},${d/w},0,${g/w},${b/h},${e/h},0,${k/h},0,0,1,0,${x0},${y0},0,1)`;
+}
+for(const el of document.querySelectorAll(".q"))el.style.transform=quad(el.offsetWidth||parseFloat(el.style.width),parseFloat(el.style.height),el.dataset.q.split(/[ ,]/).map(Number));
+const stage=document.getElementById("stage"),Y0=400; // görünen kesit: fotoğrafın y 400-1480 arası
+new ResizeObserver(([e])=>{const s=e.contentRect.width/1000;stage.style.transform=`translateY(${-Y0*s}px) scale(${s})`}).observe(stage.parentElement);
+if(location.hash==="#ic"||sessionStorage.getItem("icerde"))icerde();
+</script>
+</body>
+</html>

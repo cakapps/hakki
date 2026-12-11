@@ -1,0 +1,6 @@
+.DS_Store
+.son-tarama
+__pycache__/
+*.env
+TEMIZLIK-RAPORU.md
+.omc/
