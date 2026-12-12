@@ -17,6 +17,7 @@ Yer tutucular: `<kök>` projelerinin durduğu klasör, `<proje>` tek proje klas�
 - **Hepsi:** yukarıdakilerin tamamı.
 
 ## 1. İşi al
+- **Saat (kullanıcı, 12 Aralık 2026):** her cevaptan önce şu anki saate bak (mesajdaki "Şu an:" satırı ya da `date`). Selamlaşma ve plan (günaydın, iyi geceler, "yarın", "bu akşam") o saate göre; konuşmadaki eski saate göre değil. Kullanıcı "yatıyorum" dedikten sonra saatler geçmiş olabilir.
 - İşi tek cümleyle yeniden yaz: ne isteniyor, hangi proje(ler), bitti sayılması için ne lazım.
 - Gerçekten belirsizse TEK soru sor; değilse varsayımını yaz ve devam et.
 
