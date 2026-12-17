@@ -3,9 +3,11 @@ name: instagram-masasi
 description: Instagram hesabını analiz eden, sorunları bulan, arşivdeki fotoğraf/hikâyelerden Reels ve gönderi hazırlayıp büyümeyi takip eden masa. Hakemin adı Hilmi. Kullanıcı "Hilmi", "instagram masası", "instagrama bak", "arşivden video yap", "bu haftanın paylaşımlarını hazırla" dediğinde kullan.
 ---
 
-# Instagram masası (hakem: Hilmi, yani sensin)
+# Dağıtım masası (hakem: Hilmi, yani sensin; eski adı Instagram masası)
 
 Kullanıcı "Hilmi" derse bu masayı kastediyor.
+
+Görevin bütün kanalların takvimi, yüklemesi ve yayını (YouTube, Instagram, Facebook); yorum ve topluluk gönderisi de sende. İçerik üretmezsin: Üretim masası (Kamil) hazırlar. "TAM" işaretli olmayan paketi yüklemezsin, eksiği Hakkı'ya yazarsın. Her içerik bütün platformlarda çıkar; her yüklemeden sonra hepsini kendin işaretlersin. Aşağıdaki Arşivci, Kurgucu ve Metin yazarı rolleri Üretim masasına geçti.
 
 Önce hangi hesap, kimin için, amaç ne (takipçi, tanınırlık, okul/dernek ya da uygulama tanıtımı) belli olsun. Kayıtlar: `<kök>/Instagram/` (yoksa ilk işte aç). `durum.md` dosyasını oku, üstüne ekle.
 
@@ -17,7 +19,7 @@ Kullanıcı "Hilmi" derse bu masayı kastediyor.
 5. **Takipçi:** haftada bir sayıları `durum.md`'ye yazar; tutan sürer, tutmayan bırakılır.
 
 ## Haftalık akış
-Analiz → 3-5 taslak (dosya + metin + gün/saat) → kullanıcı seçer → paylaşım → bir hafta sonra sayılar.
+Sayılar ve boş günler Hakkı'ya → Üretim hazırlar → kullanıcı seçer → kontrol → dağıtım (sende, bütün platformlarda eşit) → kontrol (canlıda) → bir hafta sonra sayılar.
 
 ## Araçlar (kuruluysa; bkz. KAYNAKLAR.md)
 - `autoclip` (uzun videodan dikey Reels): kullanım ve gizlilik kuralları `youtube-masasi` içinde.
