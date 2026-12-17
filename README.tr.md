@@ -40,11 +40,20 @@ Ajan eksikse önce eldekilere, sonra senin arşivine (`~/.claude/agents-disabled
 | Tasarım | Lale (`tasarim-masasi`) | Arayüz, marka tutarlılığı, erişilebilirlik, diyagram. Önce yön önerir. | “Lale, bu ekran yapay zekâ işi gibi duruyor.” |
 | Hukuk | Faruk (`hukuk-masasi`) | Gizlilik politikası, kullanım şartları, sözleşme taslağı. Hukuki tavsiye değildir. | “Faruk, gizlilik sayfasına bak.” |
 | Denetim | Zeynep (`denetim-masasi`) | Baştan sona tarama: mimari, güvenlik, kullanılabilirlik, test. | “Zeynep, bu siteyi tara.” |
-| YouTube | Kamil (`youtube-masasi`) | Konu, senaryo, başlık, kapak, SEO, Shorts. | “Kamil, video fikri bul.” |
-| Instagram | Hilmi (`instagram-masasi`) | Hesap analizi, arşivinden Reels ve gönderi, takip. | “Hilmi, bu haftanın paylaşımlarını hazırla.” |
+| Üretim | Kamil (`youtube-masasi`) | Bütün kanalların içeriğini üretir: konu, senaryo, başlık, kapak, SEO, Shorts. Yüklemez. | “Kamil, video fikri bul.” |
+| Dağıtım | Hilmi (`instagram-masasi`) | Hazır paketi bütün platformlara yükler, zamanlar; takvim ve analiz. Üretmez. | “Hilmi, bu haftanın paketlerini yükle.” |
 | İK ve repo | Rasim (`repo-masasi`) | Dış araç için tekrar, lisans ve güvenlik süzgeci; ajan kadrosu. | “Rasim, bu repoyu alalım mı?” |
 | Pazarlama | Osman (`urun-masalari`) | Fiyat, rakipler, mağaza sayfası, lansman taslakları. | “Osman, fiyata bir bak.” |
 | Oyun | Selman (`urun-masalari`) | Oyun döngüsü, ekonomi, bölüm akışı. Koda dokunmaz. | “Selman, bölümler çok mu zor?” |
+
+### Masa düzeni
+
+Hakkı işi sahibine verir, kuralı koyar, sonucu sorgular; kendisi üretmez, yüklemez.
+
+Akış: **Üretim → Kontrol → Dağıtım → Kontrol.** Üretim masası (Kamil) bütün kanalların içeriğini hazırlar; kontrol ajanları yayından önce bakar; dağıtım masası (Hilmi) bütün platformlara yükler; `dagitim-dogrulayici` canlıda eşitliği denetler.
+
+- Her içerik bütün platformlarda çıkar; biri eksikse iş bitmiş sayılmaz.
+- Üretim paketi "TAM" diye işaretler. TAM işaretli paket yüklenir; işaretsiz paket üretime geri döner.
 
 ### Ajanlar
 
@@ -56,7 +65,8 @@ Ajan eksikse önce eldekilere, sonra senin arşivine (`~/.claude/agents-disabled
 | `video-elestirmeni` | Videoyu yayından önce 15 maddelik listeyle ölçer. | YouTube, Instagram |
 | `icerik-yazari` | Kanca, senaryo, açıklama ve sabit yorum yazar. | YouTube, Instagram |
 | `stil-danismani` | Videoya ya da görsele 2-3 stil önerir (Lemo-Opuscar ayrıca kurulur). | YouTube, Instagram |
-| `kamil` | İçeriği baştan sona planlar, üretimi video yapımcısına verir. | YouTube |
+| `kamil` | İçeriği baştan sona planlar, üretimi video yapımcısına verir. | Üretim |
+| `dagitim-dogrulayici` | Yüklenen ve zamanlanan içeriğin bütün platformlarda eşit olup olmadığına bakar, boş günleri listeler; yalnız okur. | Dağıtım, Hakkı |
 
 Masaların kullandığı bazı skill ve ajanlar üçüncü tarafa ait, bu depoda gelmez.
 
@@ -78,7 +88,7 @@ Skill dosyaları, ajanlar ve sayfalar Türkçe. Yalnız README'ler çevrildi.
 |---|---|
 | `skills/hakki/` | CEO skill'i, ortak "takılınca" sırası, `duzeltmeler.py` (kendi yazdığın mesajları oturum dökümlerinden toplar; model ve ağ kullanmaz) |
 | `skills/*-masasi/`, `skills/urun-masalari/` | Masalar: güvenlik, tasarım, hukuk, denetim, YouTube, Instagram, İK ve repo, pazarlama ve oyun |
-| `agents/` | Kaynak doğrulayıcı, kullanıcı test uzmanı, video yapımcısı ve eleştirmeni, içerik yazarı, stil danışmanı, Kamil |
+| `agents/` | Kaynak doğrulayıcı, kullanıcı test uzmanı, video yapımcısı ve eleştirmeni, içerik yazarı, stil danışmanı, Kamil, dağıtım doğrulayıcı |
 | `sablonlar/` | Boş kayıt ve karne şablonları, denetim standartları, örnek "Canlıya al" kuralı |
 | `sayfalar/` | Örnek verili, yerel HTML ofis sayfaları |
 | `araclar/ucretsiz` | Angarya metin işini yerel bir yönlendiriciyle ücretsiz modele gönderen küçük betik |

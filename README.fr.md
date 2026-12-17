@@ -42,11 +42,20 @@ S'il manque un agent, il regarde d'abord les actifs, puis votre propre archive (
 | Design | Lale (`tasarim-masasi`) | Interface, cohérence de marque, accessibilité, schémas. Propose d'abord une direction. | «Lale, cet écran fait « généré par IA ».» |
 | Juridique | Faruk (`hukuk-masasi`) | Brouillons de confidentialité, conditions et contrats. Pas un conseil juridique. | «Faruk, regarde la page de confidentialité.» |
 | Audit | Zeynep (`denetim-masasi`) | Revue de bout en bout : architecture, sécurité, ergonomie, tests. | «Zeynep, passe ce site au crible.» |
-| YouTube | Kamil (`youtube-masasi`) | Sujets, scripts, titres, miniatures, SEO, Shorts. | «Kamil, trouve-moi une idée de vidéo.» |
-| Instagram | Hilmi (`instagram-masasi`) | Analyse du compte, Reels et posts tirés de votre archive, suivi. | «Hilmi, prépare les posts de la semaine.» |
+| Production | Kamil (`youtube-masasi`) | Produit le contenu de toutes les chaînes : sujets, scripts, titres, miniatures, SEO, Shorts. Ne publie rien. | «Kamil, trouve-moi une idée de vidéo.» |
+| Distribution | Hilmi (`instagram-masasi`) | Met en ligne et programme le paquet terminé sur toutes les plateformes ; calendrier et suivi. Ne produit pas. | «Hilmi, mets en ligne les paquets de la semaine.» |
 | Recrutement et dépôts | Rasim (`repo-masasi`) | Filtre les outils externes : doublon, licence, sécurité ; tient l'effectif des agents. | «Rasim, on prend ce dépôt ?» |
 | Marketing | Osman (`urun-masalari`) | Prix, concurrents, fiche de boutique, brouillons de lancement. | «Osman, regarde le prix.» |
 | Jeux | Selman (`urun-masalari`) | Boucle de jeu, économie, rythme des niveaux. Ne touche pas au code. | «Selman, les niveaux sont-ils trop durs ?» |
+
+### Organisation des bureaux
+
+Hakkı confie le travail à son responsable, fixe les règles et demande le résultat ; il ne produit ni ne met en ligne lui-même.
+
+Le déroulé : **Production → Contrôle → Distribution → Contrôle.** Le bureau de production (Kamil) prépare le contenu de toutes les chaînes ; les agents de contrôle le regardent avant la sortie ; le bureau de distribution (Hilmi) le met en ligne sur toutes les plateformes ; `dagitim-dogrulayici` vérifie en direct que tout est identique.
+
+- Chaque contenu sort sur toutes les plateformes ; s'il en manque une, le travail n'est pas terminé.
+- La production marque le paquet « TAM » (complet). Un paquet marqué TAM est mis en ligne ; sinon il retourne à la production.
 
 ### Les agents
 
@@ -58,7 +67,8 @@ S'il manque un agent, il regarde d'abord les actifs, puis votre propre archive (
 | `video-elestirmeni` | Passe la vidéo à une liste de 15 points avant publication. | YouTube, Instagram |
 | `icerik-yazari` | Écrit accroches, scripts, descriptions et commentaires épinglés. | YouTube, Instagram |
 | `stil-danismani` | Propose 2-3 styles pour une vidéo ou un visuel (Lemo-Opuscar s'installe à part). | YouTube, Instagram |
-| `kamil` | Planifie le contenu de bout en bout et confie la production au producteur vidéo. | YouTube |
+| `kamil` | Planifie le contenu de bout en bout et confie la production au producteur vidéo. | Production |
+| `dagitim-dogrulayici` | Vérifie que le contenu mis en ligne et programmé est identique sur toutes les plateformes et liste les jours vides ; lecture seule. | Distribution, Hakkı |
 
 Certains skills et agents utilisés par les bureaux appartiennent à des tiers et ne sont pas fournis dans ce dépôt.
 
@@ -80,7 +90,7 @@ Les fichiers de skills, les agents et les pages sont en turc. Seuls les README s
 |---|---|
 | `skills/hakki/` | Le skill du PDG, la routine commune « quand ça bloque », `duzeltmeler.py` (rassemble vos propres messages à partir des transcriptions ; sans modèle ni réseau) |
 | `skills/*-masasi/`, `skills/urun-masalari/` | Bureaux : sécurité, design, juridique, audit, YouTube, Instagram, recrutement et dépôts, marketing et jeux |
-| `agents/` | Vérificateur de sources, testeur utilisateur, producteur et critique vidéo, rédacteur, conseiller de style, Kamil |
+| `agents/` | Vérificateur de sources, testeur utilisateur, producteur et critique vidéo, rédacteur, conseiller de style, Kamil, vérificateur de distribution |
 | `sablonlar/` | Modèles vides de journaux et de notes, standards d'audit, exemple de règle « mise en production » |
 | `sayfalar/` | Pages HTML locales du bureau, avec des données d'exemple |
 | `araclar/ucretsiz` | Un petit script qui envoie les corvées de texte à des modèles gratuits via un routeur local |

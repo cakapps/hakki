@@ -42,11 +42,20 @@ Si falta un agente, mira primero los activos y luego tu propio archivo (`~/.clau
 | Diseño | Lale (`tasarim-masasi`) | Interfaz, coherencia de marca, accesibilidad, diagramas. Primero propone un rumbo. | “Lale, esta pantalla parece hecha por una IA.” |
 | Legal | Faruk (`hukuk-masasi`) | Borradores de privacidad, condiciones y contratos. No es asesoramiento jurídico. | “Faruk, mira la página de privacidad.” |
 | Auditoría | Zeynep (`denetim-masasi`) | Revisión de principio a fin: arquitectura, seguridad, usabilidad, pruebas. | “Zeynep, revisa este sitio.” |
-| YouTube | Kamil (`youtube-masasi`) | Temas, guiones, títulos, miniaturas, SEO, Shorts. | “Kamil, búscame una idea de vídeo.” |
-| Instagram | Hilmi (`instagram-masasi`) | Análisis de la cuenta, Reels y publicaciones de tu archivo, seguimiento. | “Hilmi, prepara las publicaciones de la semana.” |
+| Producción | Kamil (`youtube-masasi`) | Produce el contenido de todos los canales: temas, guiones, títulos, miniaturas, SEO, Shorts. No sube nada. | “Kamil, búscame una idea de vídeo.” |
+| Distribución | Hilmi (`instagram-masasi`) | Sube y programa el paquete terminado en todas las plataformas; calendario y analítica. No produce. | “Hilmi, sube los paquetes de la semana.” |
 | Fichajes y repos | Rasim (`repo-masasi`) | Filtra herramientas externas por duplicado, licencia y seguridad; lleva la plantilla de agentes. | “Rasim, ¿nos quedamos con este repo?” |
 | Marketing | Osman (`urun-masalari`) | Precios, competidores, ficha de la tienda, borradores de lanzamiento. | “Osman, mira el precio.” |
 | Juegos | Selman (`urun-masalari`) | Bucle de juego, economía, ritmo de niveles. No toca el código. | “Selman, ¿son demasiado difíciles los niveles?” |
+
+### Orden de las mesas
+
+Hakkı entrega el encargo a su responsable, pone las reglas y pide el resultado; él mismo no produce ni sube nada.
+
+El flujo: **Producción → Control → Distribución → Control.** La mesa de producción (Kamil) prepara el contenido de todos los canales; los agentes de control lo revisan antes de publicar; la mesa de distribución (Hilmi) lo sube a todas las plataformas; `dagitim-dogrulayici` comprueba en vivo que sea igual en todas.
+
+- Cada contenido sale en todas las plataformas; si falta una, el trabajo no está terminado.
+- Producción marca el paquete como "TAM" (completo). Se sube el paquete marcado TAM; el que no lo está vuelve a producción.
 
 ### Agentes
 
@@ -58,7 +67,8 @@ Si falta un agente, mira primero los activos y luego tu propio archivo (`~/.clau
 | `video-elestirmeni` | Mide el vídeo con una lista de 15 puntos antes de publicar. | YouTube, Instagram |
 | `icerik-yazari` | Escribe ganchos, guiones, descripciones y comentarios fijados. | YouTube, Instagram |
 | `stil-danismani` | Propone 2-3 estilos para un vídeo o imagen (Lemo-Opuscar se instala aparte). | YouTube, Instagram |
-| `kamil` | Planifica el contenido de principio a fin y pasa la producción al productor de vídeo. | YouTube |
+| `kamil` | Planifica el contenido de principio a fin y pasa la producción al productor de vídeo. | Producción |
+| `dagitim-dogrulayici` | Comprueba que el contenido subido y programado sea igual en todas las plataformas y lista los días vacíos; solo lee. | Distribución, Hakkı |
 
 Algunos skills y agentes que usan las mesas son de terceros y no vienen en este repositorio.
 
@@ -80,7 +90,7 @@ Los archivos de skills, los agentes y las páginas están en turco. Solo se han 
 |---|---|
 | `skills/hakki/` | El skill del CEO, la rutina común para cuando algo se atasca, `duzeltmeler.py` (recoge tus propios mensajes de las transcripciones; sin modelo y sin red) |
 | `skills/*-masasi/`, `skills/urun-masalari/` | Mesas: seguridad, diseño, legal, auditoría, YouTube, Instagram, contratación y repositorios, marketing y juegos |
-| `agents/` | Verificador de fuentes, probador de usuario, productor y crítico de vídeo, redactor, asesor de estilo, Kamil |
+| `agents/` | Verificador de fuentes, probador de usuario, productor y crítico de vídeo, redactor, asesor de estilo, Kamil, verificador de distribución |
 | `sablonlar/` | Plantillas vacías de registro y puntuación, estándares de auditoría, ejemplo de regla "a producción" |
 | `sayfalar/` | Páginas HTML locales de la oficina, con datos de ejemplo |
 | `araclar/ucretsiz` | Un pequeño script que envía el trabajo de texto pesado a modelos gratuitos a través de un enrutador local |

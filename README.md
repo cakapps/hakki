@@ -42,11 +42,20 @@ If an agent is missing, it looks at the active ones first, then in your own arch
 | Design | Lale (`tasarim-masasi`) | Interface, brand consistency, accessibility, diagrams. Suggests a direction first. | “Lale, this screen looks AI-made.” |
 | Legal | Faruk (`hukuk-masasi`) | Drafts privacy policies, terms and contracts. Not legal advice. | “Faruk, look at the privacy page.” |
 | Audit | Zeynep (`denetim-masasi`) | End-to-end review: architecture, security, usability, tests. | “Zeynep, scan this site.” |
-| YouTube | Kamil (`youtube-masasi`) | Topics, scripts, titles, thumbnails, SEO, Shorts. | “Kamil, find me a video idea.” |
-| Instagram | Hilmi (`instagram-masasi`) | Account analysis, Reels and posts from your archive, tracking. | “Hilmi, prepare this week’s posts.” |
+| Production | Kamil (`youtube-masasi`) | Produces the content for every channel: topics, scripts, titles, thumbnails, SEO, Shorts. Does not upload. | “Kamil, find me a video idea.” |
+| Distribution | Hilmi (`instagram-masasi`) | Uploads and schedules the finished package on every platform; calendar and analytics. Does not produce. | “Hilmi, upload this week’s packages.” |
 | Hiring and repos | Rasim (`repo-masasi`) | Screens outside tools for overlap, license and safety; keeps the agent roster. | “Rasim, should we take this repo?” |
 | Marketing | Osman (`urun-masalari`) | Pricing, competitors, store page, launch drafts. | “Osman, look at the price.” |
 | Games | Selman (`urun-masalari`) | Game loop, economy, level flow. Does not touch the code. | “Selman, are the levels too hard?” |
+
+### Desk order
+
+Hakkı hands the job to its owner, sets the rules and asks for the result; it does not produce or upload anything itself.
+
+The flow: **Production → Check → Distribution → Check.** The production desk (Kamil) prepares the content for every channel; the check agents look at it before release; the distribution desk (Hilmi) uploads it to every platform; `dagitim-dogrulayici` checks parity live.
+
+- Every piece goes out on every platform; if one is missing, the job is not done.
+- Production marks the package "TAM" (complete). A package marked TAM gets uploaded; an unmarked one goes back to production.
 
 ### Agents
 
@@ -58,7 +67,8 @@ If an agent is missing, it looks at the active ones first, then in your own arch
 | `video-elestirmeni` | Measures a video against a 15-point list before publishing. | YouTube, Instagram |
 | `icerik-yazari` | Writes hooks, scripts, captions and pinned comments. | YouTube, Instagram |
 | `stil-danismani` | Suggests 2-3 styles for a video or visual (Lemo-Opuscar is installed separately). | YouTube, Instagram |
-| `kamil` | Plans the content end to end and hands production to the video producer. | YouTube |
+| `kamil` | Plans the content end to end and hands production to the video producer. | Production |
+| `dagitim-dogrulayici` | Checks that uploaded and scheduled content is the same on every platform and lists empty days; read-only. | Distribution, Hakkı |
 
 Some skills and agents the desks use belong to third parties and do not ship in this repository.
 
@@ -80,7 +90,7 @@ The skill files, agents and pages are written in Turkish. Only the READMEs are t
 |---|---|
 | `skills/hakki/` | The CEO skill, the shared "when stuck" routine, `duzeltmeler.py` (collects your own messages from session transcripts; no model, no network) |
 | `skills/*-masasi/`, `skills/urun-masalari/` | Desks: security, design, legal, audit, YouTube, Instagram, hiring and repos, marketing and games |
-| `agents/` | Source checker, user tester, video producer and critic, content writer, style advisor, Kamil |
+| `agents/` | Source checker, user tester, video producer and critic, content writer, style advisor, Kamil, distribution verifier |
 | `sablonlar/` | Empty logs and scorecards, audit standards, an example "ship it" rule |
 | `sayfalar/` | Local HTML office pages with sample data |
 | `araclar/ucretsiz` | A small script that sends grunt text work to free models through a local router |

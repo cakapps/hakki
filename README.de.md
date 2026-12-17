@@ -42,11 +42,20 @@ Fehlt ein Agent, schaut er erst bei den aktiven, dann in deinem eigenen Archiv (
 | Design | Lale (`tasarim-masasi`) | Oberfläche, Markenbild, Barrierefreiheit, Diagramme. Schlägt erst eine Richtung vor. | “Lale, dieser Bildschirm sieht nach KI aus.” |
 | Recht | Faruk (`hukuk-masasi`) | Entwürfe für Datenschutz, Bedingungen und Verträge. Keine Rechtsberatung. | “Faruk, schau dir die Datenschutzseite an.” |
 | Audit | Zeynep (`denetim-masasi`) | Prüfung von vorn bis hinten: Architektur, Sicherheit, Bedienbarkeit, Tests. | “Zeynep, scanne diese Website.” |
-| YouTube | Kamil (`youtube-masasi`) | Themen, Skripte, Titel, Vorschaubilder, SEO, Shorts. | “Kamil, such mir eine Videoidee.” |
-| Instagram | Hilmi (`instagram-masasi`) | Kontoanalyse, Reels und Beiträge aus deinem Archiv, Zahlen verfolgen. | “Hilmi, bereite die Beiträge der Woche vor.” |
+| Produktion | Kamil (`youtube-masasi`) | Erstellt den Inhalt für alle Kanäle: Themen, Skripte, Titel, Vorschaubilder, SEO, Shorts. Lädt nicht hoch. | “Kamil, such mir eine Videoidee.” |
+| Verteilung | Hilmi (`instagram-masasi`) | Lädt das fertige Paket auf alle Plattformen hoch und plant es ein; Kalender und Auswertung. Produziert nicht. | “Hilmi, lade die Pakete dieser Woche hoch.” |
 | Personal und Repos | Rasim (`repo-masasi`) | Prüft fremde Werkzeuge auf Doppelung, Lizenz und Sicherheit; führt die Agentenliste. | “Rasim, nehmen wir dieses Repo?” |
 | Marketing | Osman (`urun-masalari`) | Preise, Wettbewerber, Store-Seite, Entwürfe zum Start. | “Osman, schau dir den Preis an.” |
 | Spiele | Selman (`urun-masalari`) | Spielschleife, Ökonomie, Levelverlauf. Fasst den Code nicht an. | “Selman, sind die Level zu schwer?” |
+
+### Tischordnung
+
+Hakkı gibt den Auftrag an den zuständigen Tisch, legt die Regeln fest und fragt das Ergebnis ab; selbst produziert oder lädt er nichts hoch.
+
+Der Ablauf: **Produktion → Prüfung → Verteilung → Prüfung.** Der Produktionstisch (Kamil) erstellt den Inhalt für alle Kanäle; die Prüfagenten sehen ihn vor der Veröffentlichung an; der Verteilungstisch (Hilmi) lädt ihn auf alle Plattformen hoch; `dagitim-dogrulayici` prüft live die Gleichheit.
+
+- Jeder Inhalt erscheint auf allen Plattformen; fehlt eine, gilt der Auftrag nicht als erledigt.
+- Die Produktion markiert das Paket mit „TAM“ (vollständig). Ein TAM-Paket wird hochgeladen; ein unmarkiertes geht zurück an die Produktion.
 
 ### Die Agenten
 
@@ -58,7 +67,8 @@ Fehlt ein Agent, schaut er erst bei den aktiven, dann in deinem eigenen Archiv (
 | `video-elestirmeni` | Misst das Video vor der Veröffentlichung an 15 Punkten. | YouTube, Instagram |
 | `icerik-yazari` | Schreibt Aufhänger, Skripte, Beschreibungen und angeheftete Kommentare. | YouTube, Instagram |
 | `stil-danismani` | Schlägt 2-3 Stile für Video oder Grafik vor (Lemo-Opuscar wird separat installiert). | YouTube, Instagram |
-| `kamil` | Plant den Inhalt komplett und gibt die Produktion an den Videoproduzenten. | YouTube |
+| `kamil` | Plant den Inhalt komplett und gibt die Produktion an den Videoproduzenten. | Produktion |
+| `dagitim-dogrulayici` | Prüft, ob hochgeladene und geplante Inhalte auf allen Plattformen gleich sind, und listet leere Tage; nur lesend. | Verteilung, Hakkı |
 
 Manche Skills und Agenten, die die Tische nutzen, stammen von Dritten und liegen nicht in diesem Repository.
 
@@ -80,7 +90,7 @@ Skill-Dateien, Agenten und Seiten sind auf Türkisch. Übersetzt sind nur die RE
 |---|---|
 | `skills/hakki/` | Der CEO-Skill, der gemeinsame Ablauf für „wenn es hakt", `duzeltmeler.py` (sammelt deine eigenen Nachrichten aus den Sitzungsprotokollen; ohne Modell, ohne Netz) |
 | `skills/*-masasi/`, `skills/urun-masalari/` | Tische: Sicherheit, Design, Recht, Audit, YouTube, Instagram, Personal und Repos, Marketing und Spiele |
-| `agents/` | Quellenprüfer, Nutzertester, Videoproduzent und -kritiker, Texter, Stilberater, Kamil |
+| `agents/` | Quellenprüfer, Nutzertester, Videoproduzent und -kritiker, Texter, Stilberater, Kamil, Verteilungsprüfer |
 | `sablonlar/` | Leere Vorlagen für Protokolle und Bewertungen, Auditstandards, Beispielregel „live schalten" |
 | `sayfalar/` | Lokale HTML-Büroseiten mit Beispieldaten |
 | `araclar/ucretsiz` | Ein kleines Skript, das Textfleißarbeit über einen lokalen Router an kostenlose Modelle schickt |
