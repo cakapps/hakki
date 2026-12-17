@@ -61,12 +61,12 @@ Hakkı 把任务交给负责的人，定规矩，追问结果；他自己不制�
 
 | 代理 | 做什么 | 谁来调用 |
 |---|---|---|
-| `kaynak-dogrulayici` | 对照来源核查经文引用、引语、日期和人名；不改正文。 | YouTube、Instagram、Hakkı |
+| `kaynak-dogrulayici` | 对照来源核查经文引用、引语、日期和人名；不改正文。 | 制作、Hakkı |
 | `kullanici-test-uzmani` | 在模拟器里像第一次用的人那样操作应用，把卡住的地方配截图记下来。 | 设计、游戏 |
-| `video-yapimcisi` | 根据通过的脚本用代码生成带配音和字幕的竖屏视频。 | YouTube、Instagram |
-| `video-elestirmeni` | 发布前按 15 项清单检测视频。 | YouTube、Instagram |
-| `icerik-yazari` | 写开场钩子、脚本、说明文字和置顶评论。 | YouTube、Instagram |
-| `stil-danismani` | 为视频或图片推荐 2-3 种风格（Lemo-Opuscar 需另行安装）。 | YouTube、Instagram |
+| `video-yapimcisi` | 根据通过的脚本用代码生成带配音和字幕的竖屏视频。 | 制作 |
+| `video-elestirmeni` | 发布前按 15 项清单检测视频。 | 制作 |
+| `icerik-yazari` | 写开场钩子、脚本、说明文字和置顶评论。 | 制作 |
+| `stil-danismani` | 为视频或图片推荐 2-3 种风格（Lemo-Opuscar 需另行安装）。 | 制作 |
 | `kamil` | 从头到尾规划内容，把制作交给视频制作代理。 | 制作 |
 | `dagitim-dogrulayici` | 核对已上传和已定时的内容在所有平台是否一致，列出空缺的日子；只读。 | 分发、Hakkı |
 

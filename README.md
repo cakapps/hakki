@@ -61,12 +61,12 @@ The flow: **Production → Check → Distribution → Check.** The production de
 
 | Agent | What it does | Called by |
 |---|---|---|
-| `kaynak-dogrulayici` | Checks scripture references, quotes, dates and names against sources; does not edit the text. | YouTube, Instagram, Hakkı |
+| `kaynak-dogrulayici` | Checks scripture references, quotes, dates and names against sources; does not edit the text. | Production, Hakkı |
 | `kullanici-test-uzmani` | Uses the app in a simulator like a first-time user and reports where it got stuck, with screenshots. | Design, Games |
-| `video-yapimcisi` | Builds a voiced, subtitled vertical video in code from an approved script. | YouTube, Instagram |
-| `video-elestirmeni` | Measures a video against a 15-point list before publishing. | YouTube, Instagram |
-| `icerik-yazari` | Writes hooks, scripts, captions and pinned comments. | YouTube, Instagram |
-| `stil-danismani` | Suggests 2-3 styles for a video or visual (Lemo-Opuscar is installed separately). | YouTube, Instagram |
+| `video-yapimcisi` | Builds a voiced, subtitled vertical video in code from an approved script. | Production |
+| `video-elestirmeni` | Measures a video against a 15-point list before publishing. | Production |
+| `icerik-yazari` | Writes hooks, scripts, captions and pinned comments. | Production |
+| `stil-danismani` | Suggests 2-3 styles for a video or visual (Lemo-Opuscar is installed separately). | Production |
 | `kamil` | Plans the content end to end and hands production to the video producer. | Production |
 | `dagitim-dogrulayici` | Checks that uploaded and scheduled content is the same on every platform and lists empty days; read-only. | Distribution, Hakkı |
 

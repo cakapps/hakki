@@ -61,12 +61,12 @@ Der Ablauf: **Produktion → Prüfung → Verteilung → Prüfung.** Der Produkt
 
 | Agent | Aufgabe | Gerufen von |
 |---|---|---|
-| `kaynak-dogrulayici` | Prüft Schriftstellen, Zitate, Daten und Namen an den Quellen; ändert den Text nicht. | YouTube, Instagram, Hakkı |
+| `kaynak-dogrulayici` | Prüft Schriftstellen, Zitate, Daten und Namen an den Quellen; ändert den Text nicht. | Produktion, Hakkı |
 | `kullanici-test-uzmani` | Bedient die App im Simulator wie beim ersten Mal und hält mit Screenshots fest, wo es hakt. | Design, Spiele |
-| `video-yapimcisi` | Baut aus einem freigegebenen Skript per Code ein Hochformatvideo mit Sprecher und Untertiteln. | YouTube, Instagram |
-| `video-elestirmeni` | Misst das Video vor der Veröffentlichung an 15 Punkten. | YouTube, Instagram |
-| `icerik-yazari` | Schreibt Aufhänger, Skripte, Beschreibungen und angeheftete Kommentare. | YouTube, Instagram |
-| `stil-danismani` | Schlägt 2-3 Stile für Video oder Grafik vor (Lemo-Opuscar wird separat installiert). | YouTube, Instagram |
+| `video-yapimcisi` | Baut aus einem freigegebenen Skript per Code ein Hochformatvideo mit Sprecher und Untertiteln. | Produktion |
+| `video-elestirmeni` | Misst das Video vor der Veröffentlichung an 15 Punkten. | Produktion |
+| `icerik-yazari` | Schreibt Aufhänger, Skripte, Beschreibungen und angeheftete Kommentare. | Produktion |
+| `stil-danismani` | Schlägt 2-3 Stile für Video oder Grafik vor (Lemo-Opuscar wird separat installiert). | Produktion |
 | `kamil` | Plant den Inhalt komplett und gibt die Produktion an den Videoproduzenten. | Produktion |
 | `dagitim-dogrulayici` | Prüft, ob hochgeladene und geplante Inhalte auf allen Plattformen gleich sind, und listet leere Tage; nur lesend. | Verteilung, Hakkı |
 

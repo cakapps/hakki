@@ -59,12 +59,12 @@ Akış: **Üretim → Kontrol → Dağıtım → Kontrol.** Üretim masası (Kam
 
 | Ajan | Ne yapar | Kim çağırır |
 |---|---|---|
-| `kaynak-dogrulayici` | Ayet, hadis, alıntı, tarih ve isimleri kaynaktan kontrol eder; metni değiştirmez. | YouTube, Instagram, Hakkı |
+| `kaynak-dogrulayici` | Ayet, hadis, alıntı, tarih ve isimleri kaynaktan kontrol eder; metni değiştirmez. | Üretim, Hakkı |
 | `kullanici-test-uzmani` | Uygulamayı simülatörde ilk kez açan biri gibi kullanır, takıldığı yeri ekran görüntüsüyle yazar. | Tasarım, Oyun |
-| `video-yapimcisi` | Onaylı senaryodan kodla seslendirmeli, altyazılı dikey video üretir. | YouTube, Instagram |
-| `video-elestirmeni` | Videoyu yayından önce 15 maddelik listeyle ölçer. | YouTube, Instagram |
-| `icerik-yazari` | Kanca, senaryo, açıklama ve sabit yorum yazar. | YouTube, Instagram |
-| `stil-danismani` | Videoya ya da görsele 2-3 stil önerir (Lemo-Opuscar ayrıca kurulur). | YouTube, Instagram |
+| `video-yapimcisi` | Onaylı senaryodan kodla seslendirmeli, altyazılı dikey video üretir. | Üretim |
+| `video-elestirmeni` | Videoyu yayından önce 15 maddelik listeyle ölçer. | Üretim |
+| `icerik-yazari` | Kanca, senaryo, açıklama ve sabit yorum yazar. | Üretim |
+| `stil-danismani` | Videoya ya da görsele 2-3 stil önerir (Lemo-Opuscar ayrıca kurulur). | Üretim |
 | `kamil` | İçeriği baştan sona planlar, üretimi video yapımcısına verir. | Üretim |
 | `dagitim-dogrulayici` | Yüklenen ve zamanlanan içeriğin bütün platformlarda eşit olup olmadığına bakar, boş günleri listeler; yalnız okur. | Dağıtım, Hakkı |
 

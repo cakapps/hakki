@@ -61,12 +61,12 @@ Le déroulé : **Production → Contrôle → Distribution → Contrôle.** Le b
 
 | Agent | Ce qu'il fait | Appelé par |
 |---|---|---|
-| `kaynak-dogrulayici` | Vérifie versets, citations, dates et noms à la source ; ne modifie pas le texte. | YouTube, Instagram, Hakkı |
+| `kaynak-dogrulayici` | Vérifie versets, citations, dates et noms à la source ; ne modifie pas le texte. | Production, Hakkı |
 | `kullanici-test-uzmani` | Utilise l'appli dans un simulateur comme un nouveau venu et note, captures à l'appui, où ça coince. | Design, Jeux |
-| `video-yapimcisi` | Produit par code une vidéo verticale, avec voix et sous-titres, à partir d'un script validé. | YouTube, Instagram |
-| `video-elestirmeni` | Passe la vidéo à une liste de 15 points avant publication. | YouTube, Instagram |
-| `icerik-yazari` | Écrit accroches, scripts, descriptions et commentaires épinglés. | YouTube, Instagram |
-| `stil-danismani` | Propose 2-3 styles pour une vidéo ou un visuel (Lemo-Opuscar s'installe à part). | YouTube, Instagram |
+| `video-yapimcisi` | Produit par code une vidéo verticale, avec voix et sous-titres, à partir d'un script validé. | Production |
+| `video-elestirmeni` | Passe la vidéo à une liste de 15 points avant publication. | Production |
+| `icerik-yazari` | Écrit accroches, scripts, descriptions et commentaires épinglés. | Production |
+| `stil-danismani` | Propose 2-3 styles pour une vidéo ou un visuel (Lemo-Opuscar s'installe à part). | Production |
 | `kamil` | Planifie le contenu de bout en bout et confie la production au producteur vidéo. | Production |
 | `dagitim-dogrulayici` | Vérifie que le contenu mis en ligne et programmé est identique sur toutes les plateformes et liste les jours vides ; lecture seule. | Distribution, Hakkı |
 

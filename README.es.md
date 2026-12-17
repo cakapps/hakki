@@ -61,12 +61,12 @@ El flujo: **Producción → Control → Distribución → Control.** La mesa de 
 
 | Agente | Qué hace | Quién lo llama |
 |---|---|---|
-| `kaynak-dogrulayici` | Contrasta referencias religiosas, citas, fechas y nombres con las fuentes; no cambia el texto. | YouTube, Instagram, Hakkı |
+| `kaynak-dogrulayici` | Contrasta referencias religiosas, citas, fechas y nombres con las fuentes; no cambia el texto. | Producción, Hakkı |
 | `kullanici-test-uzmani` | Usa la app en un simulador como quien la abre por primera vez y anota dónde se atasca, con capturas. | Diseño, Juegos |
-| `video-yapimcisi` | A partir de un guion aprobado genera por código un vídeo vertical con voz y subtítulos. | YouTube, Instagram |
-| `video-elestirmeni` | Mide el vídeo con una lista de 15 puntos antes de publicar. | YouTube, Instagram |
-| `icerik-yazari` | Escribe ganchos, guiones, descripciones y comentarios fijados. | YouTube, Instagram |
-| `stil-danismani` | Propone 2-3 estilos para un vídeo o imagen (Lemo-Opuscar se instala aparte). | YouTube, Instagram |
+| `video-yapimcisi` | A partir de un guion aprobado genera por código un vídeo vertical con voz y subtítulos. | Producción |
+| `video-elestirmeni` | Mide el vídeo con una lista de 15 puntos antes de publicar. | Producción |
+| `icerik-yazari` | Escribe ganchos, guiones, descripciones y comentarios fijados. | Producción |
+| `stil-danismani` | Propone 2-3 estilos para un vídeo o imagen (Lemo-Opuscar se instala aparte). | Producción |
 | `kamil` | Planifica el contenido de principio a fin y pasa la producción al productor de vídeo. | Producción |
 | `dagitim-dogrulayici` | Comprueba que el contenido subido y programado sea igual en todas las plataformas y lista los días vacíos; solo lee. | Distribución, Hakkı |
 
