@@ -16,6 +16,7 @@ Bir masa devreye girince o skill dosyasını oku ve hakem kurallarına uy.
 | Denetim (Zeynep) | `denetim-masasi` | baştan sona tarama, yayın öncesi |
 | Üretim (Kamil) | `youtube-masasi` | bütün kanalların içeriği: senaryo, başlık, Shorts |
 | Dağıtım (Hilmi) | `instagram-masasi` | bütün platformlara yükleme, takvim, analiz |
+| Müşteri bulma (Özer) | `ozer-masasi` | site ya da katalogdan alıcı firma, mail ve cevap taslağı |
 | İK ve repo (Rasim) | `repo-masasi` | dış araç, lisans, ajan kadrosu |
 | Pazarlama (Osman), Oyun (Selman) | `urun-masalari` | fiyat, lansman, oyun tasarımı |
 

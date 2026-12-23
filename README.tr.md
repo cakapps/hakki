@@ -11,7 +11,7 @@
 Tasarruf Hakkı'nın uzmanlık alanı. Skill'inde yazan kurallar şunlar:
 
 - Proje oturumları ucuz modelde çalışır.
-- Aynı anda tek oturum çalışır.
+- Kullanım limiti azalınca oturumlar sırayla çalışır; iki oturum aynı dosyaya yazmaz.
 - Angarya metin işi ücretsiz modellere gider (`ucretsiz`).
 - Uzayan geçmiş `/compact` ile kısaltılır.
 - Oturuma kısa mesajla tek iş verilir.
@@ -42,6 +42,7 @@ Ajan eksikse önce eldekilere, sonra senin arşivine (`~/.claude/agents-disabled
 | Denetim | Zeynep (`denetim-masasi`) | Baştan sona tarama: mimari, güvenlik, kullanılabilirlik, test. | “Zeynep, bu siteyi tara.” |
 | Üretim | Kamil (`youtube-masasi`) | Bütün kanalların içeriğini üretir: konu, senaryo, başlık, kapak, SEO, Shorts. Yüklemez. | “Kamil, video fikri bul.” |
 | Dağıtım | Hilmi (`instagram-masasi`) | Hazır paketi bütün platformlara yükler, zamanlar; takvim ve analiz. Üretmez. | “Hilmi, bu haftanın paketlerini yükle.” |
+| Müşteri bulma | Özer (`ozer-masasi`) | Site, katalog ya da klasör verirsin: ne satıldığını çıkarır, alıcı firma bulur, mail ve cevap taslağı hazırlar. Fiyat uydurmaz. | “Özer, bu siteye müşteri bul.” |
 | İK ve repo | Rasim (`repo-masasi`) | Dış araç için tekrar, lisans ve güvenlik süzgeci; ajan kadrosu. | “Rasim, bu repoyu alalım mı?” |
 | Pazarlama | Osman (`urun-masalari`) | Fiyat, rakipler, mağaza sayfası, lansman taslakları. | “Osman, fiyata bir bak.” |
 | Oyun | Selman (`urun-masalari`) | Oyun döngüsü, ekonomi, bölüm akışı. Koda dokunmaz. | “Selman, bölümler çok mu zor?” |
@@ -65,7 +66,9 @@ Akış: **Üretim → Kontrol → Dağıtım → Kontrol.** Üretim masası (Kam
 | `video-elestirmeni` | Videoyu yayından önce 15 maddelik listeyle ölçer. | Üretim |
 | `icerik-yazari` | Kanca, senaryo, açıklama ve sabit yorum yazar. | Üretim |
 | `stil-danismani` | Videoya ya da görsele 2-3 stil önerir (Lemo-Opuscar ayrıca kurulur). | Üretim |
-| `kamil` | İçeriği baştan sona planlar, üretimi video yapımcısına verir. | Üretim |
+| `kamil-jr` | Haftada birkaç kez trendleri tarar, kaynaklı kısa rapor yazar. | Üretim |
+| `ozer-bulucu` | Herkese açık kaynaklardan alıcı olabilecek firmaları bulur, tekrarları atar. | Müşteri bulma |
+| `ozer-cevap` | Tek müşteri mailine cevap taslağı yazar; rakamı yalnız fiyat dosyasından alır. | Müşteri bulma |
 | `dagitim-dogrulayici` | Yüklenen ve zamanlanan içeriğin bütün platformlarda eşit olup olmadığına bakar, boş günleri listeler; yalnız okur. | Dağıtım, Hakkı |
 
 Masaların kullandığı bazı skill ve ajanlar üçüncü tarafa ait, bu depoda gelmez.
@@ -87,8 +90,8 @@ Skill dosyaları, ajanlar ve sayfalar Türkçe. Yalnız README'ler çevrildi.
 | Klasör | İçerik |
 |---|---|
 | `skills/hakki/` | CEO skill'i, ortak "takılınca" sırası, `duzeltmeler.py` (kendi yazdığın mesajları oturum dökümlerinden toplar; model ve ağ kullanmaz) |
-| `skills/*-masasi/`, `skills/urun-masalari/` | Masalar: güvenlik, tasarım, hukuk, denetim, YouTube, Instagram, İK ve repo, pazarlama ve oyun |
-| `agents/` | Kaynak doğrulayıcı, kullanıcı test uzmanı, video yapımcısı ve eleştirmeni, içerik yazarı, stil danışmanı, Kamil, dağıtım doğrulayıcı |
+| `skills/*-masasi/`, `skills/urun-masalari/` | Masalar: güvenlik, tasarım, hukuk, denetim, YouTube, Instagram, İK ve repo, müşteri bulma, pazarlama ve oyun |
+| `agents/` | Kaynak doğrulayıcı, kullanıcı test uzmanı, video yapımcısı ve eleştirmeni, içerik yazarı, stil danışmanı, Kamil Jr., firma bulucu ve cevap yazarı, dağıtım doğrulayıcı |
 | `sablonlar/` | Boş kayıt ve karne şablonları, denetim standartları, örnek "Canlıya al" kuralı |
 | `sayfalar/` | Örnek verili, yerel HTML ofis sayfaları |
 | `araclar/ucretsiz` | Angarya metin işini yerel bir yönlendiriciyle ücretsiz modele gönderen küçük betik |
@@ -106,7 +109,7 @@ cp -n agents/*.md ~/.claude/agents/
 ```
 
 ```bash
-cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md ~/.claude/skills/hakki/
+cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md ~/.claude/skills/hakki/
 ```
 
 ```bash

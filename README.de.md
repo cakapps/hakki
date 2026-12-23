@@ -13,7 +13,7 @@ Du sagst den Auftrag einmal. Hakkı entscheidet, welcher Tisch, welche Sitzung u
 Tokens sparen ist Hakkıs Heimspiel. Diese Regeln stehen in seinem Skill:
 
 - Projektsitzungen laufen auf einem günstigeren Modell.
-- Es arbeitet immer nur eine Sitzung gleichzeitig.
+- Wenn das Nutzungslimit knapp wird, arbeiten die Sitzungen nacheinander; nie schreiben zwei in dieselbe Datei.
 - Textfleißarbeit geht an kostenlose Modelle (`ucretsiz`).
 - Lange Verläufe werden mit `/compact` gekürzt.
 - Eine Sitzung bekommt eine kurze Nachricht mit genau einer Aufgabe.
@@ -44,6 +44,7 @@ Fehlt ein Agent, schaut er erst bei den aktiven, dann in deinem eigenen Archiv (
 | Audit | Zeynep (`denetim-masasi`) | Prüfung von vorn bis hinten: Architektur, Sicherheit, Bedienbarkeit, Tests. | “Zeynep, scanne diese Website.” |
 | Produktion | Kamil (`youtube-masasi`) | Erstellt den Inhalt für alle Kanäle: Themen, Skripte, Titel, Vorschaubilder, SEO, Shorts. Lädt nicht hoch. | “Kamil, such mir eine Videoidee.” |
 | Verteilung | Hilmi (`instagram-masasi`) | Lädt das fertige Paket auf alle Plattformen hoch und plant es ein; Kalender und Auswertung. Produziert nicht. | “Hilmi, lade die Pakete dieser Woche hoch.” |
+| Kundensuche | Özer (`ozer-masasi`) | Du gibst eine Website, einen Katalog oder einen Ordner: er klärt, was verkauft wird, sucht mögliche Käufer und entwirft E-Mails und Antworten. Erfindet nie einen Preis. | “Özer, finde Kunden für diese Website.” |
 | Personal und Repos | Rasim (`repo-masasi`) | Prüft fremde Werkzeuge auf Doppelung, Lizenz und Sicherheit; führt die Agentenliste. | “Rasim, nehmen wir dieses Repo?” |
 | Marketing | Osman (`urun-masalari`) | Preise, Wettbewerber, Store-Seite, Entwürfe zum Start. | “Osman, schau dir den Preis an.” |
 | Spiele | Selman (`urun-masalari`) | Spielschleife, Ökonomie, Levelverlauf. Fasst den Code nicht an. | “Selman, sind die Level zu schwer?” |
@@ -67,7 +68,9 @@ Der Ablauf: **Produktion → Prüfung → Verteilung → Prüfung.** Der Produkt
 | `video-elestirmeni` | Misst das Video vor der Veröffentlichung an 15 Punkten. | Produktion |
 | `icerik-yazari` | Schreibt Aufhänger, Skripte, Beschreibungen und angeheftete Kommentare. | Produktion |
 | `stil-danismani` | Schlägt 2-3 Stile für Video oder Grafik vor (Lemo-Opuscar wird separat installiert). | Produktion |
-| `kamil` | Plant den Inhalt komplett und gibt die Produktion an den Videoproduzenten. | Produktion |
+| `kamil-jr` | Sichtet einige Male pro Woche Trends und schreibt einen kurzen Bericht mit Quellen. | Produktion |
+| `ozer-bulucu` | Sucht mögliche Käuferfirmen in öffentlichen Quellen und entfernt Doppelte. | Kundensuche |
+| `ozer-cevap` | Entwirft die Antwort auf eine Kundenmail, nur mit Preisen aus der Preisdatei. | Kundensuche |
 | `dagitim-dogrulayici` | Prüft, ob hochgeladene und geplante Inhalte auf allen Plattformen gleich sind, und listet leere Tage; nur lesend. | Verteilung, Hakkı |
 
 Manche Skills und Agenten, die die Tische nutzen, stammen von Dritten und liegen nicht in diesem Repository.
@@ -89,8 +92,8 @@ Skill-Dateien, Agenten und Seiten sind auf Türkisch. Übersetzt sind nur die RE
 | Ordner | Inhalt |
 |---|---|
 | `skills/hakki/` | Der CEO-Skill, der gemeinsame Ablauf für „wenn es hakt", `duzeltmeler.py` (sammelt deine eigenen Nachrichten aus den Sitzungsprotokollen; ohne Modell, ohne Netz) |
-| `skills/*-masasi/`, `skills/urun-masalari/` | Tische: Sicherheit, Design, Recht, Audit, YouTube, Instagram, Personal und Repos, Marketing und Spiele |
-| `agents/` | Quellenprüfer, Nutzertester, Videoproduzent und -kritiker, Texter, Stilberater, Kamil, Verteilungsprüfer |
+| `skills/*-masasi/`, `skills/urun-masalari/` | Tische: Sicherheit, Design, Recht, Audit, YouTube, Instagram, Personal und Repos, Kundensuche, Marketing und Spiele |
+| `agents/` | Quellenprüfer, Nutzertester, Videoproduzent und -kritiker, Texter, Stilberater, Kamil Jr., Kundensucher und Antwortschreiber, Verteilungsprüfer |
 | `sablonlar/` | Leere Vorlagen für Protokolle und Bewertungen, Auditstandards, Beispielregel „live schalten" |
 | `sayfalar/` | Lokale HTML-Büroseiten mit Beispieldaten |
 | `araclar/ucretsiz` | Ein kleines Skript, das Textfleißarbeit über einen lokalen Router an kostenlose Modelle schickt |
@@ -108,7 +111,7 @@ cp -n agents/*.md ~/.claude/agents/
 ```
 
 ```bash
-cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md ~/.claude/skills/hakki/
+cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md ~/.claude/skills/hakki/
 ```
 
 ```bash

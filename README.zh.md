@@ -13,7 +13,7 @@
 省 token 是 Hakkı 的看家本领。它的 skill 里写着这些规则：
 
 - 项目会话用较便宜的模型。
-- 同一时间只有一个会话在干活。
+- 用量紧张时会话轮流工作；两个会话绝不写同一个文件。
 - 文字杂活交给免费模型（`ucretsiz`）。
 - 过长的历史用 `/compact` 压缩。
 - 给会话发简短消息，一次只派一件事。
@@ -44,6 +44,7 @@
 | 审计 | Zeynep (`denetim-masasi`) | 从头到尾检查：架构、安全、易用性、测试。 | “Zeynep，把这个网站扫一遍。” |
 | 制作 | Kamil (`youtube-masasi`) | 为所有频道制作内容：选题、脚本、标题、封面、SEO、Shorts。不负责上传。 | “Kamil，给我找个视频点子。” |
 | 分发 | Hilmi (`instagram-masasi`) | 把做好的内容包上传并定时发布到所有平台；管理日历和数据。不负责制作。 | “Hilmi，上传本周的内容包。” |
+| 寻找客户 | Özer (`ozer-masasi`) | 给它一个网站、产品目录或文件夹：它弄清卖什么，寻找潜在买家，起草邮件和回复。绝不编造价格。 | “Özer，给这个网站找客户。” |
 | 招募与代码库 | Rasim (`repo-masasi`) | 外部工具的重复、许可证和安全筛查；管理代理名册。 | “Rasim，这个仓库要不要？” |
 | 营销 | Osman (`urun-masalari`) | 定价、竞品、商店页面、发布草稿。 | “Osman，看看价格。” |
 | 游戏 | Selman (`urun-masalari`) | 游戏循环、经济系统、关卡节奏。不改代码。 | “Selman，关卡是不是太难了？” |
@@ -67,7 +68,9 @@ Hakkı 把任务交给负责的人，定规矩，追问结果；他自己不制�
 | `video-elestirmeni` | 发布前按 15 项清单检测视频。 | 制作 |
 | `icerik-yazari` | 写开场钩子、脚本、说明文字和置顶评论。 | 制作 |
 | `stil-danismani` | 为视频或图片推荐 2-3 种风格（Lemo-Opuscar 需另行安装）。 | 制作 |
-| `kamil` | 从头到尾规划内容，把制作交给视频制作代理。 | 制作 |
+| `kamil-jr` | 每周几次扫描趋势，写一份附来源的简短报告。 | 制作 |
+| `ozer-bulucu` | 从公开来源寻找潜在买家公司，并去除重复。 | 寻找客户 |
+| `ozer-cevap` | 为一封客户邮件起草回复，只使用价格文件中的价格。 | 寻找客户 |
 | `dagitim-dogrulayici` | 核对已上传和已定时的内容在所有平台是否一致，列出空缺的日子；只读。 | 分发、Hakkı |
 
 工作台用到的部分 skill 和代理属于第三方，本仓库不附带。
@@ -89,8 +92,8 @@ skill 文件、代理和页面都是土耳其语写的，只有 README 做了翻
 | 文件夹 | 内容 |
 |---|---|
 | `skills/hakki/` | CEO skill、通用的"卡住时怎么办"流程、`duzeltmeler.py`（从会话记录里收集你自己写的消息；不用模型，不联网） |
-| `skills/*-masasi/`, `skills/urun-masalari/` | 工作台：安全、设计、法务、审计、YouTube、Instagram、招募与代码库、营销与游戏 |
-| `agents/` | 来源核查员、用户测试员、视频制作与评审、内容写手、风格顾问、Kamil、分发核对员 |
+| `skills/*-masasi/`, `skills/urun-masalari/` | 工作台：安全、设计、法务、审计、YouTube、Instagram、招募与代码库、寻找客户、营销与游戏 |
+| `agents/` | 来源核查员、用户测试员、视频制作与评审、内容写手、风格顾问、Kamil Jr.、客户查找与回复写手、分发核对员 |
 | `sablonlar/` | 空白记录和评分表模板、审计标准、"上线"规则示例 |
 | `sayfalar/` | 本地 HTML 办公室页面（示例数据） |
 | `araclar/ucretsiz` | 一个小脚本，通过本地路由器把文字杂活发给免费模型 |
@@ -108,7 +111,7 @@ cp -n agents/*.md ~/.claude/agents/
 ```
 
 ```bash
-cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md ~/.claude/skills/hakki/
+cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md ~/.claude/skills/hakki/
 ```
 
 ```bash

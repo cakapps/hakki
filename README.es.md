@@ -13,7 +13,7 @@ Dices el encargo una sola vez. Hakkı decide qué mesa, qué sesión y qué agen
 Ahorrar tokens es el terreno de Hakkı. Estas reglas están escritas en su skill:
 
 - Las sesiones de proyecto usan un modelo más barato.
-- Solo trabaja una sesión a la vez.
+- Cuando el límite de uso aprieta, las sesiones trabajan por turnos; dos nunca escriben en el mismo archivo.
 - El trabajo de texto pesado va a modelos gratuitos (`ucretsiz`).
 - Los historiales largos se acortan con `/compact`.
 - A cada sesión le llega un mensaje corto con una sola tarea.
@@ -44,6 +44,7 @@ Si falta un agente, mira primero los activos y luego tu propio archivo (`~/.clau
 | Auditoría | Zeynep (`denetim-masasi`) | Revisión de principio a fin: arquitectura, seguridad, usabilidad, pruebas. | “Zeynep, revisa este sitio.” |
 | Producción | Kamil (`youtube-masasi`) | Produce el contenido de todos los canales: temas, guiones, títulos, miniaturas, SEO, Shorts. No sube nada. | “Kamil, búscame una idea de vídeo.” |
 | Distribución | Hilmi (`instagram-masasi`) | Sube y programa el paquete terminado en todas las plataformas; calendario y analítica. No produce. | “Hilmi, sube los paquetes de la semana.” |
+| Búsqueda de clientes | Özer (`ozer-masasi`) | Le das una web, un catálogo o una carpeta: averigua qué se vende, busca posibles compradores y redacta borradores de correos y respuestas. Nunca inventa un precio. | “Özer, busca clientes para esta web.” |
 | Fichajes y repos | Rasim (`repo-masasi`) | Filtra herramientas externas por duplicado, licencia y seguridad; lleva la plantilla de agentes. | “Rasim, ¿nos quedamos con este repo?” |
 | Marketing | Osman (`urun-masalari`) | Precios, competidores, ficha de la tienda, borradores de lanzamiento. | “Osman, mira el precio.” |
 | Juegos | Selman (`urun-masalari`) | Bucle de juego, economía, ritmo de niveles. No toca el código. | “Selman, ¿son demasiado difíciles los niveles?” |
@@ -67,7 +68,9 @@ El flujo: **Producción → Control → Distribución → Control.** La mesa de 
 | `video-elestirmeni` | Mide el vídeo con una lista de 15 puntos antes de publicar. | Producción |
 | `icerik-yazari` | Escribe ganchos, guiones, descripciones y comentarios fijados. | Producción |
 | `stil-danismani` | Propone 2-3 estilos para un vídeo o imagen (Lemo-Opuscar se instala aparte). | Producción |
-| `kamil` | Planifica el contenido de principio a fin y pasa la producción al productor de vídeo. | Producción |
+| `kamil-jr` | Revisa tendencias varias veces por semana y escribe un informe corto con fuentes. | Producción |
+| `ozer-bulucu` | Busca posibles empresas compradoras en fuentes públicas y elimina duplicados. | Búsqueda de clientes |
+| `ozer-cevap` | Redacta la respuesta a un correo de cliente usando solo los precios del archivo de precios. | Búsqueda de clientes |
 | `dagitim-dogrulayici` | Comprueba que el contenido subido y programado sea igual en todas las plataformas y lista los días vacíos; solo lee. | Distribución, Hakkı |
 
 Algunos skills y agentes que usan las mesas son de terceros y no vienen en este repositorio.
@@ -89,8 +92,8 @@ Los archivos de skills, los agentes y las páginas están en turco. Solo se han 
 | Carpeta | Contenido |
 |---|---|
 | `skills/hakki/` | El skill del CEO, la rutina común para cuando algo se atasca, `duzeltmeler.py` (recoge tus propios mensajes de las transcripciones; sin modelo y sin red) |
-| `skills/*-masasi/`, `skills/urun-masalari/` | Mesas: seguridad, diseño, legal, auditoría, YouTube, Instagram, contratación y repositorios, marketing y juegos |
-| `agents/` | Verificador de fuentes, probador de usuario, productor y crítico de vídeo, redactor, asesor de estilo, Kamil, verificador de distribución |
+| `skills/*-masasi/`, `skills/urun-masalari/` | Mesas: seguridad, diseño, legal, auditoría, YouTube, Instagram, contratación y repositorios, búsqueda de clientes, marketing y juegos |
+| `agents/` | Verificador de fuentes, probador de usuario, productor y crítico de vídeo, redactor, asesor de estilo, Kamil Jr., buscador de clientes y redactor de respuestas, verificador de distribución |
 | `sablonlar/` | Plantillas vacías de registro y puntuación, estándares de auditoría, ejemplo de regla "a producción" |
 | `sayfalar/` | Páginas HTML locales de la oficina, con datos de ejemplo |
 | `araclar/ucretsiz` | Un pequeño script que envía el trabajo de texto pesado a modelos gratuitos a través de un enrutador local |
@@ -108,7 +111,7 @@ cp -n agents/*.md ~/.claude/agents/
 ```
 
 ```bash
-cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md ~/.claude/skills/hakki/
+cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md ~/.claude/skills/hakki/
 ```
 
 ```bash

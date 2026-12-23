@@ -13,7 +13,7 @@ Vous demandez le travail une seule fois. Hakkı décide quel bureau, quelle sess
 Économiser les tokens, c'est la spécialité de Hakkı. Ces règles sont écrites dans son skill :
 
 - Les sessions de projet tournent sur un modèle moins cher.
-- Une seule session travaille à la fois.
+- Quand la limite d'usage est serrée, les sessions travaillent à tour de rôle ; deux n'écrivent jamais dans le même fichier.
 - Les corvées de texte partent vers des modèles gratuits (`ucretsiz`).
 - Les longs historiques sont raccourcis avec `/compact`.
 - Une session reçoit un message court avec une seule tâche.
@@ -44,6 +44,7 @@ S'il manque un agent, il regarde d'abord les actifs, puis votre propre archive (
 | Audit | Zeynep (`denetim-masasi`) | Revue de bout en bout : architecture, sécurité, ergonomie, tests. | «Zeynep, passe ce site au crible.» |
 | Production | Kamil (`youtube-masasi`) | Produit le contenu de toutes les chaînes : sujets, scripts, titres, miniatures, SEO, Shorts. Ne publie rien. | «Kamil, trouve-moi une idée de vidéo.» |
 | Distribution | Hilmi (`instagram-masasi`) | Met en ligne et programme le paquet terminé sur toutes les plateformes ; calendrier et suivi. Ne produit pas. | «Hilmi, mets en ligne les paquets de la semaine.» |
+| Recherche de clients | Özer (`ozer-masasi`) | Donnez-lui un site, un catalogue ou un dossier : il comprend ce qui est vendu, cherche des acheteurs possibles et rédige des brouillons de mails et de réponses. N'invente jamais un prix. | «Özer, trouve des clients pour ce site.» |
 | Recrutement et dépôts | Rasim (`repo-masasi`) | Filtre les outils externes : doublon, licence, sécurité ; tient l'effectif des agents. | «Rasim, on prend ce dépôt ?» |
 | Marketing | Osman (`urun-masalari`) | Prix, concurrents, fiche de boutique, brouillons de lancement. | «Osman, regarde le prix.» |
 | Jeux | Selman (`urun-masalari`) | Boucle de jeu, économie, rythme des niveaux. Ne touche pas au code. | «Selman, les niveaux sont-ils trop durs ?» |
@@ -67,7 +68,9 @@ Le déroulé : **Production → Contrôle → Distribution → Contrôle.** Le b
 | `video-elestirmeni` | Passe la vidéo à une liste de 15 points avant publication. | Production |
 | `icerik-yazari` | Écrit accroches, scripts, descriptions et commentaires épinglés. | Production |
 | `stil-danismani` | Propose 2-3 styles pour une vidéo ou un visuel (Lemo-Opuscar s'installe à part). | Production |
-| `kamil` | Planifie le contenu de bout en bout et confie la production au producteur vidéo. | Production |
+| `kamil-jr` | Parcourt les tendances quelques fois par semaine et écrit un court rapport avec sources. | Production |
+| `ozer-bulucu` | Cherche des entreprises acheteuses possibles dans des sources publiques et retire les doublons. | Recherche de clients |
+| `ozer-cevap` | Rédige la réponse à un mail client avec les seuls prix du fichier de prix. | Recherche de clients |
 | `dagitim-dogrulayici` | Vérifie que le contenu mis en ligne et programmé est identique sur toutes les plateformes et liste les jours vides ; lecture seule. | Distribution, Hakkı |
 
 Certains skills et agents utilisés par les bureaux appartiennent à des tiers et ne sont pas fournis dans ce dépôt.
@@ -89,8 +92,8 @@ Les fichiers de skills, les agents et les pages sont en turc. Seuls les README s
 | Dossier | Contenu |
 |---|---|
 | `skills/hakki/` | Le skill du PDG, la routine commune « quand ça bloque », `duzeltmeler.py` (rassemble vos propres messages à partir des transcriptions ; sans modèle ni réseau) |
-| `skills/*-masasi/`, `skills/urun-masalari/` | Bureaux : sécurité, design, juridique, audit, YouTube, Instagram, recrutement et dépôts, marketing et jeux |
-| `agents/` | Vérificateur de sources, testeur utilisateur, producteur et critique vidéo, rédacteur, conseiller de style, Kamil, vérificateur de distribution |
+| `skills/*-masasi/`, `skills/urun-masalari/` | Bureaux : sécurité, design, juridique, audit, YouTube, Instagram, recrutement et dépôts, recherche de clients, marketing et jeux |
+| `agents/` | Vérificateur de sources, testeur utilisateur, producteur et critique vidéo, rédacteur, conseiller de style, Kamil Jr., chercheur de clients et rédacteur de réponses, vérificateur de distribution |
 | `sablonlar/` | Modèles vides de journaux et de notes, standards d'audit, exemple de règle « mise en production » |
 | `sayfalar/` | Pages HTML locales du bureau, avec des données d'exemple |
 | `araclar/ucretsiz` | Un petit script qui envoie les corvées de texte à des modèles gratuits via un routeur local |
@@ -108,7 +111,7 @@ cp -n agents/*.md ~/.claude/agents/
 ```
 
 ```bash
-cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md ~/.claude/skills/hakki/
+cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md ~/.claude/skills/hakki/
 ```
 
 ```bash

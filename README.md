@@ -13,7 +13,7 @@ You state a job once. Hakkı decides which desk, which session and which agent w
 Saving tokens is Hakkı's home turf. These rules are written into its skill:
 
 - Project sessions run on a cheaper model.
-- Only one session works at a time.
+- Sessions take turns when the usage limit is tight; two never write to the same file.
 - Grunt text work goes to free models (`ucretsiz`).
 - Long histories are shortened with `/compact`.
 - A session gets a short message with a single job.
@@ -44,6 +44,7 @@ If an agent is missing, it looks at the active ones first, then in your own arch
 | Audit | Zeynep (`denetim-masasi`) | End-to-end review: architecture, security, usability, tests. | “Zeynep, scan this site.” |
 | Production | Kamil (`youtube-masasi`) | Produces the content for every channel: topics, scripts, titles, thumbnails, SEO, Shorts. Does not upload. | “Kamil, find me a video idea.” |
 | Distribution | Hilmi (`instagram-masasi`) | Uploads and schedules the finished package on every platform; calendar and analytics. Does not produce. | “Hilmi, upload this week’s packages.” |
+| Finding customers | Özer (`ozer-masasi`) | Give it a website, catalog or folder: it works out what is sold, finds possible buyers and drafts emails and replies. Never invents a price. | “Özer, find customers for this site.” |
 | Hiring and repos | Rasim (`repo-masasi`) | Screens outside tools for overlap, license and safety; keeps the agent roster. | “Rasim, should we take this repo?” |
 | Marketing | Osman (`urun-masalari`) | Pricing, competitors, store page, launch drafts. | “Osman, look at the price.” |
 | Games | Selman (`urun-masalari`) | Game loop, economy, level flow. Does not touch the code. | “Selman, are the levels too hard?” |
@@ -67,7 +68,9 @@ The flow: **Production → Check → Distribution → Check.** The production de
 | `video-elestirmeni` | Measures a video against a 15-point list before publishing. | Production |
 | `icerik-yazari` | Writes hooks, scripts, captions and pinned comments. | Production |
 | `stil-danismani` | Suggests 2-3 styles for a video or visual (Lemo-Opuscar is installed separately). | Production |
-| `kamil` | Plans the content end to end and hands production to the video producer. | Production |
+| `kamil-jr` | Scans trends a few times a week and writes a short report with sources. | Production |
+| `ozer-bulucu` | Finds possible buyer companies from public sources and removes duplicates. | Customers |
+| `ozer-cevap` | Drafts a reply to one customer email, using only the prices in the price file. | Customers |
 | `dagitim-dogrulayici` | Checks that uploaded and scheduled content is the same on every platform and lists empty days; read-only. | Distribution, Hakkı |
 
 Some skills and agents the desks use belong to third parties and do not ship in this repository.
@@ -89,8 +92,8 @@ The skill files, agents and pages are written in Turkish. Only the READMEs are t
 | Folder | Contents |
 |---|---|
 | `skills/hakki/` | The CEO skill, the shared "when stuck" routine, `duzeltmeler.py` (collects your own messages from session transcripts; no model, no network) |
-| `skills/*-masasi/`, `skills/urun-masalari/` | Desks: security, design, legal, audit, YouTube, Instagram, hiring and repos, marketing and games |
-| `agents/` | Source checker, user tester, video producer and critic, content writer, style advisor, Kamil, distribution verifier |
+| `skills/*-masasi/`, `skills/urun-masalari/` | Desks: security, design, legal, audit, YouTube, Instagram, hiring and repos, customer finding, marketing and games |
+| `agents/` | Source checker, user tester, video producer and critic, content writer, style advisor, Kamil Jr., customer finder and reply writer, distribution verifier |
 | `sablonlar/` | Empty logs and scorecards, audit standards, an example "ship it" rule |
 | `sayfalar/` | Local HTML office pages with sample data |
 | `araclar/ucretsiz` | A small script that sends grunt text work to free models through a local router |
@@ -108,7 +111,7 @@ cp -n agents/*.md ~/.claude/agents/
 ```
 
 ```bash
-cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md ~/.claude/skills/hakki/
+cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md ~/.claude/skills/hakki/
 ```
 
 ```bash

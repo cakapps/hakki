@@ -21,7 +21,7 @@ Bütün kanalların içeriğini sen ürettirirsin. Yüklemezsin, zamanlamazsın:
 | Takipçi | tıklanma oranı, izlenme süresi, tutunma (YouTube Studio'dan kullanıcı oturumuyla ya da dışa aktarma) | `durum.md` satırı |
 
 ## Kodla üretilen kısa video
-Kamil planlar (`~/.claude/agents/kamil.md`), `video-yapimcisi` ajanı üretir (`~/.claude/agents/video-yapimcisi.md`). Videolar Reels olarak Instagram masasına da gider. Çekimsiz üretimde aşağıdaki akışın "çekim" adımı yoktur.
+Kamil planlar (bu masa; trend taramasını `kamil-jr` yapar), `video-yapimcisi` ajanı üretir (`~/.claude/agents/video-yapimcisi.md`). Videolar Reels olarak Instagram masasına da gider. Çekimsiz üretimde aşağıdaki akışın "çekim" adımı yoktur.
 
 ## Video akışı
 Fikir (kullanıcı seçer) → senaryo (kullanıcı onaylar) → çekim (kullanıcı) → kurgu + Shorts → başlık/kapak → kontrol (video-elestirmeni) → teslim paketi (TAM) → dağıtım (Hilmi, bütün platformlar) → kontrol (canlıda) → 48 saat ve 7 gün sonra sayılar.
