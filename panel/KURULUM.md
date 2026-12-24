@@ -7,7 +7,7 @@ Hesaplarının planlanan ve yayınlanan içeriğini, takipçi ve görüntüleme 
 **Yapmadıkları:** gönderi yayınlamaz, zamanlamaz, yorum yazmaz, hesaplarına hiçbir şey yazmaz. Yalnız okur. Sayfa yalnız senin bilgisayarında açılır (`127.0.0.1`).
 
 ## Önce örneğe bak (anahtar gerekmez)
-Python 3 yeterli, ek paket yok. Deponun içinden:
+Python 3 yeterli, ek paket yok (sayım için ayrıca `curl`; macOS ve Windows'ta hazır gelir). Deponun içinden:
 
 ```bash
 python3 panel/sunucu.py

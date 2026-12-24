@@ -22,7 +22,8 @@ Yalnız iş emrindeki yerlere yükle. Başka bir yükleyici aynı anda diğer ye
 - Chrome araçlarını tek ToolSearch ile yükle, tek sekmede çalış. Önemli her tıklamadan önce ekranı gör; koordinatlar kayar, `find` ile bul. "Şimdi yayınla" ile "Planla" yan yanadır: basmadan önce düğmenin yazısını oku.
 - Ekran görüntüsü pahalıdır: metin ve durum için `get_page_text` ya da `javascript_tool`; tahmin edilebilen 2-4 adımı `browser_batch` ile birlikte yap.
 - **Doğru hesap:** yüklemeden önce ekranda görünen hesap adını iş emriyle karşılaştır; tutmuyorsa dur.
-- **Dosya kutusu:** tıklayınca bilgisayarın dosya penceresi açılır ve sayfayı kilitler. Düğmeye basma; `find` ile sayfadaki dosya girişini bul ve `file_upload` ile ver.
+- **Dosya kutusu:** tıklayınca bilgisayarın dosya penceresi açılmasın diye önce sayfada şunu çalıştır, sonra yükleme düğmesine bas, `find` ile girişi bul, `file_upload` ile ver:
+  `const o=HTMLInputElement.prototype.click; HTMLInputElement.prototype.click=function(){ if(this.type==='file'){ this.id='yukle-file'; if(!this.isConnected) document.body.appendChild(this); return;} return o.call(this); }; 'ok'`
 - **YouTube:** Studio'da başlık, açıklama, etiket, kapak, çocuklara özel seçimi ve yapay içerik beyanı pakete göre; sonra Planla.
 - **Instagram ve Facebook:** Business Suite'te tek ekrandan; hesap kutusunda ikisi de seçili olmalı. Metin yazarken Enter etiket önerisini metne karıştırabilir: satır sonunda shift+Return kullan, sonra metni okuyup paketle karşılaştır.
 - **X:** hesap bütün sekmelerde ortaktır; başka sekmede yarım yazı varsa hesap değiştirme, `YAPILAMADI: açık X taslağı` yaz. Zamanlama düğmesi video işlenene kadar gridir: bekle.
