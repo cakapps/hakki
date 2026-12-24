@@ -1,0 +1,20 @@
+{
+ "hesaplar": {
+  "ornek-1": {
+   "x": {
+    "takipci": 60,
+    "olcum": "2026-12-19"
+   }
+  }
+ },
+ "icerikler": {
+  "ornek-a": {
+   "x": {
+    "goruntuleme": 310,
+    "begeni": 12,
+    "yorum": 1,
+    "olcum": "2026-12-19"
+   }
+  }
+ }
+}

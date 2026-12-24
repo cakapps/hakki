@@ -1,0 +1,111 @@
+[
+ {
+  "id": "ornek-a",
+  "hesap": "ornek-1",
+  "baslik": "Örnek video: ilk içerik",
+  "tur": "kısa video",
+  "yerler": {
+   "youtube": {
+    "durum": "yayında",
+    "tarih": "2026-12-10T16:00:00Z",
+    "kimlik": "ornek-vid-a"
+   },
+   "instagram": {
+    "durum": "yayında",
+    "tarih": "2026-12-10T16:00:00Z"
+   },
+   "facebook": {
+    "durum": "yayında",
+    "tarih": "2026-12-10T16:00:00Z"
+   },
+   "x": {
+    "durum": "yayında",
+    "tarih": "2026-12-10T16:00:00Z"
+   }
+  }
+ },
+ {
+  "id": "ornek-b",
+  "hesap": "ornek-1",
+  "baslik": "Örnek video: ikinci içerik",
+  "tur": "kısa video",
+  "yerler": {
+   "youtube": {
+    "durum": "yayında",
+    "tarih": "2026-12-12T16:00:00Z",
+    "kimlik": "ornek-vid-b"
+   },
+   "instagram": {
+    "durum": "yayında",
+    "tarih": "2026-12-12T16:00:00Z"
+   },
+   "facebook": {
+    "durum": "yayında",
+    "tarih": "2026-12-12T16:00:00Z"
+   }
+  }
+ },
+ {
+  "id": "ornek-c",
+  "hesap": "ornek-1",
+  "baslik": "Örnek video: planlanmış içerik",
+  "tur": "uzun video",
+  "yerler": {
+   "youtube": {
+    "durum": "planlı",
+    "tarih": "2030-01-05T16:00:00Z"
+   },
+   "instagram": {
+    "durum": "planlı",
+    "tarih": "2030-01-05T16:00:00Z"
+   },
+   "facebook": {
+    "durum": "planlı",
+    "tarih": "2030-01-05T16:00:00Z"
+   },
+   "x": {
+    "durum": "planlı",
+    "tarih": "2030-01-05T16:00:00Z"
+   }
+  }
+ },
+ {
+  "id": "ornek-d",
+  "hesap": "ornek-1",
+  "baslik": "Örnek video: hazır, tarihi yok",
+  "tur": "kısa video",
+  "yerler": {
+   "youtube": {
+    "durum": "hazır"
+   }
+  }
+ },
+ {
+  "id": "ornek-e",
+  "hesap": "ornek-2",
+  "baslik": "Örnek gönderi: kaydırmalı",
+  "tur": "kaydırmalı",
+  "yerler": {
+   "instagram": {
+    "durum": "yayında",
+    "tarih": "2026-12-11T18:00:00Z"
+   },
+   "facebook": {
+    "durum": "yayında",
+    "tarih": "2026-12-11T18:00:00Z"
+   }
+  }
+ },
+ {
+  "id": "ornek-f",
+  "hesap": "ornek-2",
+  "baslik": "Örnek gönderi: planlanmış",
+  "tur": "görsel",
+  "yerler": {
+   "instagram": {
+    "durum": "planlı",
+    "tarih": "2030-01-06T18:00:00Z"
+   }
+  }
+ }
+]

@@ -1,0 +1,9 @@
+{
+  "saat_dilimi": "Europe/Istanbul",
+  "port": 8770,
+  "platformlar": {"youtube": true, "meta": true, "x": true},
+  "hesaplar": [
+    {"id": "ornek-1", "ad": "Örnek Hesap Bir", "yerler": ["youtube", "instagram", "facebook", "x"], "youtube": "@ornek-hesap-bir", "facebook_sayfa": "0001"},
+    {"id": "ornek-2", "ad": "Örnek Hesap İki", "yerler": ["instagram", "facebook"], "facebook_sayfa": "0002"}
+  ]
+}

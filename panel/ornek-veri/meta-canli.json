@@ -1,0 +1,61 @@
+{
+ "olcum": "2026-12-20T09:00:00Z",
+ "hesaplar": {
+  "ornek-1": {
+   "facebook": {
+    "takipci": 45
+   },
+   "instagram": {
+    "takipci": 210,
+    "gonderi": 2
+   }
+  },
+  "ornek-2": {
+   "facebook": {
+    "takipci": 30
+   },
+   "instagram": {
+    "takipci": 95,
+    "gonderi": 1
+   }
+  }
+ },
+ "gonderiler": [
+  {
+   "hesap": "ornek-1",
+   "tarih": "2026-12-10T16:00:00Z",
+   "link": null,
+   "baslik": "Örnek video: ilk içerik",
+   "goruntuleme": 900,
+   "erisim": 700,
+   "begeni": 40,
+   "yorum": 3,
+   "paylasim": 5,
+   "kaydetme": 8
+  },
+  {
+   "hesap": "ornek-1",
+   "tarih": "2026-12-12T16:00:00Z",
+   "link": null,
+   "baslik": "Örnek video: ikinci içerik",
+   "goruntuleme": 650,
+   "erisim": 500,
+   "begeni": 31,
+   "yorum": 2,
+   "paylasim": 3,
+   "kaydetme": 6
+  },
+  {
+   "hesap": "ornek-2",
+   "tarih": "2026-12-11T18:00:00Z",
+   "link": null,
+   "baslik": "Örnek gönderi: kaydırmalı",
+   "goruntuleme": 420,
+   "erisim": 330,
+   "begeni": 25,
+   "yorum": 1,
+   "paylasim": 2,
+   "kaydetme": 11
+  }
+ ]
+}

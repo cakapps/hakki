@@ -1,0 +1,22 @@
+{
+ "olcum": "2026-12-20T09:00:00Z",
+ "hesaplar": {
+  "ornek-1": {
+   "takipci": 120,
+   "gonderi": 2,
+   "goruntuleme": 3400
+  }
+ },
+ "icerikler": {
+  "ornek-vid-a": {
+   "goruntuleme": 2100,
+   "begeni": 84,
+   "yorum": 9
+  },
+  "ornek-vid-b": {
+   "goruntuleme": 1300,
+   "begeni": 51,
+   "yorum": 4
+  }
+ }
+}

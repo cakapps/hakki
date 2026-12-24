@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sosyal medya paneli</title>
+<style>
+:root{--bg:#f6f2ea;--fg:#1f1c17;--mu:#6b645a;--pn:#fffdf9;--bd:#e4dccd;--ac:#1f6b4f;--acs:#e3efe8;--wn:#8a4f00;--wns:#f8ebd7;--er:#8f2a1c;--ers:#fbe6e1}
+@media(prefers-color-scheme:dark){:root{--bg:#14120f;--fg:#efeae1;--mu:#a59d90;--pn:#1d1a16;--bd:#332e27;--ac:#6cc39b;--acs:#1d3229;--wn:#e3a556;--wns:#3a2b17;--er:#f0a091;--ers:#3d1d17}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+.page{max-width:1200px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font:500 28px/1.2 "New York",ui-serif,Georgia,serif;margin:0}
+.mu,small{color:var(--mu);font-size:13px}
+.live{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.not{background:var(--wns);color:var(--wn);border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:14px;white-space:pre-line}
+button,input,select{font:inherit;font-size:14px;color:var(--fg);background:var(--pn);border:1px solid var(--bd);border-radius:999px;padding:7px 14px;min-height:40px}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.hes{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.hes button{flex:1 1 280px;max-width:420px;text-align:left;border-radius:12px;padding:12px 14px}
+.hes button{display:flex;flex-direction:column;justify-content:flex-start}
+.hes .ad{display:block;font:500 19px/1.3 "New York",ui-serif,Georgia,serif;margin-bottom:4px}
+.hes .s{display:flex;gap:6px;font-variant-numeric:tabular-nums}
+.hes .s span:first-child{flex:0 0 76px}
+.hes button[aria-pressed=true] small{color:inherit}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--pn)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mu)}
+tr.grp th{background:var(--bg);color:var(--fg);font-size:13px}
+td small{display:block}
+td .n{display:flex;flex-wrap:wrap;gap:0 10px;font-size:13px;color:var(--mu)}
+td .n b{color:var(--fg)}
+a{color:var(--ac)}
+.b{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--bd);white-space:nowrap}
+.b.yayında{background:var(--acs);color:var(--ac)}.b.planlı{background:var(--wns);color:var(--wn)}.b.eksik{background:var(--ers);color:var(--er)}
+</style>
+</head>
+<body>
+<main class="page">
+<header><h1>Sosyal medya paneli</h1><div class="live"><span class="mu" id="olcum" role="status"></span><button type="button" id="yenile">Şimdi yenile</button></div></header>
+<p class="not" id="ornek" hidden>ÖRNEK VERİ: buradaki hesaplar ve sayılar uydurma. Kendi hesapların için panel/KURULUM.md dosyasına bak.</p>
+<p class="not" id="not" role="alert" hidden></p>
+<div class="hes" id="hes" role="group" aria-label="Hesap"></div>
+<div class="ctl">
+  <input id="ara" type="search" placeholder="Başlıkta ara" aria-label="Başlıkta ara">
+  <select id="sirala" aria-label="Sırala"><option value="">Yayın sırası</option><option value="goruntuleme">En çok görüntülenen</option><option value="begeni">En çok beğenilen</option><option value="yorum">En çok yorum alan</option></select>
+  <button type="button" id="eksik" aria-pressed="false"></button>
+</div>
+<div class="wrap"><table id="tablo"></table></div>
+<p class="mu" id="alt"></p>
+</main>
+<script>
+/*VERI*/
+const $=id=>document.getElementById(id),AD={youtube:"YouTube",instagram:"Instagram",facebook:"Facebook",x:"X"};
+const SAYI={goruntuleme:"görüntüleme",erisim:"erişim",begeni:"beğeni",yorum:"yorum",paylasim:"paylaşım",kaydetme:"kaydetme"};
+const n=x=>x==null?"—":x.toLocaleString("tr-TR");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const zaman=t=>new Date(t).toLocaleString("tr-TR",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:VERI.dilim});
+const kisa=g=>new Date(g+"T12:00Z").toLocaleDateString("tr-TR",{day:"numeric",month:"short",timeZone:"UTC"});
+let hes=(VERI.hesaplar[0]||{}).id,yalnizEksik=false;
+
+const tarih=r=>Math.min(...Object.values(r.yerler).map(c=>c.tarih?Date.parse(c.tarih):Infinity));
+const toplam=(r,a)=>Object.values(r.yerler).reduce((t,c)=>t+((c.sayi&&c.sayi[a])||0),0);
+function hucre(c){
+  if(!c)return '<span class="mu">Yok</span>';
+  const s=c.sayi,gecti=c.durum==="planlı"&&c.tarih&&Date.parse(c.tarih)<Date.now();
+  return `<span class="b ${esc(c.durum)}">${esc(c.durum)}</span>${gecti?"<small>saati geçti, yayında mı bak</small>":""}`
+    +(s?`<div class="n">${Object.entries(SAYI).filter(([a])=>s[a]!=null).map(([a,t])=>`<span><b>${n(s[a])}</b> ${t}</span>`).join("")}</div>`:c.durum==="yayında"?"<small>sayı yok</small>":"")
+    +(s&&s.elle?`<small>elle girildi${s.elle_olcum?", "+esc(s.elle_olcum):""}</small>`:"")
+    +(/^https:\/\//.test(c.link||"")?`<small><a href="${esc(c.link)}" target="_blank" rel="noopener">Gönderiyi aç</a></small>`:"");
+}
+function gruplar(rs){
+  const s=$("sirala").value;
+  if(s)return [["Bütün platformların toplamına göre",rs.sort((a,b)=>toplam(b,s)-toplam(a,s))]];
+  const d=r=>{const x=Object.values(r.yerler).map(c=>c.durum);return x.includes("planlı")?0:x.includes("yayında")?1:2;};
+  return [["Sıradaki",rs.filter(r=>d(r)===0).sort((a,b)=>tarih(a)-tarih(b))],["Yayında",rs.filter(r=>d(r)===1).sort((a,b)=>tarih(b)-tarih(a))],["Hazır",rs.filter(r=>d(r)===2)]].filter(g=>g[1].length);
+}
+function ciz(){
+  $("hes").innerHTML=VERI.hesaplar.map(h=>`<button type="button" data-h="${esc(h.id)}" aria-pressed="${h.id===hes}"><span class="ad">${esc(h.ad)}</span>${h.yerler.map(y=>{const s=h.sayilar[y]||{};
+    return `<span class="s"><span>${AD[y]}</span><b>${n(s.takipci)}</b><span>${y==="youtube"?"abone":"takipçi"}</span>${s.fark?`<small>${s.fark>0?"+":"−"}${n(Math.abs(s.fark))} (${esc(kisa(s.fark_gun))} gününe göre)</small>`:""}${s.elle?"<small>elle</small>":""}</span>`;}).join("")}</button>`).join("");
+  const h=VERI.hesaplar.find(h=>h.id===hes),yer=h?h.yerler:[],hepsi=VERI.satirlar.filter(r=>r.hesap===hes),q=$("ara").value.trim().toLocaleLowerCase("tr");
+  $("eksik").textContent=`Yalnız eksikler (${hepsi.filter(r=>r.eksik.length).length})`;$("eksik").setAttribute("aria-pressed",yalnizEksik);
+  const g=gruplar(hepsi.filter(r=>(!yalnizEksik||r.eksik.length)&&r.baslik.toLocaleLowerCase("tr").includes(q)));
+  $("tablo").innerHTML=`<thead><tr><th scope="col">Yayın</th><th scope="col">İçerik</th>${yer.map(y=>`<th scope="col">${AD[y]}</th>`).join("")}</tr></thead><tbody>`+(g.map(([t,rs])=>`<tr class="grp"><th scope="colgroup" colspan="${yer.length+2}">${t} · ${rs.length}</th></tr>`
+    +rs.map(r=>`<tr><td>${isFinite(tarih(r))?esc(zaman(tarih(r))):'<span class="mu">Tarih yok</span>'}</td><td><b>${esc(r.baslik)}</b><small>${esc(r.tur)}</small>${r.eksik.map(y=>`<span class="b eksik">Eksik: ${AD[y]}</span> `).join("")}</td>${yer.map(y=>`<td>${hucre(r.yerler[y])}</td>`).join("")}</tr>`).join("")).join("")
+    ||`<tr><td colspan="${yer.length+2}" class="mu">Gösterilecek içerik yok.</td></tr>`)+"</tbody>";
+}
+$("hes").onclick=e=>{const b=e.target.closest("[data-h]");if(b){hes=b.dataset.h;ciz();$("hes").querySelector("[aria-pressed=true]").focus();}};
+$("ara").oninput=ciz;$("sirala").onchange=ciz;$("eksik").onclick=()=>{yalnizEksik=!yalnizEksik;ciz();};
+const uyar=t=>{$("not").hidden=!t;$("not").textContent=t;};
+$("yenile").onclick=async()=>{
+  if(location.protocol==="file:")return uyar("Yenilemek için paneli sunucuyla aç: python3 panel/sunucu.py");
+  $("yenile").disabled=true;$("olcum").textContent="Sayılar çekiliyor…";
+  try{const r=await fetch("/api/yenile",{method:"POST",headers:{"X-Panel":"1"}});if(!r.ok)throw 0;
+    sessionStorage.setItem("mesaj",(await r.json()).join("\n"));location.reload();
+  }catch(x){uyar("Sunucuya ulaşılamadı, eski sayılar gösteriliyor.");$("yenile").disabled=false;olcum();}
+};
+const olcum=()=>{$("olcum").textContent=Object.entries(VERI.olcum).filter(([,t])=>t).map(([a,t])=>`${a} ölçümü: ${zaman(t)}`).join(" · ")||"Henüz sayım yok";};
+$("ornek").hidden=!VERI.ornek;$("alt").textContent=`Saatler: ${VERI.dilim}. "—" sayı yok demek. Panel yalnız okur; gönderi yayınlamaz.`;
+try{uyar(sessionStorage.getItem("mesaj")||"");sessionStorage.removeItem("mesaj");}catch(x){}
+olcum();ciz();
+</script>
+</body>
+</html>
