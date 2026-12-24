@@ -72,6 +72,8 @@ El flujo: **Producción → Control → Distribución → Control.** La mesa de 
 | `ozer-bulucu` | Busca posibles empresas compradoras en fuentes públicas y elimina duplicados. | Búsqueda de clientes |
 | `ozer-cevap` | Redacta la respuesta a un correo de cliente usando solo los precios del archivo de precios. | Búsqueda de clientes |
 | `dagitim-dogrulayici` | Comprueba que el contenido subido y programado sea igual en todas las plataformas y lista los días vacíos; solo lee. | Distribución, Hakkı |
+| `panel-operatoru` | Mantiene el panel local opcional de redes sociales y sus scripts de recuento; no toca las cuentas. | Hakkı |
+| `yukleyici` | Sube y programa un paquete que tú has aprobado y lo comprueba en la lista de programados. | Distribución |
 
 Algunos skills y agentes que usan las mesas son de terceros y no vienen en este repositorio.
 
@@ -93,9 +95,10 @@ Los archivos de skills, los agentes y las páginas están en turco. Solo se han 
 |---|---|
 | `skills/hakki/` | El skill del CEO, la rutina común para cuando algo se atasca, `duzeltmeler.py` (recoge tus propios mensajes de las transcripciones; sin modelo y sin red) |
 | `skills/*-masasi/`, `skills/urun-masalari/` | Mesas: seguridad, diseño, legal, auditoría, YouTube, Instagram, contratación y repositorios, búsqueda de clientes, marketing y juegos |
-| `agents/` | Verificador de fuentes, probador de usuario, productor y crítico de vídeo, redactor, asesor de estilo, Kamil Jr., buscador de clientes y redactor de respuestas, verificador de distribución |
+| `agents/` | Verificador de fuentes, probador de usuario, productor y crítico de vídeo, redactor, asesor de estilo, Kamil Jr., buscador de clientes y redactor de respuestas, verificador de distribución, operador del panel, cargador |
 | `sablonlar/` | Plantillas vacías de registro y puntuación, estándares de auditoría, ejemplo de regla "a producción" |
 | `sayfalar/` | Páginas HTML locales de la oficina, con datos de ejemplo |
+| `panel/` | Panel opcional de redes sociales: contenido programado y publicado y cifras de YouTube, Instagram, Facebook y X en una sola página local. Se abre con datos de ejemplo, sin claves. Instalación: [panel/KURULUM.md](panel/KURULUM.md) |
 | `araclar/ucretsiz` | Un pequeño script que envía el trabajo de texto pesado a modelos gratuitos a través de un enrutador local |
 
 Reglas que merece la pena copiar: contratar agentes de tu propio archivo y retirarlos, "quien revisa no produce", una lista de alto para lo que no se puede deshacer y un orden fijo para desatascarse.
@@ -141,7 +144,7 @@ Hay archivos de entrada breves para Codex, Cursor, Antigravity, Gemini CLI y Cha
 
 ## Privacidad y datos
 
-- **A nosotros no nos llega nada.** Hakkı no tiene servidor, telemetría ni analítica; son archivos en tu ordenador. En este repositorio hay dos cosas que salen al exterior: al abrir `masalar.html` u `ofis.html` se cargan fuentes de Google Fonts, y `ucretsiz` funciona como se explica abajo. Las herramientas de terceros que instales y lo que Claude haga por ti (búsquedas web, `git push`, servicios conectados) se rigen por sus propias condiciones.
+- **A nosotros no nos llega nada.** Hakkı no tiene servidor, telemetría ni analítica; son archivos en tu ordenador. En este repositorio hay tres cosas que salen al exterior: al abrir `masalar.html` u `ofis.html` se cargan fuentes de Google Fonts, `ucretsiz` funciona como se explica abajo, y el panel opcional, si lo configuras con tus propias claves, lee tus cifras de las API de YouTube y Meta. Las herramientas de terceros que instales y lo que Claude haga por ti (búsquedas web, `git push`, servicios conectados) se rigen por sus propias condiciones.
 - **Lo que escribes llega a tu proveedor de IA.** Tus mensajes y los archivos que Claude lee se envían al proveedor de la cuenta que usas (Anthropic, si usas Claude) y quedan sujetos a sus condiciones.
 - **`ucretsiz` es opcional.** El script solo se conecta a un enrutador en tu propio ordenador (`127.0.0.1`), y ese enrutador reenvía el texto a servicios externos de modelos gratuitos. No le des contraseñas, claves ni datos personales. Rechaza nombres de archivo que parecen secretos, pero no revisa el contenido. Una vez instalado, las mesas pueden enviarle trabajo de texto por su cuenta.
 - **Tus registros se quedan en tu disco.** `kayit.md`, `zevk.md` y `karne.md` son archivos locales; cuando Claude los lee, su contenido va a tu proveedor como todo lo demás. Si guardas `~/.claude` en git, añade esto a su `.gitignore`:

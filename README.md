@@ -72,6 +72,8 @@ The flow: **Production → Check → Distribution → Check.** The production de
 | `ozer-bulucu` | Finds possible buyer companies from public sources and removes duplicates. | Customers |
 | `ozer-cevap` | Drafts a reply to one customer email, using only the prices in the price file. | Customers |
 | `dagitim-dogrulayici` | Checks that uploaded and scheduled content is the same on every platform and lists empty days; read-only. | Distribution, Hakkı |
+| `panel-operatoru` | Maintains the optional local social media panel and its counting scripts; does not touch accounts. | Hakkı |
+| `yukleyici` | Uploads and schedules one package you approved, then checks it in the planned list. | Distribution |
 
 Some skills and agents the desks use belong to third parties and do not ship in this repository.
 
@@ -93,9 +95,10 @@ The skill files, agents and pages are written in Turkish. Only the READMEs are t
 |---|---|
 | `skills/hakki/` | The CEO skill, the shared "when stuck" routine, `duzeltmeler.py` (collects your own messages from session transcripts; no model, no network) |
 | `skills/*-masasi/`, `skills/urun-masalari/` | Desks: security, design, legal, audit, YouTube, Instagram, hiring and repos, customer finding, marketing and games |
-| `agents/` | Source checker, user tester, video producer and critic, content writer, style advisor, Kamil Jr., customer finder and reply writer, distribution verifier |
+| `agents/` | Source checker, user tester, video producer and critic, content writer, style advisor, Kamil Jr., customer finder and reply writer, distribution verifier, panel operator, uploader |
 | `sablonlar/` | Empty logs and scorecards, audit standards, an example "ship it" rule |
 | `sayfalar/` | Local HTML office pages with sample data |
+| `panel/` | Optional social media panel: planned and published content and numbers for YouTube, Instagram, Facebook and X on one local page. Opens with sample data, no keys needed. Setup: [panel/KURULUM.md](panel/KURULUM.md) |
 | `araclar/ucretsiz` | A small script that sends grunt text work to free models through a local router |
 
 Rules worth stealing: hiring agents from your own archive and retiring them, "the checker does not produce", a stop list for actions that cannot be undone, and a fixed order for getting unstuck.
@@ -141,7 +144,7 @@ There are short entry files for Codex, Cursor, Antigravity, Gemini CLI and ChatG
 
 ## Privacy and data
 
-- **Nothing comes to us.** Hakkı has no server, no telemetry and no analytics; it is files on your computer. Two things in this repository reach outside: opening `masalar.html` or `ofis.html` loads fonts from Google Fonts, and `ucretsiz` works as described below. Third-party tools you install, and what Claude does for you (web search, `git push`, connected services), follow their own terms.
+- **Nothing comes to us.** Hakkı has no server, no telemetry and no analytics; it is files on your computer. Three things in this repository reach outside: opening `masalar.html` or `ofis.html` loads fonts from Google Fonts, `ucretsiz` works as described below, and the optional panel, if you set it up with your own keys, reads your numbers from the YouTube and Meta APIs. Third-party tools you install, and what Claude does for you (web search, `git push`, connected services), follow their own terms.
 - **What you type goes to your AI provider.** Your messages and the files Claude reads are sent to the provider of the account you use (Anthropic, if you use Claude) and fall under its terms.
 - **`ucretsiz` is optional.** The script only connects to a router on your own computer (`127.0.0.1`), and that router forwards the text to external free model services. Do not give it passwords, keys or personal data. It refuses file names that look like secret files but does not inspect content. Once installed, the desks may send it grunt text work on their own.
 - **Your logs stay on your disk.** `kayit.md`, `zevk.md` and `karne.md` are local files; when Claude reads them, their content goes to your provider like anything else. If you keep `~/.claude` in git, add this to its `.gitignore`:

@@ -72,6 +72,8 @@ Le déroulé : **Production → Contrôle → Distribution → Contrôle.** Le b
 | `ozer-bulucu` | Cherche des entreprises acheteuses possibles dans des sources publiques et retire les doublons. | Recherche de clients |
 | `ozer-cevap` | Rédige la réponse à un mail client avec les seuls prix du fichier de prix. | Recherche de clients |
 | `dagitim-dogrulayici` | Vérifie que le contenu mis en ligne et programmé est identique sur toutes les plateformes et liste les jours vides ; lecture seule. | Distribution, Hakkı |
+| `panel-operatoru` | Entretient le panneau local facultatif des réseaux sociaux et ses scripts de comptage ; ne touche pas aux comptes. | Hakkı |
+| `yukleyici` | Met en ligne et programme un paquet que vous avez approuvé, puis le vérifie dans la liste des publications programmées. | Distribution |
 
 Certains skills et agents utilisés par les bureaux appartiennent à des tiers et ne sont pas fournis dans ce dépôt.
 
@@ -93,9 +95,10 @@ Les fichiers de skills, les agents et les pages sont en turc. Seuls les README s
 |---|---|
 | `skills/hakki/` | Le skill du PDG, la routine commune « quand ça bloque », `duzeltmeler.py` (rassemble vos propres messages à partir des transcriptions ; sans modèle ni réseau) |
 | `skills/*-masasi/`, `skills/urun-masalari/` | Bureaux : sécurité, design, juridique, audit, YouTube, Instagram, recrutement et dépôts, recherche de clients, marketing et jeux |
-| `agents/` | Vérificateur de sources, testeur utilisateur, producteur et critique vidéo, rédacteur, conseiller de style, Kamil Jr., chercheur de clients et rédacteur de réponses, vérificateur de distribution |
+| `agents/` | Vérificateur de sources, testeur utilisateur, producteur et critique vidéo, rédacteur, conseiller de style, Kamil Jr., chercheur de clients et rédacteur de réponses, vérificateur de distribution, opérateur du panneau, téléverseur |
 | `sablonlar/` | Modèles vides de journaux et de notes, standards d'audit, exemple de règle « mise en production » |
 | `sayfalar/` | Pages HTML locales du bureau, avec des données d'exemple |
+| `panel/` | Panneau facultatif des réseaux sociaux : contenus programmés et publiés et chiffres de YouTube, Instagram, Facebook et X sur une seule page locale. S'ouvre avec des données d'exemple, sans clé. Installation : [panel/KURULUM.md](panel/KURULUM.md) |
 | `araclar/ucretsiz` | Un petit script qui envoie les corvées de texte à des modèles gratuits via un routeur local |
 
 Des règles à reprendre : recruter des agents dans votre propre archive puis les mettre au repos, « celui qui contrôle ne produit pas », une liste d'arrêt pour ce qui ne peut pas être annulé, et un ordre fixe pour se débloquer.
@@ -141,7 +144,7 @@ De courts fichiers d'entrée existent pour Codex, Cursor, Antigravity, Gemini CL
 
 ## Confidentialité et données
 
-- **Rien ne nous parvient.** Hakkı n'a ni serveur, ni télémétrie, ni mesure d'audience ; ce sont des fichiers sur votre ordinateur. Deux éléments de ce dépôt sortent vers l'extérieur : l'ouverture de `masalar.html` ou `ofis.html` charge des polices depuis Google Fonts, et `ucretsiz` fonctionne comme décrit ci-dessous. Les outils tiers que vous installez et ce que Claude fait pour vous (recherche web, `git push`, services connectés) relèvent de leurs propres conditions.
+- **Rien ne nous parvient.** Hakkı n'a ni serveur, ni télémétrie, ni mesure d'audience ; ce sont des fichiers sur votre ordinateur. Trois éléments de ce dépôt sortent vers l'extérieur : l'ouverture de `masalar.html` ou `ofis.html` charge des polices depuis Google Fonts, `ucretsiz` fonctionne comme décrit ci-dessous, et le panneau facultatif, si vous le configurez avec vos propres clés, lit vos chiffres depuis les API de YouTube et de Meta. Les outils tiers que vous installez et ce que Claude fait pour vous (recherche web, `git push`, services connectés) relèvent de leurs propres conditions.
 - **Ce que vous écrivez va chez votre fournisseur d'IA.** Vos messages et les fichiers lus par Claude sont envoyés au fournisseur du compte que vous utilisez (Anthropic si vous utilisez Claude) et relèvent de ses conditions.
 - **`ucretsiz` est facultatif.** Le script se connecte uniquement à un routeur sur votre propre ordinateur (`127.0.0.1`), qui transmet le texte à des services externes de modèles gratuits. Ne lui confiez ni mots de passe, ni clés, ni données personnelles. Il refuse les noms de fichiers qui ressemblent à des fichiers secrets, mais n'examine pas le contenu. Une fois installé, les bureaux peuvent lui envoyer des corvées de texte d'eux-mêmes.
 - **Vos journaux restent sur votre disque.** `kayit.md`, `zevk.md` et `karne.md` sont des fichiers locaux ; quand Claude les lit, leur contenu part chez votre fournisseur comme le reste. Si vous versionnez `~/.claude` avec git, ajoutez ceci à son `.gitignore` :

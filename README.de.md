@@ -72,6 +72,8 @@ Der Ablauf: **Produktion → Prüfung → Verteilung → Prüfung.** Der Produkt
 | `ozer-bulucu` | Sucht mögliche Käuferfirmen in öffentlichen Quellen und entfernt Doppelte. | Kundensuche |
 | `ozer-cevap` | Entwirft die Antwort auf eine Kundenmail, nur mit Preisen aus der Preisdatei. | Kundensuche |
 | `dagitim-dogrulayici` | Prüft, ob hochgeladene und geplante Inhalte auf allen Plattformen gleich sind, und listet leere Tage; nur lesend. | Verteilung, Hakkı |
+| `panel-operatoru` | Pflegt das optionale lokale Social-Media-Panel und seine Zählskripte; rührt keine Konten an. | Hakkı |
+| `yukleyici` | Lädt ein von dir freigegebenes Paket hoch, plant es und prüft es in der Planungsliste. | Verteilung |
 
 Manche Skills und Agenten, die die Tische nutzen, stammen von Dritten und liegen nicht in diesem Repository.
 
@@ -93,9 +95,10 @@ Skill-Dateien, Agenten und Seiten sind auf Türkisch. Übersetzt sind nur die RE
 |---|---|
 | `skills/hakki/` | Der CEO-Skill, der gemeinsame Ablauf für „wenn es hakt", `duzeltmeler.py` (sammelt deine eigenen Nachrichten aus den Sitzungsprotokollen; ohne Modell, ohne Netz) |
 | `skills/*-masasi/`, `skills/urun-masalari/` | Tische: Sicherheit, Design, Recht, Audit, YouTube, Instagram, Personal und Repos, Kundensuche, Marketing und Spiele |
-| `agents/` | Quellenprüfer, Nutzertester, Videoproduzent und -kritiker, Texter, Stilberater, Kamil Jr., Kundensucher und Antwortschreiber, Verteilungsprüfer |
+| `agents/` | Quellenprüfer, Nutzertester, Videoproduzent und -kritiker, Texter, Stilberater, Kamil Jr., Kundensucher und Antwortschreiber, Verteilungsprüfer, Panel-Betreuer, Uploader |
 | `sablonlar/` | Leere Vorlagen für Protokolle und Bewertungen, Auditstandards, Beispielregel „live schalten" |
 | `sayfalar/` | Lokale HTML-Büroseiten mit Beispieldaten |
+| `panel/` | Optionales Social-Media-Panel: geplante und veröffentlichte Inhalte und Zahlen für YouTube, Instagram, Facebook und X auf einer lokalen Seite. Öffnet mit Beispieldaten ohne Schlüssel. Einrichtung: [panel/KURULUM.md](panel/KURULUM.md) |
 | `araclar/ucretsiz` | Ein kleines Skript, das Textfleißarbeit über einen lokalen Router an kostenlose Modelle schickt |
 
 Regeln zum Abschauen: Agenten aus dem eigenen Archiv einstellen und wieder stilllegen, „wer prüft, produziert nicht", eine Stoppliste für alles, was sich nicht rückgängig machen lässt, und eine feste Reihenfolge, wenn es hakt.
@@ -141,7 +144,7 @@ Für Codex, Cursor, Antigravity, Gemini CLI und ChatGPT gibt es kurze Einstiegsd
 
 ## Datenschutz und Daten
 
-- **Bei uns kommt nichts an.** Hakkı hat keinen Server, keine Telemetrie und keine Analyse; es sind Dateien auf deinem Rechner. Zwei Dinge in diesem Repository greifen nach außen: Beim Öffnen von `masalar.html` oder `ofis.html` werden Schriften von Google Fonts geladen, und `ucretsiz` arbeitet wie unten beschrieben. Für Werkzeuge von Dritten, die du installierst, und für das, was Claude für dich tut (Websuche, `git push`, verbundene Dienste), gelten deren eigene Bedingungen.
+- **Bei uns kommt nichts an.** Hakkı hat keinen Server, keine Telemetrie und keine Analyse; es sind Dateien auf deinem Rechner. Drei Dinge in diesem Repository greifen nach außen: Beim Öffnen von `masalar.html` oder `ofis.html` werden Schriften von Google Fonts geladen, `ucretsiz` arbeitet wie unten beschrieben, und das optionale Panel liest, wenn du es mit eigenen Schlüsseln einrichtest, deine Zahlen aus den APIs von YouTube und Meta. Für Werkzeuge von Dritten, die du installierst, und für das, was Claude für dich tut (Websuche, `git push`, verbundene Dienste), gelten deren eigene Bedingungen.
 - **Was du tippst, geht an deinen KI-Anbieter.** Deine Nachrichten und die Dateien, die Claude liest, werden an den Anbieter deines Kontos gesendet (bei Claude: Anthropic) und unterliegen seinen Bedingungen.
 - **`ucretsiz` ist freiwillig.** Das Skript verbindet sich nur mit einem Router auf deinem eigenen Rechner (`127.0.0.1`), und dieser leitet den Text an externe kostenlose Modelldienste weiter. Gib ihm keine Passwörter, Schlüssel oder personenbezogenen Daten. Es lehnt Dateinamen ab, die nach Geheimnisdateien aussehen, prüft aber den Inhalt nicht. Ist es installiert, können die Tische ihm von sich aus Textarbeit schicken.
 - **Deine Protokolle bleiben auf deiner Platte.** `kayit.md`, `zevk.md` und `karne.md` sind lokale Dateien; liest Claude sie, geht ihr Inhalt wie alles andere an deinen Anbieter. Wenn du `~/.claude` in git führst, ergänze die `.gitignore` um:

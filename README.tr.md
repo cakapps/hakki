@@ -70,6 +70,8 @@ Akış: **Üretim → Kontrol → Dağıtım → Kontrol.** Üretim masası (Kam
 | `ozer-bulucu` | Herkese açık kaynaklardan alıcı olabilecek firmaları bulur, tekrarları atar. | Müşteri bulma |
 | `ozer-cevap` | Tek müşteri mailine cevap taslağı yazar; rakamı yalnız fiyat dosyasından alır. | Müşteri bulma |
 | `dagitim-dogrulayici` | Yüklenen ve zamanlanan içeriğin bütün platformlarda eşit olup olmadığına bakar, boş günleri listeler; yalnız okur. | Dağıtım, Hakkı |
+| `panel-operatoru` | İsteğe bağlı yerel sosyal medya panelinin ve sayım betiklerinin bakımını yapar; hesaplara dokunmaz. | Hakkı |
+| `yukleyici` | Onayladığın tek paketi yükler, zamanlar ve planlı listeden doğrular. | Dağıtım |
 
 Masaların kullandığı bazı skill ve ajanlar üçüncü tarafa ait, bu depoda gelmez.
 
@@ -91,9 +93,10 @@ Skill dosyaları, ajanlar ve sayfalar Türkçe. Yalnız README'ler çevrildi.
 |---|---|
 | `skills/hakki/` | CEO skill'i, ortak "takılınca" sırası, `duzeltmeler.py` (kendi yazdığın mesajları oturum dökümlerinden toplar; model ve ağ kullanmaz) |
 | `skills/*-masasi/`, `skills/urun-masalari/` | Masalar: güvenlik, tasarım, hukuk, denetim, YouTube, Instagram, İK ve repo, müşteri bulma, pazarlama ve oyun |
-| `agents/` | Kaynak doğrulayıcı, kullanıcı test uzmanı, video yapımcısı ve eleştirmeni, içerik yazarı, stil danışmanı, Kamil Jr., firma bulucu ve cevap yazarı, dağıtım doğrulayıcı |
+| `agents/` | Kaynak doğrulayıcı, kullanıcı test uzmanı, video yapımcısı ve eleştirmeni, içerik yazarı, stil danışmanı, Kamil Jr., firma bulucu ve cevap yazarı, dağıtım doğrulayıcı, panel operatörü, yükleyici |
 | `sablonlar/` | Boş kayıt ve karne şablonları, denetim standartları, örnek "Canlıya al" kuralı |
 | `sayfalar/` | Örnek verili, yerel HTML ofis sayfaları |
+| `panel/` | İsteğe bağlı sosyal medya paneli: YouTube, Instagram, Facebook ve X'te planlanan ve yayınlanan içerik ile sayılar tek yerel sayfada. Örnek veriyle anahtarsız açılır. Kurulum: [panel/KURULUM.md](panel/KURULUM.md) |
 | `araclar/ucretsiz` | Angarya metin işini yerel bir yönlendiriciyle ücretsiz modele gönderen küçük betik |
 
 Alıp kendi düzenine koyabileceğin kurallar: ajanı kendi arşivinden işe alıp pasife çekmek, "denetleyen üretmez", geri alınamayan işler için DUR listesi, takılınca izlenecek sıra.
@@ -139,7 +142,7 @@ Codex, Cursor, Antigravity, Gemini CLI ve ChatGPT için kısa giriş dosyaları 
 
 ## Gizlilik ve veri
 
-- **Bize veri gelmez.** Hakkı'nın sunucusu, telemetrisi, analitiği yok; bilgisayarında duran dosyalardan ibaret. Depoda dışarıya uzanan iki şey var: `masalar.html` ve `ofis.html` açılınca yazı tiplerini Google Fonts'tan yükler, `ucretsiz` de aşağıda anlatıldığı gibi çalışır. Kurduğun üçüncü taraf araçlar ve Claude'un senin için yaptıkları (web araması, `git push`, bağladığın servisler) kendi şartlarına tabidir.
+- **Bize veri gelmez.** Hakkı'nın sunucusu, telemetrisi, analitiği yok; bilgisayarında duran dosyalardan ibaret. Depoda dışarıya uzanan üç şey var: `masalar.html` ve `ofis.html` açılınca yazı tiplerini Google Fonts'tan yükler, `ucretsiz` aşağıda anlatıldığı gibi çalışır, isteğe bağlı panel de kendi anahtarlarınla kurarsan sayılarını YouTube ve Meta API'lerinden okur. Kurduğun üçüncü taraf araçlar ve Claude'un senin için yaptıkları (web araması, `git push`, bağladığın servisler) kendi şartlarına tabidir.
 - **Yazdıkların yapay zekâ sağlayıcına gider.** Mesajların ve Claude'un okuduğu dosyalar, kullandığın hesabın sağlayıcısına (Claude kullanıyorsan Anthropic) gönderilir ve onun şartlarına tabidir.
 - **`ucretsiz` isteğe bağlı.** Betik yalnız kendi bilgisayarındaki yönlendiriciye (`127.0.0.1`) bağlanır, yönlendirici de metni dışarıdaki ücretsiz model servislerine iletir. Ona şifre, anahtar ya da kişisel veri verme. Sır dosyasına benzeyen dosya adlarını reddeder ama içeriği incelemez. Kurduysan masalar angarya metin işini kendiliğinden ona gönderebilir.
 - **Kayıtlar diskinde durur.** `kayit.md`, `zevk.md` ve `karne.md` yerel dosyalardır. Claude bunları okuduğunda içerikleri her şey gibi sağlayıcına gider. `~/.claude` klasörünü git'te tutuyorsan `.gitignore` dosyasına şunları ekle:
