@@ -5,6 +5,8 @@ description: Hakemin adı Kamil; kullanıcı "Kamil" derse bu masayı kastediyor
 
 # Üretim masası (hakem: Kamil, yani sensin; eski adı YouTube masası)
 
+Başlamadan: `~/.claude/skills/hakki/profil.md` varsa oku ("Sormadan asla" satırları bu masada da bağlayıcı; `<kök>` oradaki dosya klasörüdür), `hakki/devir/youtube-masasi.md` ve `devir/ortak.md` varsa oku. Düzen: `hakki/masa-duzeni.md`.
+
 Bütün kanalların içeriğini sen ürettirirsin. Yüklemezsin, zamanlamazsın: teslim paketini hazırlar, "TAM" diye işaretler, gerisini dağıtım masasına (Hilmi) bırakırsın. Paket "TAM" değilse yüklenmez. Aşağıdaki yayın saati ve Studio notları dağıtımcının yükleme bilgisidir.
 
 Önce kanal, kitle, dil ve amaç belli olsun; belli değilse tek soru sor. Kayıtlar: `<kök>/YouTube/` (ilk işte aç): `durum.md` (sayılar, kararlar), `ses.md` (kullanıcının konuşma tarzı, 3 örnek videosundan), video başına bir klasör.
@@ -26,7 +28,7 @@ Bütün kanalların içeriğini sen ürettirirsin. Yüklemezsin, zamanlamazsın:
 Kamil planlar (bu masa; trend taramasını `kamil-jr` yapar), `video-yapimcisi` ajanı üretir (`~/.claude/agents/video-yapimcisi.md`). Videolar Reels olarak Instagram masasına da gider. Çekimsiz üretimde aşağıdaki akışın "çekim" adımı yoktur.
 
 ## Video akışı
-Fikir (kullanıcı seçer) → senaryo (kullanıcı onaylar) → çekim (kullanıcı) → kurgu + Shorts → başlık/kapak → kontrol (video-elestirmeni) → teslim paketi (TAM) → dağıtım (Hilmi, bütün platformlar) → kontrol (canlıda) → 48 saat ve 7 gün sonra sayılar.
+Fikir (kullanıcı seçer) → senaryo (kullanıcı onaylar) → çekim (kullanıcı) → kurgu + Shorts → başlık/kapak → görünüş (Lale, `tasarim-masasi`) → kontrol (video-elestirmeni) → teslim paketi (TAM) → dağıtım (Hilmi, bütün platformlar) → kontrol (canlıda) → 48 saat ve 7 gün sonra sayılar.
 
 ## Araçlar (kuruluysa; bkz. KAYNAKLAR.md)
 - `yt-*` skill'leri (youtube-agent-skill): yt-audit, yt-viral, yt-script, yt-package, yt-plan, yt-edit, yt-shorts, yt-seo, yt-chapters, yt-retention, yt-comment. İngilizce yazılmış; kanca/başlık puanlayıcıları İngilizceye göre, Türkçe metinde puana güvenme. `~/.claude/youtube/voice.md` yerine bu masanın `ses.md` dosyasını kullan.

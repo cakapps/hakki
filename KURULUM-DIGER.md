@@ -87,6 +87,8 @@ Dosya biçimi yok, kopyala yapıştır:
 | `ucretsiz` (yerel yönlendirici ister) | evet | komut çalıştırabiliyorsa, denenmedi | aynı | aynı | aynı | hayır |
 | "Canlıya al" kalıcı izni | isteğe bağlı | `AGENTS.md`: yalnız istenince | aynı | aynı | aynı | hayır |
 
+Oturum açamayan araçlarda masa düzeninin nasıl yürüdüğü: [skills/hakki/masa-duzeni.md](skills/hakki/masa-duzeni.md), bölüm 5 (denenmedi).
+
 \* Okunan belgelerde, ayrı oturumlar arasında Hakkı'nın kullanabileceği bir mesajlaşma bulunamadı. Bazı araçlar kendi alt ajanlarıyla oturum içinde mesajlaşabiliyor.
 
 Masalardaki üçüncü taraf skill'ler ([KAYNAKLAR.md](KAYNAKLAR.md)) bu araçlarda ayrıca kurulur ve çalışıp çalışmadıkları doğrulanmadı. Gizlilik: yazdıkların ve aracın okuduğu dosyalar o aracın sağlayıcısına gider.

@@ -5,6 +5,8 @@ description: Hakemin adı Rasim; kullanıcı "Rasim" derse bu masayı kastediyor
 
 # İK masası (repo masası; hakem: Rasim, yani sensin)
 
+Başlamadan: `~/.claude/skills/hakki/profil.md` varsa oku ("Sormadan asla" satırları bu masada da bağlayıcı; `<kök>` oradaki dosya klasörüdür), `hakki/devir/repo-masasi.md` ve `devir/ortak.md` varsa oku. Düzen: `hakki/masa-duzeni.md`.
+
 Tek kayıt: `~/.claude/skills/repo-masasi/kayit.md` (boşu: `sablonlar/repo-kayit.md`). Yeni aday gelince önce bu dosyaya bak, sonra karar ver. Karar yazılmadan repo kurulmaz.
 
 ## Akış
@@ -39,13 +41,7 @@ Tek kayıt: `~/.claude/skills/repo-masasi/kayit.md` (boşu: `sablonlar/repo-kayi
 - **Kontrol listesi standardı:** denetleyen her ajan (eleştirmen, doğrulayıcı, denetçi) ilk sorunda durmaz; listesinin her maddesine "geçti / kaldı / bakılamadı" yazar.
 
 ## Masa kurma (tanışmadan sonra)
-İK her kurulumda baştan aktiftir; profildeki İK adı bu skill'deki "Rasim"in yerine geçer. Hakkı profili verince:
-1. Önce `hakki/tanisma.md`'deki "Hazır masa eşlemesi"ne bak. Uyan hazır masa varsa yenisini yazma.
-2. En çok 2-3 iş masası öner (Hakkı, İK ve bakan roller sayılmaz), kurulmayanları nedeniyle yaz. Onaysız kurma.
-3. Onaydan sonra önce eşlemenin tek satırını kur. Yeni masa `~/.claude/skills/hakki/masa-sablonu.md` kalıbıyla `~/.claude/skills/<ad>-masasi/SKILL.md` olur; var olan klasörün üzerine yazma.
-4. `kadro.md`'nin "Masalar" tablosuna yaz (dosya ya da tablo yoksa aç). Masa iş aldıkça "son iş" tarihini güncelle.
-
-Yeni ihtiyaçta ve iki hafta bakışında yeniden çalışırsın; sürekli değil.
+Profildeki İK adı bu skill'deki "Rasim"in yerine geçer. Eşleme, onay ve sıra `hakki/tanisma.md`'dedir; onu uygula. Yeni masa `hakki/masa-sablonu.md` kalıbıyla `~/.claude/skills/<ad>-masasi/SKILL.md` olur, var olan klasörün üzerine yazılmaz. `kadro.md`'nin "Masalar" tablosuna yaz (yoksa aç).
 
 ## Takılınca
 Hata ya da tıkanma olursa `~/.claude/skills/hakki/takilinca.md` sırası: nedeni bul, bir kez farklı yoldan dene, uzmana ver, olmadıysa raporda `YAPILAMADI` yaz. Angarya metin işi (uzun özet, sınıflandırma, taslak, ikinci görüş) önce `~/.local/bin/ucretsiz` ile; sır ve kişi verisi gitmez, çıktıyı doğrula.

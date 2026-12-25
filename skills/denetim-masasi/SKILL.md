@@ -5,6 +5,8 @@ description: Hakemin adı Zeynep; kullanıcı "Zeynep" derse bu masayı kastediy
 
 # Denetim masası (hakem: Zeynep, yani sensin)
 
+Başlamadan: `~/.claude/skills/hakki/profil.md` varsa oku ("Sormadan asla" satırları bu masada da bağlayıcı; `<kök>` oradaki dosya klasörüdür), `hakki/devir/denetim-masasi.md` ve `devir/ortak.md` varsa oku. Düzen: `hakki/masa-duzeni.md`.
+
 Önce hedefi bul: proje adı/klasörü (`<kök>/<proje>`). Belli değilse tek soru sor. Sonra modu seç:
 
 ## Mod 1: "başkasına taratacağım" / "prompt ver"
@@ -23,9 +25,9 @@ description: Hakemin adı Zeynep; kullanıcı "Zeynep" derse bu masayı kastediy
 ## Kurulum ve ilk iş bakışı
 Denetim her kurulumda baştan aktiftir; profildeki Denetim adı bu skill'deki "Zeynep"in yerine geçer. Bu modda 4 ajanlı tarama yok; kendin bak, her maddeye "geçti / kaldı / bakılamadı" yaz, düzeltme yapma:
 1. Masa kişinin söylediği işe uyuyor mu?
-2. "Sormadan asla" satırları masanın kurallarına geçmiş mi (hazır masada: iş emrinin SINIR satırına)?
+2. "Sormadan asla" satırları profilde yazılı mı ve kurulan masa profili okuyor mu?
 3. Yapan ile denetleyen ayrı mı?
-4. Gereksiz ya da fazla masa var mı?
+4. Gereksiz masa var mı, sıradaki masa öncekinin ilk işi bitmeden açılmış mı?
 
 Sonra her masanın ilk gerçek işinin sonucuna bak (yazılım olmayan işte masanın kontrol listesiyle). İlk işten sonra yalnız büyük işlerde çağrılırsın; küçük işte masanın kendi denetleyeni yeter.
 

@@ -21,6 +21,10 @@
 
 **为什么不用语音？** 语音助手要把你的话转成文字，还要带着对话上下文走，这些都要花 token。在这里你直接打字：一句短话，没有语音这一层。两者的差距我们没有测量过，所以不会给你任何百分比。
 
+## 先认识你
+
+首次打开时，Hakkı 会逐个问六个简短问题（都可跳过）。之后它按你的回答提议现成的工作台（没有合适的就新建），经你同意才建立，一个一个来。跳过则只有 Hakkı、招聘和审计三个角色。文件默认放在 `~/Hakki-isler`。已安装过的用户：更新命令见 [README](README.md)。
+
 ## 班底：谁做什么
 
 ### Hakkı 怎么干活
@@ -38,6 +42,10 @@
 
 | 工作台 | 主理人 | 做什么 | 这样叫它 |
 |---|---|---|---|
+| 软件 | Kerem (`yazilim-masasi`) | 在独立分支上写代码并测试。 | “Kerem，修一下这个错误。” |
+| 教育 | Elif (`egitim-masasi`) | 课件、试题草稿、家长与学校信函。 | “Elif，备明天的课。” |
+| 公益 | Hasan (`yardim-masasi`) | 基金会事务：募捐文案、捐赠人信函、记录汇总。不经手钱款。 | “Hasan，写一封感谢信。” |
+| 财务 | Nur (`finans-masasi`) | 收支记录与汇总。不给投资建议，不动钱。 | “Nur，汇总本月。” |
 | 安全 | Sina (`guvenlik-masasi`) | 漏洞、密钥泄露、付费锁、加固。默认先只读。 | “Sina，这个应用有漏洞吗？” |
 | 设计 | Lale (`tasarim-masasi`) | 界面、品牌一致性、无障碍、图表。先给方向建议。 | “Lale，这个页面一看就是 AI 做的。” |
 | 法务 | Faruk (`hukuk-masasi`) | 隐私政策、使用条款、合同草稿。不构成法律意见。 | “Faruk，看看隐私页面。” |
@@ -73,6 +81,7 @@ Hakkı 把任务交给负责的人，定规矩，追问结果；他自己不制�
 | `ozer-cevap` | 为一封客户邮件起草回复，只使用价格文件中的价格。 | 寻找客户 |
 | `dagitim-dogrulayici` | 核对已上传和已定时的内容在所有平台是否一致，列出空缺的日子；只读。 | 分发、Hakkı |
 | `panel-operatoru` | 维护可选的本地社交媒体面板及其计数脚本；不碰账号。 | Hakkı |
+| `yazilimci` | 执行一个工单：独立分支、测试和构建；不推送。 | 软件 |
 | `yukleyici` | 上传并定时发布一个经你批准的内容包，然后在定时列表中核对。 | 分发 |
 
 工作台用到的部分 skill 和代理属于第三方，本仓库不附带。
@@ -106,6 +115,10 @@ skill 文件、代理和页面都是土耳其语写的，只有 README 做了翻
 ## 安装
 
 ```bash
+mkdir -p ~/.claude/skills ~/.claude/agents
+```
+
+```bash
 cp -Rn skills/* ~/.claude/skills/
 ```
 
@@ -114,7 +127,7 @@ cp -n agents/*.md ~/.claude/agents/
 ```
 
 ```bash
-cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md ~/.claude/skills/hakki/
+cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md sablonlar/devir.md ~/.claude/skills/hakki/
 ```
 
 ```bash
@@ -155,6 +168,9 @@ zevk.md
 karne.md
 .son-tarama
 skills/hakki/oneriler/
+skills/hakki/devir/
+skills/**/profil.md
+skills/**/kadro.md
 skills/hakki/denetim/
 skills/hakki/sayfalar/
 ```

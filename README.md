@@ -25,9 +25,13 @@ Saving tokens is Hakkı's home turf. These rules are written into its skill:
 
 On first run Hakkı asks six short questions, one at a time, all skippable: what you do, what eats your time, what you want to hand off, what it must never do without asking, your limit, and how you want answers. With your permission it looks only at the names of your project folders.
 
-Every setup has three fixed roles: Hakkı (hands out work), Hiring (builds the roster) and Audit (checks). Hiring brings in the ready desk that matches your answer (you said video: Kamil produces, Lale checks the look, Hilmi publishes; you said code: Kerem writes it, Lale checks the look, Sina the security) and writes a new one only if none fits. At most 2-3 work desks, nothing without your approval, and one step is tried on a real job first. Two weeks later it proposes closing unused desks or opening missing ones. Say “yeniden tanışalım” (“let's get acquainted again”) to redo the questions. If you skip them, only those three roles run.
+Every setup has three fixed roles: Hakkı (hands out work), Hiring (builds the roster) and Audit (checks). Hiring brings in the ready desk that matches your answer (you said video: Kamil produces, Lale checks the look, Hilmi publishes; you said code: Kerem writes it, Lale checks the look, Sina the security) and writes a new one only if none fits. It starts with 2-3 work desks; if you need more, it proposes them all and sets them up one by one. Nothing is set up without your approval, and the next desk waits for the previous one's first job. Two weeks later it proposes closing unused desks or opening missing ones. Say “yeniden tanışalım” (“let's get acquainted again”) to redo the questions. If you skip them or say “later”, only those three roles run. Unless you say otherwise, files live in `~/Hakki-isler`.
 
-Your answers live in `~/.claude/skills/hakki/profil.md`; you can edit it. The desks below are ready-made examples. An existing installation is left alone (`cp -Rn` does not overwrite files); to get the new flow, replace the `hakki`, `repo-masasi`, `denetim-masasi`, `youtube-masasi` and `instagram-masasi` files under `skills/` yourself.
+Your answers live in `~/.claude/skills/hakki/profil.md`; you can edit it. The desks below are ready-made examples. On an existing installation `cp -Rn` overwrites nothing: new desk files are added but your old `hakki` routing stays (the new desks ask before stepping in). For the new flow, run the install commands below first, then this from inside the repository; it replaces only the `SKILL.md` files and keeps the old ones as `SKILL.md.yedek` (restore your `<kök>` edits from there):
+
+```bash
+for f in skills/*/SKILL.md; do d=~/.claude/skills/${f#skills/}; [ -f "$d" ] && cp -n "$d" "$d.yedek"; cp "$f" "$d"; done
+```
 
 ## The crew: who does what
 
@@ -47,6 +51,9 @@ If an agent is missing, it looks at the active ones first, then in your own arch
 | Desk | Referee | What it does | Say this |
 |---|---|---|---|
 | Software | Kerem (`yazilim-masasi`) | Does the code, website and app work, on a separate branch with tests. Never approves its own work. | “Kerem, fix this bug.” |
+| Education | Elif (`egitim-masasi`) | Lesson material, exam drafts, parent and school letters. | “Elif, prepare tomorrow’s lesson.” |
+| Aid | Hasan (`yardim-masasi`) | Foundation work: campaign text, donor letters, record summaries. Never moves money. | “Hasan, draft a thank-you letter.” |
+| Finance | Nur (`finans-masasi`) | Income and expense records and summaries. No investment advice, no money movement. | “Nur, summarise this month.” |
 | Security | Sina (`guvenlik-masasi`) | Holes, leaked secrets, payment locks, hardening. Read-only first. | “Sina, is there a hole in this app?” |
 | Design | Lale (`tasarim-masasi`) | Interface, brand consistency, accessibility, diagrams. Suggests a direction first. | “Lale, this screen looks AI-made.” |
 | Legal | Faruk (`hukuk-masasi`) | Drafts privacy policies, terms and contracts. Not legal advice. | “Faruk, look at the privacy page.” |
@@ -104,7 +111,7 @@ The skill files, agents and pages are written in Turkish. Only the READMEs are t
 | Folder | Contents |
 |---|---|
 | `skills/hakki/` | The CEO skill, the shared "when stuck" routine, `duzeltmeler.py` (collects your own messages from session transcripts; no model, no network) |
-| `skills/*-masasi/`, `skills/urun-masalari/` | Desks: software, security, design, legal, audit, YouTube, Instagram, hiring and repos, customer finding, marketing and games |
+| `skills/*-masasi/`, `skills/urun-masalari/` | Desks: software, education, aid, finance, security, design, legal, audit, YouTube, Instagram, hiring and repos, customer finding, marketing and games |
 | `agents/` | Source checker, user tester, video producer and critic, content writer, style advisor, Kamil Jr., customer finder and reply writer, distribution verifier, panel operator, developer, uploader |
 | `sablonlar/` | Empty logs and scorecards, audit standards, an example "ship it" rule |
 | `sayfalar/` | Local HTML office pages with sample data |
@@ -116,6 +123,10 @@ Rules worth stealing: hiring agents from your own archive and retiring them, "th
 ## Install
 
 ```bash
+mkdir -p ~/.claude/skills ~/.claude/agents
+```
+
+```bash
 cp -Rn skills/* ~/.claude/skills/
 ```
 
@@ -124,7 +135,7 @@ cp -n agents/*.md ~/.claude/agents/
 ```
 
 ```bash
-cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md ~/.claude/skills/hakki/
+cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md sablonlar/devir.md ~/.claude/skills/hakki/
 ```
 
 ```bash
@@ -167,6 +178,7 @@ zevk.md
 karne.md
 .son-tarama
 skills/hakki/oneriler/
+skills/hakki/devir/
 skills/hakki/denetim/
 skills/hakki/sayfalar/
 ```

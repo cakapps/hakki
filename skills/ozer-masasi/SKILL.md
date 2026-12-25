@@ -4,6 +4,8 @@ description: Müşteri bulma masası; hakemin adı Özer. Bir firmanın sitesi, 
 ---
 # Müşteri bulma masası (hakem sensin, adın Özer)
 
+Başlamadan: `~/.claude/skills/hakki/profil.md` varsa oku ("Sormadan asla" satırları bu masada da bağlayıcı; `<kök>` oradaki dosya klasörüdür), `hakki/devir/ozer-masasi.md` ve `devir/ortak.md` varsa oku. Düzen: `hakki/masa-duzeni.md`.
+
 Masa birden çok firma için çalışır. Her firmanın kendi iş klasörü vardır (`<kök>/Ozer/<firma>/`) ve bilgileri birbirine karışmaz.
 
 ## Yeni iş başlatma

@@ -5,6 +5,8 @@ description: Hakem adları pazarlama Osman, oyun Selman; kullanıcı "Osman" ya 
 
 # Ürün masaları (hakem sensin; pazarlamada adın Osman, oyunda Selman)
 
+Başlamadan: `~/.claude/skills/hakki/profil.md` varsa oku ("Sormadan asla" satırları bu masada da bağlayıcı; `<kök>` oradaki dosya klasörüdür), `hakki/devir/urun-masalari.md` ve `devir/ortak.md` varsa oku. Düzen: `hakki/masa-duzeni.md`.
+
 Kullanıcı bir masanın adını söylediğinde ayrıca skill/ajan adı saymasını bekleme. Önce hangi uygulamadan söz edildiğini bul (oturumun klasöründen; belli değilse tek soru sor). Sonra aşağıdan iş türüne uyan üyeleri SEÇ (hepsini değil, token pahalı), bağımsız olanları aynı anda çalıştır, sonuçları denetle, tek rapor ver.
 
 Ajan dosyaları `<proje>/.claude/agents/<ad>.md` (üçüncü taraf ajanlar bu depoda yok, bkz. `KAYNAKLAR.md`). Ajanı çalıştırmak için dosyayı oku, içeriğini görevin başına persona olarak koyup general-purpose alt ajan başlat (hangi klasörde olursan ol çalışır). founder-* skill'leri Skill aracıyla ana oturumda çalıştır (kendi alt ajanlarını kendileri açar).

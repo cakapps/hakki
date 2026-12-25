@@ -21,6 +21,10 @@ Ahorrar tokens es el terreno de Hakkı. Estas reglas están escritas en su skill
 
 **¿Y por qué no por voz?** Un asistente de voz convierte lo que dices en texto y además arrastra el contexto de la conversación, y todo eso cuesta tokens. Aquí escribes el encargo: una frase corta, sin capa de voz. No hemos medido la diferencia, así que no te vamos a dar ningún porcentaje.
 
+## Primero te conoce
+
+La primera vez, Hakkı hace seis preguntas cortas, una a una y todas omitibles. Después propone las mesas ya preparadas que encajan (o crea una nueva) y las monta una a una solo con tu aprobación. Si las omites, solo quedan Hakkı, Contratación y Auditoría. Los archivos van en `~/Hakki-isler`. Si ya lo tenías instalado, el comando de actualización está en el [README](README.md).
+
 ## La plantilla: quién hace qué
 
 ### Cómo trabaja Hakkı
@@ -38,6 +42,10 @@ Si falta un agente, mira primero los activos y luego tu propio archivo (`~/.clau
 
 | Mesa | Árbitro | Qué hace | Llámalo así |
 |---|---|---|---|
+| Software | Kerem (`yazilim-masasi`) | Escribe el código en una rama aparte y lo prueba. | “Kerem, arregla este error.” |
+| Educación | Elif (`egitim-masasi`) | Material de clase, borradores de examen, cartas a familias y escuela. | “Elif, prepara la clase de mañana.” |
+| Ayuda | Hasan (`yardim-masasi`) | Fundaciones: textos de campaña, cartas a donantes, resúmenes. No mueve dinero. | “Hasan, redacta un agradecimiento.” |
+| Finanzas | Nur (`finans-masasi`) | Registro y resumen de ingresos y gastos. Sin consejos de inversión ni movimientos de dinero. | “Nur, resume este mes.” |
 | Seguridad | Sina (`guvenlik-masasi`) | Agujeros, secretos filtrados, bloqueo de pago, endurecimiento. Primero solo lee. | “Sina, ¿hay algún agujero en esta app?” |
 | Diseño | Lale (`tasarim-masasi`) | Interfaz, coherencia de marca, accesibilidad, diagramas. Primero propone un rumbo. | “Lale, esta pantalla parece hecha por una IA.” |
 | Legal | Faruk (`hukuk-masasi`) | Borradores de privacidad, condiciones y contratos. No es asesoramiento jurídico. | “Faruk, mira la página de privacidad.” |
@@ -73,6 +81,7 @@ El flujo: **Producción → Control → Distribución → Control.** La mesa de 
 | `ozer-cevap` | Redacta la respuesta a un correo de cliente usando solo los precios del archivo de precios. | Búsqueda de clientes |
 | `dagitim-dogrulayici` | Comprueba que el contenido subido y programado sea igual en todas las plataformas y lista los días vacíos; solo lee. | Distribución, Hakkı |
 | `panel-operatoru` | Mantiene el panel local opcional de redes sociales y sus scripts de recuento; no toca las cuentas. | Hakkı |
+| `yazilimci` | Hace un encargo en una rama aparte, con pruebas y compilación; no hace push. | Software |
 | `yukleyici` | Sube y programa un paquete que tú has aprobado y lo comprueba en la lista de programados. | Distribución |
 
 Algunos skills y agentes que usan las mesas son de terceros y no vienen en este repositorio.
@@ -106,6 +115,10 @@ Reglas que merece la pena copiar: contratar agentes de tu propio archivo y retir
 ## Instalación
 
 ```bash
+mkdir -p ~/.claude/skills ~/.claude/agents
+```
+
+```bash
 cp -Rn skills/* ~/.claude/skills/
 ```
 
@@ -114,7 +127,7 @@ cp -n agents/*.md ~/.claude/agents/
 ```
 
 ```bash
-cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md ~/.claude/skills/hakki/
+cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md sablonlar/devir.md ~/.claude/skills/hakki/
 ```
 
 ```bash
@@ -155,6 +168,9 @@ zevk.md
 karne.md
 .son-tarama
 skills/hakki/oneriler/
+skills/hakki/devir/
+skills/**/profil.md
+skills/**/kadro.md
 skills/hakki/denetim/
 skills/hakki/sayfalar/
 ```

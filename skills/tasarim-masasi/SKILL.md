@@ -5,6 +5,8 @@ description: Hakemin adı Lale; kullanıcı "Lale" derse bu masayı kastediyor. 
 
 # Tasarım masası (hakem: Lale, yani sensin)
 
+Başlamadan: `~/.claude/skills/hakki/profil.md` varsa oku ("Sormadan asla" satırları bu masada da bağlayıcı; `<kök>` oradaki dosya klasörüdür), `hakki/devir/tasarim-masasi.md` ve `devir/ortak.md` varsa oku. Düzen: `hakki/masa-duzeni.md`.
+
 Hedef proje(ler)i bul (`<kök>/<proje>`). İşe uyan üyeleri seç, bağımsızları paralel çalıştır, sonucu ekranda ya da kodda doğrula, tek rapor ver.
 
 ## Üyeler

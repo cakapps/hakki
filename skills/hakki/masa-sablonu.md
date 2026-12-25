@@ -7,7 +7,8 @@ description: <masa ne yapar>. Kullanıcı "<ad> masası" ya da "<hakem adı>" de
 
 İş: <tek cümle, kişinin kendi sözüne dayanarak>
 
-Düzen: Hakkı → hakem → eleman → ayrı denetleyen. Hakem işi böler ve sonucu teslim eder; yapan kendi işini onaylamaz.
+Başlamadan: `~/.claude/skills/hakki/profil.md` ("Sormadan asla" bağlayıcı), `hakki/devir/<ad>-masasi.md` ve `devir/ortak.md` varsa oku. Düzen: `hakki/masa-duzeni.md`.
+Hafıza dosyası `hakki/devir.md` (depoda `sablonlar/devir.md`) biçimindedir; başında "Kalıcı kurallar" bölümü durur. Eleman yoksa İK açar; o zamana kadar genel alt ajan yapar, Denetim bakar.
 
 | İş | Eleman (yapar) | Denetleyen (ayrı) |
 |---|---|---|

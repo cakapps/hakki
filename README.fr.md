@@ -21,6 +21,10 @@ Vous demandez le travail une seule fois. Hakkı décide quel bureau, quelle sess
 
 **Et la voix ?** Un assistant vocal transforme votre parole en texte et transporte en plus le contexte de la conversation, et tout cela coûte des tokens. Ici, vous écrivez la demande : une phrase courte, sans couche vocale. Nous n'avons pas mesuré l'écart, vous n'aurez donc aucun pourcentage de notre part.
 
+## D'abord, il fait connaissance
+
+Au premier lancement, Hakkı pose six courtes questions, une à une, toutes facultatives. Il propose ensuite les bureaux prêts qui conviennent (ou en crée un) et les met en place un par un, seulement avec votre accord. Si vous les passez, il ne reste que Hakkı, Recrutement et Audit. Les fichiers vont dans `~/Hakki-isler`. Installation existante : la commande de mise à jour est dans le [README](README.md).
+
 ## L'équipe : qui fait quoi
 
 ### Comment Hakkı travaille
@@ -38,6 +42,10 @@ S'il manque un agent, il regarde d'abord les actifs, puis votre propre archive (
 
 | Bureau | Arbitre | Ce qu'il fait | Dites-lui |
 |---|---|---|---|
+| Logiciel | Kerem (`yazilim-masasi`) | Écrit le code sur une branche à part et le teste. | « Kerem, corrige ce bogue. » |
+| Éducation | Elif (`egitim-masasi`) | Supports de cours, projets d'examen, courriers aux familles et à l'école. | « Elif, prépare le cours de demain. » |
+| Entraide | Hasan (`yardim-masasi`) | Fondations : textes de campagne, courriers aux donateurs, synthèses. Aucun mouvement d'argent. | « Hasan, rédige un remerciement. » |
+| Finances | Nur (`finans-masasi`) | Suivi des recettes et dépenses. Ni conseil en placement ni mouvement d'argent. | « Nur, résume ce mois. » |
 | Sécurité | Sina (`guvenlik-masasi`) | Failles, secrets qui fuient, verrou de paiement, durcissement. Lecture seule d'abord. | «Sina, il y a une faille dans cette appli ?» |
 | Design | Lale (`tasarim-masasi`) | Interface, cohérence de marque, accessibilité, schémas. Propose d'abord une direction. | «Lale, cet écran fait « généré par IA ».» |
 | Juridique | Faruk (`hukuk-masasi`) | Brouillons de confidentialité, conditions et contrats. Pas un conseil juridique. | «Faruk, regarde la page de confidentialité.» |
@@ -73,6 +81,7 @@ Le déroulé : **Production → Contrôle → Distribution → Contrôle.** Le b
 | `ozer-cevap` | Rédige la réponse à un mail client avec les seuls prix du fichier de prix. | Recherche de clients |
 | `dagitim-dogrulayici` | Vérifie que le contenu mis en ligne et programmé est identique sur toutes les plateformes et liste les jours vides ; lecture seule. | Distribution, Hakkı |
 | `panel-operatoru` | Entretient le panneau local facultatif des réseaux sociaux et ses scripts de comptage ; ne touche pas aux comptes. | Hakkı |
+| `yazilimci` | Traite une demande sur une branche à part, avec tests et build ; ne pousse pas. | Logiciel |
 | `yukleyici` | Met en ligne et programme un paquet que vous avez approuvé, puis le vérifie dans la liste des publications programmées. | Distribution |
 
 Certains skills et agents utilisés par les bureaux appartiennent à des tiers et ne sont pas fournis dans ce dépôt.
@@ -106,6 +115,10 @@ Des règles à reprendre : recruter des agents dans votre propre archive puis le
 ## Installation
 
 ```bash
+mkdir -p ~/.claude/skills ~/.claude/agents
+```
+
+```bash
 cp -Rn skills/* ~/.claude/skills/
 ```
 
@@ -114,7 +127,7 @@ cp -n agents/*.md ~/.claude/agents/
 ```
 
 ```bash
-cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md ~/.claude/skills/hakki/
+cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md sablonlar/devir.md ~/.claude/skills/hakki/
 ```
 
 ```bash
@@ -155,6 +168,9 @@ zevk.md
 karne.md
 .son-tarama
 skills/hakki/oneriler/
+skills/hakki/devir/
+skills/**/profil.md
+skills/**/kadro.md
 skills/hakki/denetim/
 skills/hakki/sayfalar/
 ```

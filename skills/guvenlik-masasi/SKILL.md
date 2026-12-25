@@ -5,6 +5,8 @@ description: Hakemin adı Sina; kullanıcı "Sina" derse bu masayı kastediyor. 
 
 # Güvenlik masası (hakem: Sina, yani sensin)
 
+Başlamadan: `~/.claude/skills/hakki/profil.md` varsa oku ("Sormadan asla" satırları bu masada da bağlayıcı; `<kök>` oradaki dosya klasörüdür), `hakki/devir/guvenlik-masasi.md` ve `devir/ortak.md` varsa oku. Düzen: `hakki/masa-duzeni.md`.
+
 Hedef proje(ler)i bul (`<kök>/<proje>`). İşe uyan üyeleri seç, bağımsızları paralel çalıştır, sonuçları kodda doğrula, tek rapor ver.
 
 | İş | Üye |

@@ -23,9 +23,13 @@ Tasarruf Hakkı'nın uzmanlık alanı. Skill'inde yazan kurallar şunlar:
 
 İlk açılışta Hakkı teker teker altı kısa soru sorar (hepsi atlanabilir): ne iş yapıyorsun, vaktini ne alıyor, neyi devretmek istersin, neyi sormadan yapmasın, sınırın ne, nasıl cevap istersin. İzin verirsen yalnız proje klasörlerinin adlarına bakar.
 
-Her kurulumda üç sabit rol vardır: Hakkı (dağıtır), İK (kadroyu kurar), Denetim (bakar). İK cevabına uyan hazır masayı getirir (video dedin: Kamil hazırlar, Lale görünüşüne bakar, Hilmi paylaşır; kod dedin: Kerem yazar, Lale görünüşüne, Sina güvenliğine bakar), uyan yoksa yenisini yazar. En çok 2-3 iş masası; onaylamadan kurulmaz, önce tek adımla gerçek bir iş denenir. İki hafta sonra kullanılmayanı kapatmayı, eksik olanı açmayı önerir. Anketi atlarsan yalnız bu üçü çalışır. “Yeniden tanışalım” dersen sorular yenilenir.
+Her kurulumda üç sabit rol vardır: Hakkı (dağıtır), İK (kadroyu kurar), Denetim (bakar). İK cevabına uyan hazır masayı getirir (video dedin: Kamil hazırlar, Lale görünüşüne bakar, Hilmi paylaşır; kod dedin: Kerem yazar, Lale görünüşüne, Sina güvenliğine bakar), uyan yoksa yenisini yazar. 2-3 masayla başlar; ihtiyacın çoksa hepsini önerip sırayla kurar. Onaylamadan kurulmaz, her masanın ilk işi bitmeden sıradaki açılmaz. İki hafta sonra kullanılmayanı kapatmayı, eksik olanı açmayı önerir. Anketi atlarsan ya da “sonra” dersen yalnız bu üçü çalışır. Dosyalar aksini söylemedikçe `~/Hakki-isler` altında tutulur. “Yeniden tanışalım” dersen sorular yenilenir.
 
-Cevaplar `~/.claude/skills/hakki/profil.md` dosyasında durur, elle değiştirebilirsin. Aşağıdaki masalar hazır örnektir. Daha önce kurduysan düzenin bozulmaz (`cp -Rn` var olan dosyanın üzerine yazmaz); yeni akış için `skills/` altındaki `hakki`, `repo-masasi`, `denetim-masasi`, `youtube-masasi` ve `instagram-masasi` dosyalarını güncelleriyle kendin değiştir.
+Cevaplar `~/.claude/skills/hakki/profil.md` dosyasında durur, elle değiştirebilirsin. Aşağıdaki masalar hazır örnektir. Daha önce kurduysan `cp -Rn` var olan dosyayı ezmez: yeni masa dosyaları eklenir ama eski `hakki` yönlendirmesi sürer (yeni masalar kendiliğinden işe girmeden önce sorar). Yeni akış için önce aşağıdaki kurulum komutlarını, sonra depo içinden şunu çalıştır; yalnız `SKILL.md` dosyalarını değiştirir, eskisini `SKILL.md.yedek` olarak saklar (`<kök>` düzeltmelerini oradan geri al):
+
+```bash
+for f in skills/*/SKILL.md; do d=~/.claude/skills/${f#skills/}; [ -f "$d" ] && cp -n "$d" "$d.yedek"; cp "$f" "$d"; done
+```
 
 ## Kadro: kim ne yapar
 
@@ -45,6 +49,9 @@ Ajan eksikse önce eldekilere, sonra senin arşivine (`~/.claude/agents-disabled
 | Masa | Hakem | Ne yapar | Şöyle seslen |
 |---|---|---|---|
 | Yazılım | Kerem (`yazilim-masasi`) | Kod, site ve uygulama işini yapar; ayrı dalda, testle. Kendi işini onaylamaz. | “Kerem, şu hatayı düzelt.” |
+| Eğitim | Elif (`egitim-masasi`) | Ders materyali, sınav taslağı, veli ve okul yazışması. | “Elif, yarınki dersi hazırla.” |
+| Yardım | Hasan (`yardim-masasi`) | Vakıf işleri: kampanya metni, bağışçı yazısı, kayıt özeti. Para hareketi yok. | “Hasan, teşekkür yazısı hazırla.” |
+| Finans | Nur (`finans-masasi`) | Gelir gider kaydı ve özet. Yatırım tavsiyesi ve para hareketi yok. | “Nur, bu ayı özetle.” |
 | Güvenlik | Sina (`guvenlik-masasi`) | Açık, sır sızıntısı, ödeme kilidi, sertleştirme. Önce yalnız okur. | “Sina, şu uygulamada açık var mı?” |
 | Tasarım | Lale (`tasarim-masasi`) | Arayüz, marka tutarlılığı, erişilebilirlik, diyagram. Önce yön önerir. | “Lale, bu ekran yapay zekâ işi gibi duruyor.” |
 | Hukuk | Faruk (`hukuk-masasi`) | Gizlilik politikası, kullanım şartları, sözleşme taslağı. Hukuki tavsiye değildir. | “Faruk, gizlilik sayfasına bak.” |
@@ -102,7 +109,7 @@ Skill dosyaları, ajanlar ve sayfalar Türkçe. Yalnız README'ler çevrildi.
 | Klasör | İçerik |
 |---|---|
 | `skills/hakki/` | CEO skill'i, ortak "takılınca" sırası, `duzeltmeler.py` (kendi yazdığın mesajları oturum dökümlerinden toplar; model ve ağ kullanmaz) |
-| `skills/*-masasi/`, `skills/urun-masalari/` | Masalar: yazılım, güvenlik, tasarım, hukuk, denetim, YouTube, Instagram, İK ve repo, müşteri bulma, pazarlama ve oyun |
+| `skills/*-masasi/`, `skills/urun-masalari/` | Masalar: yazılım, eğitim, yardım, finans, güvenlik, tasarım, hukuk, denetim, YouTube, Instagram, İK ve repo, müşteri bulma, pazarlama ve oyun |
 | `agents/` | Kaynak doğrulayıcı, kullanıcı test uzmanı, video yapımcısı ve eleştirmeni, içerik yazarı, stil danışmanı, Kamil Jr., firma bulucu ve cevap yazarı, dağıtım doğrulayıcı, panel operatörü, yazılımcı, yükleyici |
 | `sablonlar/` | Boş kayıt ve karne şablonları, denetim standartları, örnek "Canlıya al" kuralı |
 | `sayfalar/` | Örnek verili, yerel HTML ofis sayfaları |
@@ -114,6 +121,10 @@ Alıp kendi düzenine koyabileceğin kurallar: ajanı kendi arşivinden işe al�
 ## Kurulum
 
 ```bash
+mkdir -p ~/.claude/skills ~/.claude/agents
+```
+
+```bash
 cp -Rn skills/* ~/.claude/skills/
 ```
 
@@ -122,7 +133,7 @@ cp -n agents/*.md ~/.claude/agents/
 ```
 
 ```bash
-cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md ~/.claude/skills/hakki/
+cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md sablonlar/devir.md ~/.claude/skills/hakki/
 ```
 
 ```bash
@@ -165,6 +176,7 @@ zevk.md
 karne.md
 .son-tarama
 skills/hakki/oneriler/
+skills/hakki/devir/
 skills/hakki/denetim/
 skills/hakki/sayfalar/
 ```

@@ -21,6 +21,10 @@ Tokens sparen ist Hakkıs Heimspiel. Diese Regeln stehen in seinem Skill:
 
 **Und Sprachsteuerung?** Ein Sprachassistent macht aus deinen Worten Text und schleppt dazu den Gesprächskontext mit, und das alles kostet Tokens. Hier tippst du den Auftrag: ein kurzer Satz, ohne Sprachschicht. Den Unterschied haben wir nicht gemessen, deshalb bekommst du von uns keine Prozentzahl.
 
+## Zuerst lernt er dich kennen
+
+Beim ersten Start stellt Hakkı sechs kurze Fragen, einzeln und alle überspringbar. Danach schlägt er die passenden fertigen Tische vor (oder legt einen neuen an) und richtet sie nur mit deiner Zustimmung nacheinander ein. Überspringst du die Fragen, gibt es nur Hakkı, Personal und Prüfung. Dateien liegen in `~/Hakki-isler`. Bestehende Installation: der Aktualisierungsbefehl steht im [README](README.md).
+
 ## Die Mannschaft: wer macht was
 
 ### So arbeitet Hakkı
@@ -38,6 +42,10 @@ Fehlt ein Agent, schaut er erst bei den aktiven, dann in deinem eigenen Archiv (
 
 | Tisch | Leitung | Aufgabe | So rufst du |
 |---|---|---|---|
+| Software | Kerem (`yazilim-masasi`) | Schreibt den Code auf einem eigenen Branch und testet ihn. | „Kerem, behebe diesen Fehler.“ |
+| Bildung | Elif (`egitim-masasi`) | Unterrichtsmaterial, Prüfungsentwürfe, Briefe an Eltern und Schule. | „Elif, bereite die Stunde für morgen vor.“ |
+| Hilfe | Hasan (`yardim-masasi`) | Stiftungsarbeit: Kampagnentexte, Spenderbriefe, Übersichten. Bewegt kein Geld. | „Hasan, entwirf einen Dankesbrief.“ |
+| Finanzen | Nur (`finans-masasi`) | Einnahmen und Ausgaben erfassen und zusammenfassen. Keine Anlageberatung, keine Geldbewegung. | „Nur, fasse diesen Monat zusammen.“ |
 | Sicherheit | Sina (`guvenlik-masasi`) | Lücken, geleakte Geheimnisse, Bezahlschranke, Härtung. Zuerst nur lesend. | “Sina, hat diese App eine Lücke?” |
 | Design | Lale (`tasarim-masasi`) | Oberfläche, Markenbild, Barrierefreiheit, Diagramme. Schlägt erst eine Richtung vor. | “Lale, dieser Bildschirm sieht nach KI aus.” |
 | Recht | Faruk (`hukuk-masasi`) | Entwürfe für Datenschutz, Bedingungen und Verträge. Keine Rechtsberatung. | “Faruk, schau dir die Datenschutzseite an.” |
@@ -73,6 +81,7 @@ Der Ablauf: **Produktion → Prüfung → Verteilung → Prüfung.** Der Produkt
 | `ozer-cevap` | Entwirft die Antwort auf eine Kundenmail, nur mit Preisen aus der Preisdatei. | Kundensuche |
 | `dagitim-dogrulayici` | Prüft, ob hochgeladene und geplante Inhalte auf allen Plattformen gleich sind, und listet leere Tage; nur lesend. | Verteilung, Hakkı |
 | `panel-operatoru` | Pflegt das optionale lokale Social-Media-Panel und seine Zählskripte; rührt keine Konten an. | Hakkı |
+| `yazilimci` | Erledigt einen Auftrag auf eigenem Branch mit Tests und Build; pusht nicht. | Software |
 | `yukleyici` | Lädt ein von dir freigegebenes Paket hoch, plant es und prüft es in der Planungsliste. | Verteilung |
 
 Manche Skills und Agenten, die die Tische nutzen, stammen von Dritten und liegen nicht in diesem Repository.
@@ -106,6 +115,10 @@ Regeln zum Abschauen: Agenten aus dem eigenen Archiv einstellen und wieder still
 ## Installation
 
 ```bash
+mkdir -p ~/.claude/skills ~/.claude/agents
+```
+
+```bash
 cp -Rn skills/* ~/.claude/skills/
 ```
 
@@ -114,7 +127,7 @@ cp -n agents/*.md ~/.claude/agents/
 ```
 
 ```bash
-cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md ~/.claude/skills/hakki/
+cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md sablonlar/devir.md ~/.claude/skills/hakki/
 ```
 
 ```bash
@@ -155,6 +168,9 @@ zevk.md
 karne.md
 .son-tarama
 skills/hakki/oneriler/
+skills/hakki/devir/
+skills/**/profil.md
+skills/**/kadro.md
 skills/hakki/denetim/
 skills/hakki/sayfalar/
 ```

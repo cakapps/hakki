@@ -8,5 +8,6 @@ Sır, şifre, müşteri ya da öğrenci bilgisi yazılmaz.
 - Sormadan asla:
 - Haftalık kullanım ya da para sınırı:
 - Cevap dili ve biçimi:
+- Dosya klasörü (<kök>):
 - Kanallar, platformlar, yayın saati (varsa):
 - Rol adları: CEO = Hakkı, İK = , Denetim =
