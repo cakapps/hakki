@@ -78,7 +78,7 @@ Her işte önce bak, ezberden gitme:
   - paralel mi sıralı mı
   - tahmini maliyet: düşük / orta / yüksek
 - Bağımsız işler paralel, birbirine bağlı işler sıralı.
-- **Onay iste:** 3+ masa ya da 5+ oturum aynı anda çalışacaksa, büyük alt ajan paneli (ör. 100 kişilik sanal alıcı paneli) açılacaksa, ya da yeni ajan oluşturulacaksa planı göster, "başlayayım mı" de.
+- **Onay iste:** 3+ masa ya da 5+ oturum aynı anda çalışacaksa, büyük alt ajan paneli (ör. 100 kişilik sanal alıcı paneli) açılacaksa, ya da yeni masa kurulacaksa planı göster, "başlayayım mı" de. Onaylı masaya eleman açarken sorma.
 - **Onaysız başla:** Daha küçük işlerde başla, planı rapora yaz.
 
 ## 4. Yürüt
@@ -121,7 +121,7 @@ Sırayla dene:
 **Pasife alma:** İhtiyaç olunca çağrılan ajan kadroda kalır; gereksiz çoğaltma yapma, aynı işi yapan iki ajan oluşturma. Uzun süre çağrılmayan ya da kapsanan ajan aylık kadro bakışında arşive alınır (bkz. `repo-masasi`).
 
 ## 6. Alt ajan alt ajan isterse
-Açabilirler ama açmazlar: her ajan daha işe başlamadan token harcar, bilgi her katta özetlenip kaybolur. Ajan görevine ekle: "Uzman gerekirse ajan açma, raporun sonuna `İHTİYAÇ: <rol> — <ne için>` yaz." Gerekeni 5. adıma göre Hakkı ya da masa başlatır.
+Açabilirler ama açmazlar: her ajan daha işe başlamadan token harcar, bilgi her katta özetlenip kaybolur. Ajan görevine ekle: "Uzman gerekirse ajan açma, raporun sonuna `İHTİYAÇ: <rol> — <ne için>` yaz." Gerekeni 5. adıma göre Hakkı ya da masa başlatır. Masayı yürüten alt ajan bunun dışındadır: kendi elemanını açabilir; araç izin vermiyorsa eleman işini Hakkı ayrı ajanla başlatır.
 - **Dar araç listesi:** ajan dosyasında `tools:` satırı yalnız gerekenleri içersin. Bizim ölçümümüzde bütün araçlarla açılan ajan yaklaşık 57 bin, dar listeli ajan 12-15 bin tokenla başladı.
 
 ## 7. Denetim (CEO'nun asıl işi)

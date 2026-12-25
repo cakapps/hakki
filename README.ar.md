@@ -33,9 +33,13 @@
 
 إن كان مثبتاً لديك: نفّذ أولاً أوامر التثبيت أدناه، ثم هذا الأمر من داخل المستودع. يستبدل ملفات `SKILL.md` فقط ويحفظ القديمة باسم `SKILL.md.yedek`:
 
+<div dir="ltr">
+
 ```bash
 for f in skills/*/SKILL.md; do d=~/.claude/skills/${f#skills/}; [ -f "$d" ] && cp -n "$d" "$d.yedek"; cp "$f" "$d"; done
 ```
+
+</div>
 
 ## الطاقم: من يفعل ماذا
 
@@ -126,29 +130,53 @@ for f in skills/*/SKILL.md; do d=~/.claude/skills/${f#skills/}; [ -f "$d" ] && c
 
 ## التثبيت
 
+<div dir="ltr">
+
 ```bash
 mkdir -p ~/.claude/skills ~/.claude/agents
 ```
+
+</div>
+
+<div dir="ltr">
 
 ```bash
 cp -Rn skills/* ~/.claude/skills/
 ```
 
+</div>
+
+<div dir="ltr">
+
 ```bash
 cp -n agents/*.md ~/.claude/agents/
 ```
+
+</div>
+
+<div dir="ltr">
 
 ```bash
 cp -Rn sayfalar sablonlar/kayit.md sablonlar/zevk.md sablonlar/karne.md sablonlar/gorev-takvimi.md sablonlar/devir.md ~/.claude/skills/hakki/
 ```
 
+</div>
+
+<div dir="ltr">
+
 ```bash
 mkdir -p ~/.claude/skills/hakki/denetim ~/.claude/skills/hakki/oneriler && cp -n sablonlar/standartlar.md ~/.claude/skills/hakki/denetim/
 ```
 
+</div>
+
+<div dir="ltr">
+
 ```bash
 cp -n sablonlar/repo-kayit.md ~/.claude/skills/repo-masasi/kayit.md; cp -n sablonlar/kadro.md ~/.claude/skills/repo-masasi/
 ```
+
+</div>
 
 اختياري: ضع `araclar/ucretsiz` في `~/.local/bin/`. يحتاج إلى خادم [OmniRoute](KAYNAKLAR.md) محلي ومفتاح في `~/.config/ucretsiz.env`.
 
@@ -174,6 +202,8 @@ cp -n sablonlar/repo-kayit.md ~/.claude/skills/repo-masasi/kayit.md; cp -n sablo
 - **`ucretsiz` اختياري.** يتصل البرنامج النصي بموجّه على حاسوبك فقط (`127.0.0.1`)، ثم يمرر الموجّه النص إلى خدمات نماذج مجانية خارجية. لا تعطه كلمات مرور أو مفاتيح أو بيانات شخصية. يرفض أسماء الملفات التي تشبه ملفات الأسرار لكنه لا يفحص المحتوى. وبعد تثبيته قد ترسل إليه المكاتب أعمالًا نصية من تلقاء نفسها.
 - **سجلاتك تبقى على قرصك.** `kayit.md` و`zevk.md` و`karne.md` ملفات محلية؛ وعندما يقرأها Claude يذهب محتواها إلى المزود مثل أي شيء آخر. إن كنت تحفظ `~/.claude` في git فأضف إلى ملف `.gitignore` الخاص به:
 
+<div dir="ltr">
+
 ```gitignore
 kayit.md
 zevk.md
@@ -186,6 +216,8 @@ skills/**/kadro.md
 skills/hakki/denetim/
 skills/hakki/sayfalar/
 ```
+
+</div>
 
 يقرأ `duzeltmeler.py` سجل جلساتك على حاسوبك ولا يرسل شيئًا بنفسه؛ يكتب فقط وقت آخر فحص في `.son-tarama`. لكن عندما يشغّله Hakkı داخل جلسة يصبح ناتجه جزءًا من المحادثة، فيذهب إلى المزود.
 
