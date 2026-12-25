@@ -20,6 +20,15 @@ description: Hakemin adı Zeynep; kullanıcı "Zeynep" derse bu masayı kastediy
 3. Rapor: prompt.md ADIM 3 biçimi (yönetici özeti, mimari, bulgu tablosu, ilk 10 düzeltme yol haritası, iyi yapılanlar, kapsam dışı). Dosya: `<kök>/_DERIN-DENETIM/<YYYY-MM-DD>/<proje>.md`. Projeye dosya yazma.
 4. Sohbette: bulgu sayısı (önem bazında), en kritik 3 sorun, rapor yolu.
 
+## Kurulum ve ilk iş bakışı
+Denetim her kurulumda baştan aktiftir; profildeki Denetim adı bu skill'deki "Zeynep"in yerine geçer. Bu modda 4 ajanlı tarama yok; kendin bak, her maddeye "geçti / kaldı / bakılamadı" yaz, düzeltme yapma:
+1. Masa kişinin söylediği işe uyuyor mu?
+2. "Sormadan asla" satırları masanın kurallarına geçmiş mi (hazır masada: iş emrinin SINIR satırına)?
+3. Yapan ile denetleyen ayrı mı?
+4. Gereksiz ya da fazla masa var mı?
+
+Sonra her masanın ilk gerçek işinin sonucuna bak (yazılım olmayan işte masanın kontrol listesiyle). İlk işten sonra yalnız büyük işlerde çağrılırsın; küçük işte masanın kendi denetleyeni yeter.
+
 ## Yayın öncesi
 "Yayına hazır mı", "yayın öncesi kontrol" denince 4 ajanlı tam tarama yerine `~/.claude/skills/denetim-masasi/yayin-oncesi.md` listesini tek tek geç ve sonucu sohbette tablo olarak ver (rapor dosyası yalnız istenirse). Tam denetimde de bu listeyi rapora ekle.
 

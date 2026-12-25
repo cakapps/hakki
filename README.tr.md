@@ -19,6 +19,14 @@ Tasarruf Hakkı'nın uzmanlık alanı. Skill'inde yazan kurallar şunlar:
 
 **Peki sesli kontrol?** Sesli asistan konuşmanı yazıya döker, konuşmanın bağlamını da yanında taşır. Bunların hepsi token demek. Burada işi yazarsın: kısa bir cümle, arada ses katmanı yok. Aradaki farkı ölçmedik, o yüzden bizden yüzde duymayacaksın.
 
+## Önce seni tanır
+
+İlk açılışta Hakkı teker teker altı kısa soru sorar (hepsi atlanabilir): ne iş yapıyorsun, vaktini ne alıyor, neyi devretmek istersin, neyi sormadan yapmasın, sınırın ne, nasıl cevap istersin. İzin verirsen yalnız proje klasörlerinin adlarına bakar.
+
+Her kurulumda üç sabit rol vardır: Hakkı (dağıtır), İK (kadroyu kurar), Denetim (bakar). İK cevabına uyan hazır masayı getirir (video dedin: Kamil hazırlar, Lale görünüşüne bakar, Hilmi paylaşır; kod dedin: Lale ve Sina bakar), uyan yoksa yenisini yazar. En çok 2-3 iş masası; onaylamadan kurulmaz, önce tek adımla gerçek bir iş denenir. İki hafta sonra kullanılmayanı kapatmayı, eksik olanı açmayı önerir. “Yeniden tanışalım” dersen sorular yenilenir.
+
+Cevaplar `~/.claude/skills/hakki/profil.md` dosyasında durur, elle değiştirebilirsin. Aşağıdaki masalar hazır örnektir. Daha önce kurduysan düzenin bozulmaz (`cp -Rn` var olan dosyanın üzerine yazmaz); yeni akış için `skills/` altındaki `hakki`, `repo-masasi`, `denetim-masasi`, `youtube-masasi` ve `instagram-masasi` dosyalarını güncelleriyle kendin değiştir.
+
 ## Kadro: kim ne yapar
 
 ### Hakkı nasıl çalışır
@@ -149,6 +157,8 @@ Codex, Cursor, Antigravity, Gemini CLI ve ChatGPT için kısa giriş dosyaları 
 
 ```gitignore
 kayit.md
+profil.md
+kadro.md
 zevk.md
 karne.md
 .son-tarama

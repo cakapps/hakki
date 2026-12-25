@@ -21,6 +21,14 @@ Saving tokens is Hakkı's home turf. These rules are written into its skill:
 
 **Why not voice?** Voice assistants turn your speech into text and carry the conversation context along, and all of that costs tokens. Here you type the job instead: one short sentence, no voice layer. We have not measured the difference, so you get no percentage from us.
 
+## First it gets to know you
+
+On first run Hakkı asks six short questions, one at a time, all skippable: what you do, what eats your time, what you want to hand off, what it must never do without asking, your limit, and how you want answers. With your permission it looks only at the names of your project folders.
+
+Every setup has three fixed roles: Hakkı (hands out work), Hiring (builds the roster) and Audit (checks). Hiring brings in the ready desk that matches your answer (you said video: Kamil produces, Lale checks the look, Hilmi publishes; you said code: Lale and Sina check it) and writes a new one only if none fits. At most 2-3 work desks, nothing without your approval, and one step is tried on a real job first. Two weeks later it proposes closing unused desks or opening missing ones. Say “yeniden tanışalım” (“let's get acquainted again”) to redo the questions.
+
+Your answers live in `~/.claude/skills/hakki/profil.md`; you can edit it. The desks below are ready-made examples. An existing installation is left alone (`cp -Rn` does not overwrite files); to get the new flow, replace the `hakki`, `repo-masasi`, `denetim-masasi`, `youtube-masasi` and `instagram-masasi` files under `skills/` yourself.
+
 ## The crew: who does what
 
 ### How Hakkı works
@@ -151,6 +159,8 @@ There are short entry files for Codex, Cursor, Antigravity, Gemini CLI and ChatG
 
 ```gitignore
 kayit.md
+profil.md
+kadro.md
 zevk.md
 karne.md
 .son-tarama

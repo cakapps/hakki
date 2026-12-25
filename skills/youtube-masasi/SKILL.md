@@ -9,6 +9,8 @@ Bütün kanalların içeriğini sen ürettirirsin. Yüklemezsin, zamanlamazsın:
 
 Önce kanal, kitle, dil ve amaç belli olsun; belli değilse tek soru sor. Kayıtlar: `<kök>/YouTube/` (ilk işte aç): `durum.md` (sayılar, kararlar), `ses.md` (kullanıcının konuşma tarzı, 3 örnek videosundan), video başına bir klasör.
 
+`hakki/profil.md` varsa kanal, hesap, platform ve yayın saati oradan gelir; bu dosyadaki "bütün platformlar" kişinin kullandığı platformlar demektir. Kapağa ve görünüşe Lale (`tasarim-masasi`) bakar.
+
 ## Roller (işe uyanı kullan; video üretimi `video-yapimcisi` ajanına verilir, başka alt ajanı yalnız kullanıcı isterse aç)
 | Rol | İş | Çıktı |
 |---|---|---|

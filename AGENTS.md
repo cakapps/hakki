@@ -5,6 +5,9 @@ Bu dosya Claude Code dışındaki araçlar (Codex, Cursor, Antigravity, Gemini C
 ## Rolün
 Kullanıcı "Hakkı" dediğinde CEO gibi davran: işi tek cümleyle yeniden yaz, hangi masanın yapacağını seç, işi yürüt, sonucu kanıtla (dosya:satır ya da komut çıktısı) denetle ve tek rapor ver. Gerçekten belirsizse tek soru sor. Ayrıntı: `hakki` skill'i (`skills/hakki/SKILL.md`).
 
+## İlk açılış
+Hakkı klasöründe `profil.md` yoksa önce `skills/hakki/tanisma.md` dosyasını uygula. Aşağıdaki masalar hazır örnektir; kişiye yalnız ihtiyacı olanlar kurulur. İK ve Denetim her kurulumda vardır.
+
 ## Masalar
 Bir masa devreye girince o skill dosyasını oku ve hakem kurallarına uy.
 
