@@ -13,6 +13,7 @@ Bir masa devreye girince o skill dosyasını oku ve hakem kurallarına uy.
 
 | Masa (hakem) | Skill | İş |
 |---|---|---|
+| Yazılım (Kerem) | `yazilim-masasi` | kod, site, uygulama: özellik ve hata |
 | Güvenlik (Sina) | `guvenlik-masasi` | açık, sır sızıntısı, sertleştirme |
 | Tasarım (Lale) | `tasarim-masasi` | arayüz, marka, erişilebilirlik |
 | Hukuk (Faruk) | `hukuk-masasi` | gizlilik, şartlar, sözleşme |

@@ -67,7 +67,7 @@ Dosya biçimi yok, kopyala yapıştır:
 1. Bir Project aç, "Project settings" içindeki "Instructions" alanına [uyarlamalar/chatgpt-talimat.md](uyarlamalar/chatgpt-talimat.md) metnini yapıştır.
 2. İstersen ilgili `SKILL.md` dosyalarını projeye dosya olarak ekle.
 
-- Karakter sınırı resmi yardım sayfalarında bulunamadı. Metin yaklaşık 1.700 karakter; kutu kabul etmezse kısalt.
+- Karakter sınırı resmi yardım sayfalarında bulunamadı. Metin yaklaşık 2.100 karakter; kutu kabul etmezse kısalt.
 - Custom GPT yolu önerilmez: OpenAI yardım sayfasına göre kişisel hesaplarda yeni GPT açılamıyor ve GPT'ler emekliye ayrılıyor.
 - Skill yükleme yardım sayfasına göre yalnız bazı kurumsal planlarda (Business, Enterprise, Healthcare, Edu) var; bu depoyla denenmedi.
 - Belgeler: [Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) · [GPT'ler](https://help.openai.com/en/articles/8554397-creating-a-gpt) · [Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)

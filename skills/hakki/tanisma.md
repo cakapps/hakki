@@ -6,7 +6,7 @@ Hakkı karşısındakini tanımadan kadro kurmaz. Profil: `~/.claude/skills/hakk
 - `profil.md` yok ve `kayit.md` boş (hiçbir tabloda ya da başlık altında satır yok): ilk açılışta tanış. Kullanıcı acil bir işle geldiyse ve "sonra" derse önce işi yap, tanışmayı bir kez daha öner.
 - `profil.md` yok ama `kayit.md` dolu (eski kurulum): zorlama. Bir kez "Seni tanıyıp düzeni sana göre ayarlayayım mı?" diye sor; cevabı `kayit.md`'ye yaz. Hayırsa mevcut düzen aynen sürer. Evetse İK önce şu an kullanılan masaları `kadro.md`'ye kurulu yazar, sonra değişiklik önerir.
 - "Yeniden tanışalım": soruları eski cevapları göstererek yeniden sor, yalnız değişeni yaz. Kurulu masa kendiliğinden silinmez.
-- Hepsini atlarsa: `profil.md`'yi "tanışma: atlandı" diye yaz, bir daha kendiliğinden sorma.
+- Hepsini atlarsa (eski kurulumda profil yazma, düzen sürer): `profil.md`'yi "tanışma: atlandı" diye yaz; yalnız Hakkı, İK ve Denetim çalışır. "Ne zaman istersen tanışalım; 'yeniden tanışalım' demen yeter." de ve bir daha kendiliğinden sorma.
 
 ## Sorular
 Kişinin dilinde, teker teker, cevap gelmeden sıradakine geçme. Her soruda seçenek ver, serbest cevap ve "atla" açık olsun. Konuşmada zaten söylenmiş olanı sorma, tek satırla teyit et. Başta söyle: "Şifre, anahtar, müşteri ya da öğrenci bilgisi yazma; gerekmiyor. Cevaplar bu bilgisayardaki profil.md dosyasında durur, okuduğumda yapay zekâ sağlayıcına gider."
@@ -40,7 +40,7 @@ Uyan hazır masa varsa yenisi yazılmaz.
 | Kişi ne dedi | İş masası | Bakan (denetleyen) | Kişiye tanıtım cümlesi |
 |---|---|---|---|
 | video, Reels, YouTube, sosyal medya | Kamil (`youtube-masasi`) + Hilmi (`instagram-masasi`) | Lale: görünüş ve kapak | "Kamil hazırlar, Lale görünüşüne bakar, Hilmi paylaşır." |
-| kod, site, uygulama | (işi kişinin proje oturumu yapar) | Lale (`tasarim-masasi`) + Sina (`guvenlik-masasi`), ikisi de sabit, çağrılınca; yayın öncesi Denetim | "Lale görünüşüne, Sina açıklarına bakar." |
+| kod, site, uygulama | Kerem (`yazilim-masasi`) | Lale (`tasarim-masasi`) + Sina (`guvenlik-masasi`), ikisi de sabit, çağrılınca; yayın öncesi Denetim | "Kerem yazar, Lale görünüşüne, Sina güvenliğine bakar." |
 | uygulama ya da oyun satmak, tanıtmak | Osman; oyunsa ayrıca Selman (`urun-masalari`) | Denetim | "Osman fiyat ve tanıtımı hazırlar." / "Selman oyun tasarımına bakar." |
 | müşteri bulmak, teklif maili | Özer (`ozer-masasi`) | Denetim | "Özer alıcı bulur, mail taslağını yazar; sen gönderirsin." |
 | sözleşme, gizlilik metni, KVKK | Faruk (`hukuk-masasi`) | Denetim | "Faruk taslağı hazırlar; avukat yerine geçmez." |
@@ -74,5 +74,5 @@ Tarihi gelince günün ilk işinde İK `kadro.md`'deki "son iş" sütununa ve `k
 |---|---|---|---|---|
 | Lise kimya öğretmeni | "Akşamlarım deney föyü ve veli yazışmasıyla geçiyor" | Ders ve veli yazışması (yeni) | - | Kamil + Hilmi: kanalı yok |
 | Kırtasiye sahibi | "Ürün videosu ve paylaşıma yetişemiyorum" | Kamil + Hilmi, Lale bakar | Tedarikçi yazışması (yeni) | Özer: toptan satışı yok |
-| Tek başına yazılımcı | "Sitemde açık kalmasından korkuyorum" | Lale + Sina | Osman (satmaya başlayınca) | Faruk: metinleri hazır |
+| Tek başına yazılımcı | "Sitemde açık kalmasından korkuyorum" | Kerem, Lale ve Sina bakar | Osman (satmaya başlayınca) | Faruk: metinleri hazır |
 | İçerik üreticisi | "Video fikri ve senaryo en yavaş kısım" | Kamil + Hilmi, Lale bakar | - | Sina: sitesi ya da uygulaması yok |

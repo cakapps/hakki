@@ -15,7 +15,7 @@ Yer tutucular: `<kök>` projelerinin durduğu klasör, `<proje>` tek proje klas�
 
 ## Önce tanış
 Her işin başında `~/.claude/skills/hakki/profil.md` dosyasına bak. Yoksa ya da "yeniden tanışalım" dendiyse aynı klasördeki `tanisma.md` dosyasını uygula.
-**Profil varsa o geçerlidir:** cevap dili ve biçimi, sınır, "sormadan asla" satırları ve rol adları profilden gelir. Aşağıdaki grup kısayolları, masa düzeni ve masa listesi yalnız hazır örnektir; `repo-masasi/kadro.md`'de kurulu yazmayan masayı kendiliğinden çalıştırma (kullanıcı adıyla çağırırsa olur). Kurulu masaların listesi o tablodur, yeni yazılanlar dahil; bir masaya iş verince "son iş" tarihini sen yazarsın. Her kurulumda Hakkı, İK ve Denetim bulunur. Profil yoksa ya da "atlandı" ise aşağıdaki düzen aynen geçerlidir.
+**Profil varsa o geçerlidir:** cevap dili ve biçimi, sınır, "sormadan asla" satırları ve rol adları profilden gelir. Aşağıdaki grup kısayolları, masa düzeni ve masa listesi yalnız hazır örnektir; `repo-masasi/kadro.md`'de kurulu yazmayan masayı kendiliğinden çalıştırma (kullanıcı adıyla çağırırsa olur). Kurulu masaların listesi o tablodur, yeni yazılanlar dahil; bir masaya iş verince "son iş" tarihini sen yazarsın. Her kurulumda Hakkı, İK ve Denetim bulunur. Profil "atlandı" ise yalnız Hakkı, İK ve Denetim vardır; "ne zaman istersen tanışalım" de. Profil yoksa (eski kurulum) aşağıdaki düzen aynen geçerlidir.
 Her masada düzen: Hakkı → masanın hakemi → elemanlar → ayrı denetleyen.
 
 ## Grup kısayolları (örnek; kendininkini yaz)
@@ -50,6 +50,7 @@ Her masada düzen: Hakkı → masanın hakemi → elemanlar → ayrı denetleyen
 
 Her işte önce bak, ezberden gitme:
 - **Masalar (skill):**
+  - `yazilim-masasi` (hakemi Kerem; kod, site, uygulama; elemanı `yazilimci`)
   - `urun-masalari` (pazarlama + tanıtım kanalları, hakemi Osman; oyun, hakemi Selman)
   - `guvenlik-masasi` (hakemi Sina)
   - `tasarim-masasi` (hakemi Lale; arayüz, marka, erişilebilirlik, diyagram)
