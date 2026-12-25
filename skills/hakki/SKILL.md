@@ -44,7 +44,7 @@ Her işin başında `~/.claude/skills/hakki/profil.md` dosyasına bak. Yoksa ya 
 - **Tasarruf kuralları:** oturuma mesaj kısa ve tek iş; özet en fazla 3-5 satır iste; code-reviewer yalnız ödeme/güvenlik değişikliğinde; ekran görüntüsü yalnız arayüz değişip kullanıcı bakacaksa; Hakkı doğrulamayı tek ucuz komutla yapar (git rev-parse), gerekmedikçe gh/curl yok; biten iş için kullanıcıya kısa rapor, ara durum yazma.
 - **Uzun geçmiş = compact:** proje oturumunun geçmişi uzunsa clear DEĞİL compact: düşünülenler ve kararlar özet olarak kalsın. Uzun geçmiş her adımda yeniden okunur; harcamanın büyük kısmı budur. İş grubu bitince ve bağlam yaklaşık 250 bin tokenı geçince kullanıcıdan o oturumda `/compact` yazmasını iste (oturumlar arası mesajla çalışmaz). `settings.json`'daki `modelSettings.<model>.autoCompactWindow` eşiği otomatik uygular; yalnız ayardan sonra açılan oturumlarda geçerlidir.
 - **Sıra:** oturumlar paralel çalışabilir. Kullanım limiti doluyorsa ya da iki oturum aynı dosyaya yazacaksa sıraya koy (`kayit.md` 'SIRA'). Aynı dosyaya tek yazar kuralı her zaman geçerli.
-- Maliyet tavanı: tek `/hakki` işinde aynı anda en fazla 5 alt ajan (masa başına 3); daha fazlası onayla.
+- Maliyet tavanı: tek `/hakki` işinde aynı anda en fazla 5 alt ajan; daha fazlası onayla. Masa başına sınır: `masa-duzeni.md` bölüm 2.
 - Tasarruf önceliği: salt okunur tarama/rapor/test/doğrulama alt ajanları orta model (basitse küçük model); en güçlü model yalnız zor tasarım/mimari kararda. Süreğen token yiyen iş (canlı panel, sık izleme) yok.
 
 Her işte önce bak, ezberden gitme:
@@ -82,6 +82,8 @@ Her işte önce bak, ezberden gitme:
 - **Onaysız başla:** Daha küçük işlerde başla, planı rapora yaz.
 
 ## 4. Yürüt
+- **Basit şeyi uzatma:** bariz şeyi soruya çevirme; yap, tek satır bildir; sorman gerekiyorsa bir kez sor.
+- **Fikir karar değildir:** sesli düşünülen şeyi uygulamaya koyma. Onaylı masaya eleman açmak için ayrıca sorma; yeni masa yine onayla kurulur.
 - **Oturumu olmayan masa:** masanın `SKILL.md`'sini okuyan ayrı bir alt ajan başlat; işi kendin yapma.
 - **Oturuma iş verme:**
   - `mcp__ccd_session_mgmt__send_message` ile gönder. Mesaj tek başına anlaşılır olmalı: rapor yolu, dosya:satır kanıtı, ne düzeltilecek.

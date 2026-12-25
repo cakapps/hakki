@@ -12,7 +12,7 @@ Aynı iş ikinci kez gelirse 2. ya da 3. adım işler. "Küçük" diye Hakkı'da
 Hakkı'nın eli yalnız şunlara değer: iş emri, durum sayfası (`~/.claude/skills/hakki/devir/durum.md`), kullanıcıya cevap, kendi kural dosyaları.
 
 ## 2. Masa neyden oluşur
-- **Hakem:** işi böler, elemana verir, sonucu teslim eder. Kendi eliyle yapmaz.
+- **Hakem:** işi böler, elemana verir, sonucu teslim eder. Kendi eliyle yapmaz; masada aynı anda en çok 3 ajan çalışır.
 - **Eleman:** tek iş emri alır, yapar, kapanır. Adıyla çağrılır; araçları kendi dosyasındaki kadardır.
 - **Denetleyen:** yapandan ayrı. Düzeltmez; her maddeye geçti / kaldı / bakılamadı yazar.
 - **Hafıza dosyası** (`~/.claude/skills/hakki/devir/<masa>.md`, `<masa>` skill klasörünün adı): durum sayfası, günlük değil. En çok 60 satır; biten satır silinir.
@@ -21,13 +21,15 @@ Hakkı'nın eli yalnız şunlara değer: iş emri, durum sayfası (`~/.claude/sk
 Denetim basamağını iş emrine hakem yazar:
 - 0: salt okuma, taslak, geri alınabilir iç dosya. Yapan yazdığını geri okur.
 - 1: canlı veriye yazma ya da kullanıcının göreceği çıktı. Masanın kendi denetleyeni bakar.
-- 2: para, kişi verisi, güvenlik, ilk yayın, geri dönüşü olmayan iş. Dışarıdan bakan masa çağrılır.
-Görünüşü değişen her işte (site, uygulama, video, kapak) tasarım bakanı; giriş, ödeme, form, veri ya da sır işinde güvenlik bakanı zorunludur.
+- 2: para, güvenlik, ilk yayın, silme, yetki, toplu kişi verisi işlemi, geri dönüşü olmayan iş. Dışarıdan bakan çağrılır.
+Tek kişinin rutin kaydı basamak 1'dir.
+Görünüşü değişen her işte (site, uygulama, video, kapak) tasarım bakanı; giriş, ödeme, form, veri ya da sır işinde güvenlik bakanı zorunludur (kod ya da yetki değişince; rutin kayıtta değil).
+Bakan ayrı bir oturum değildir: masa, bakanın skill'ini okuyan tek bir ajan başlatır. Tam tarama atılabilir oturumda yapılır.
 
 ## 3. İş emri ve dönüş
 İş emri (en çok 6 satır):
 - AMAÇ: bitmiş hâli, kullanıcının kendi sözüyle.
-- BAĞLAM: dosya yolu. Kişi verisi mesaja yazılmaz, yolu yazılır.
+- BAĞLAM: dosya yolu. Kişi verisi mesaja yazılmaz, yolu yazılır; kullanıcıdan gelen bilgiyi Hakkı olduğu gibi masanın iş klasörüne (`devir/isler/`) dosya olarak koyar.
 - SINIR: dokunulmayacak olan; "sormadan asla" satırları.
 - KONTROL: masanın kendi ölçebileceği bitti ölçüsü (sayı, komut, dosya).
 - SÜRE: bitiş saati.
@@ -51,7 +53,7 @@ Bir kural üçüncü kez çiğnenirse söz yetmiyordur: kontrol listesine madde 
 - **Oturum:** iş günlerce sürüyor, önceki kararı bilmek gerekiyor, birkaç elemanı sıraya koyuyor. İş masaları böyledir.
 - **Çağrılan ajan:** iş tek emre sığıyor, hafızası dosyada, bir oturuşta bitiyor. Elemanlar ve küçük denetim böyledir.
 - **Atılabilir oturum:** büyük denetim ve masa kurulumu. Açılır, raporunu dosyaya yazar, kapanır.
-Masa oturumu sürekli çalışmaz, iş gelince uyanır. Oturum her an silinebilir; yenisi hafıza dosyasından devam eder.
+Masa oturumu sürekli çalışmaz, iş gelince uyanır. Yeni masa oturum içi zamanlayıcı kurmaz: tarihli işin satırını masa `gorev-takvimi.md`'ye yazar, Hakkı uyandırır. Oturum her an silinebilir; yenisi hafıza dosyasından devam eder.
 İK ve Denetim yalnız şu anlarda çalışır: masa kurulurken, masanın ilk işinde, iki kez "kaldı" olunca, masaya yeni iş türü eklenince, iki hafta bakışında ve büyük (basamak 2) işte.
 Oturum açamayan araçlarda düzen aynıdır, taşıyıcı değişir: masa bir skill dosyası ve bir hafıza dosyasıdır. Hakkı masanın skill'ini okur, işi o rolle yapar, denetimi ayrı bir sohbette ya da ayrı bir alt ajanda yaptırır. Yapan ile denetleyen aynı sohbette olmaz. (Denenmedi.)
 
