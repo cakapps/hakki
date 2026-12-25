@@ -23,7 +23,13 @@
 
 ## 先认识你
 
-首次打开时，Hakkı 会逐个问最多六个简短问题（都可跳过）。之后它按你的回答提议现成的工作台（没有合适的就新建），经你同意才建立，一个一个来。跳过则只有 Hakkı、招聘和审计三个角色。文件默认放在 `~/Hakki-isler`。已安装过的用户：更新命令见 [README](README.md)。
+首次打开时，Hakkı 会逐个问最多六个简短问题（都可跳过）。固定角色有三个：Hakkı、招募、审计。招募按你的回答提议现成的工作台（没有合适的就新建）：先 2-3 个，需要更多就全部提议，逐个建立。未经你同意不建立；前一个完成第一项任务后才建下一个。跳过问题或说“以后再说”，就只有这三个角色。回答保存在 `~/.claude/skills/hakki/profil.md`，文件放在 `~/Hakki-isler`。
+
+已安装过的用户：先运行下面的安装命令，再在仓库目录中运行下面这条。它只替换 `SKILL.md`，旧文件保存为 `SKILL.md.yedek`：
+
+```bash
+for f in skills/*/SKILL.md; do d=~/.claude/skills/${f#skills/}; [ -f "$d" ] && cp -n "$d" "$d.yedek"; cp "$f" "$d"; done
+```
 
 ## 班底：谁做什么
 
@@ -103,7 +109,7 @@ skill 文件、代理和页面都是土耳其语写的，只有 README 做了翻
 | 文件夹 | 内容 |
 |---|---|
 | `skills/hakki/` | CEO skill、通用的"卡住时怎么办"流程、`duzeltmeler.py`（从会话记录里收集你自己写的消息；不用模型，不联网） |
-| `skills/*-masasi/`, `skills/urun-masalari/` | 工作台：安全、设计、法务、审计、YouTube、Instagram、招募与代码库、寻找客户、营销与游戏 |
+| `skills/*-masasi/`, `skills/urun-masalari/` | 工作台：软件、教育、公益、财务、安全、设计、法务、审计、YouTube、Instagram、招募与代码库、寻找客户、营销与游戏 |
 | `agents/` | 来源核查员、用户测试员、视频制作与评审、内容写手、风格顾问、Kamil Jr.、客户查找与回复写手、分发核对员、面板维护员、上传员 |
 | `sablonlar/` | 空白记录和评分表模板、审计标准、"上线"规则示例 |
 | `sayfalar/` | 本地 HTML 办公室页面（示例数据） |

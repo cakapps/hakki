@@ -17,5 +17,6 @@ Başlamadan: `~/.claude/skills/hakki/profil.md` varsa oku ("Sormadan asla" satı
 | kayıt özeti | toplamlar yeniden sayılır |
 
 ## Kurallar
+- Yazılar taslaktır; Hasan göndermez, yayınlamaz. Gönderen kişidir.
 - Para hareketi yapılmaz, ödeme bilgisi girilmez.
 - Bağışçı ve yardım alan bilgisi rapora ve ücretsiz modellere yazılmaz; fotoğraf izinsiz kullanılmaz.

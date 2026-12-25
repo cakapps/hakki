@@ -23,7 +23,13 @@ Ahorrar tokens es el terreno de Hakkı. Estas reglas están escritas en su skill
 
 ## Primero te conoce
 
-La primera vez, Hakkı hace hasta seis preguntas cortas, una a una y todas omitibles. Después propone las mesas ya preparadas que encajan (o crea una nueva) y las monta una a una solo con tu aprobación. Si las omites, solo quedan Hakkı, Contratación y Auditoría. Los archivos van en `~/Hakki-isler`. Si ya lo tenías instalado, el comando de actualización está en el [README](README.md).
+La primera vez, Hakkı hace hasta seis preguntas cortas, una a una y todas omitibles. Hay tres roles fijos: Hakkı, Contratación y Auditoría. Contratación propone las mesas preparadas que encajan (o crea una nueva): primero 2-3 y, si necesitas más, todas, una a una. Nada sin tu aprobación; la siguiente espera al primer encargo de la anterior. Si omites las preguntas o dices «luego», solo quedan los tres roles fijos. Las respuestas están en `~/.claude/skills/hakki/profil.md` y los archivos en `~/Hakki-isler`.
+
+Si ya lo tenías instalado: ejecuta primero los comandos de instalación de abajo y luego este dentro del repositorio. Solo sustituye los `SKILL.md` y guarda los antiguos como `SKILL.md.yedek`:
+
+```bash
+for f in skills/*/SKILL.md; do d=~/.claude/skills/${f#skills/}; [ -f "$d" ] && cp -n "$d" "$d.yedek"; cp "$f" "$d"; done
+```
 
 ## La plantilla: quién hace qué
 
@@ -103,7 +109,7 @@ Los archivos de skills, los agentes y las páginas están en turco. Solo se han 
 | Carpeta | Contenido |
 |---|---|
 | `skills/hakki/` | El skill del CEO, la rutina común para cuando algo se atasca, `duzeltmeler.py` (recoge tus propios mensajes de las transcripciones; sin modelo y sin red) |
-| `skills/*-masasi/`, `skills/urun-masalari/` | Mesas: seguridad, diseño, legal, auditoría, YouTube, Instagram, contratación y repositorios, búsqueda de clientes, marketing y juegos |
+| `skills/*-masasi/`, `skills/urun-masalari/` | Mesas: software, educación, ayuda, finanzas, seguridad, diseño, legal, auditoría, YouTube, Instagram, contratación y repositorios, búsqueda de clientes, marketing y juegos |
 | `agents/` | Verificador de fuentes, probador de usuario, productor y crítico de vídeo, redactor, asesor de estilo, Kamil Jr., buscador de clientes y redactor de respuestas, verificador de distribución, operador del panel, cargador |
 | `sablonlar/` | Plantillas vacías de registro y puntuación, estándares de auditoría, ejemplo de regla "a producción" |
 | `sayfalar/` | Páginas HTML locales de la oficina, con datos de ejemplo |

@@ -2,7 +2,7 @@
 Biçim: ajan — yer — iş — kullanan masa — model — işe alınma (tarih, arşiv/yeni).
 
 ## Masalar
-| Masa | Hakem | Hazır/yeni | Kurulma | Son iş | Durum (kurulu/kapalı) |
+| Masa | Hakem | Hazır/yeni | Kurulma | Son iş | Durum (kurulu/sırada/kapalı) |
 |---|---|---|---|---|---|
 
 ## Aktif

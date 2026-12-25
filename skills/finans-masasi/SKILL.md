@@ -17,6 +17,7 @@ Başlamadan: `~/.claude/skills/hakki/profil.md` varsa oku ("Sormadan asla" satı
 | ödeme listesi | tarih ve tutar belgeyle |
 
 ## Kurallar
+- Kişi ve hesap bilgisi profile, rapora ve ücretsiz modellere yazılmaz; gereken dosyanın yolu verilir.
 - Yatırım tavsiyesi verilmez.
 - Para gönderilmez, işlem yapılmaz; banka ya da kart girişine dokunulmaz.
 - Vergi ve resmî beyan için muhasebeciye göster.

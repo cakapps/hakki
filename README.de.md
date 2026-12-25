@@ -23,7 +23,13 @@ Tokens sparen ist Hakkıs Heimspiel. Diese Regeln stehen in seinem Skill:
 
 ## Zuerst lernt er dich kennen
 
-Beim ersten Start stellt Hakkı bis zu sechs kurze Fragen, einzeln und alle überspringbar. Danach schlägt er die passenden fertigen Tische vor (oder legt einen neuen an) und richtet sie nur mit deiner Zustimmung nacheinander ein. Überspringst du die Fragen, gibt es nur Hakkı, Personal und Prüfung. Dateien liegen in `~/Hakki-isler`. Bestehende Installation: der Aktualisierungsbefehl steht im [README](README.md).
+Beim ersten Start stellt Hakkı bis zu sechs kurze Fragen, einzeln und alle überspringbar. Feste Rollen sind Hakkı, Personal und Prüfung. Personal schlägt die passenden fertigen Tische vor (oder legt einen neuen an): erst 2-3, bei mehr Bedarf alle, nacheinander. Nichts ohne deine Zustimmung; der nächste Tisch wartet auf den ersten Auftrag des vorigen. Überspringst du die Fragen oder sagst „später“, gibt es nur die drei festen Rollen. Die Antworten liegen in `~/.claude/skills/hakki/profil.md`, Dateien in `~/Hakki-isler`.
+
+Bestehende Installation: erst die Installationsbefehle unten, dann im Repository diesen ausführen. Er ersetzt nur die `SKILL.md`-Dateien und sichert die alten als `SKILL.md.yedek`:
+
+```bash
+for f in skills/*/SKILL.md; do d=~/.claude/skills/${f#skills/}; [ -f "$d" ] && cp -n "$d" "$d.yedek"; cp "$f" "$d"; done
+```
 
 ## Die Mannschaft: wer macht was
 
@@ -103,7 +109,7 @@ Skill-Dateien, Agenten und Seiten sind auf Türkisch. Übersetzt sind nur die RE
 | Ordner | Inhalt |
 |---|---|
 | `skills/hakki/` | Der CEO-Skill, der gemeinsame Ablauf für „wenn es hakt", `duzeltmeler.py` (sammelt deine eigenen Nachrichten aus den Sitzungsprotokollen; ohne Modell, ohne Netz) |
-| `skills/*-masasi/`, `skills/urun-masalari/` | Tische: Sicherheit, Design, Recht, Audit, YouTube, Instagram, Personal und Repos, Kundensuche, Marketing und Spiele |
+| `skills/*-masasi/`, `skills/urun-masalari/` | Tische: Software, Bildung, Hilfe, Finanzen, Sicherheit, Design, Recht, Audit, YouTube, Instagram, Personal und Repos, Kundensuche, Marketing und Spiele |
 | `agents/` | Quellenprüfer, Nutzertester, Videoproduzent und -kritiker, Texter, Stilberater, Kamil Jr., Kundensucher und Antwortschreiber, Verteilungsprüfer, Panel-Betreuer, Uploader |
 | `sablonlar/` | Leere Vorlagen für Protokolle und Bewertungen, Auditstandards, Beispielregel „live schalten" |
 | `sayfalar/` | Lokale HTML-Büroseiten mit Beispieldaten |

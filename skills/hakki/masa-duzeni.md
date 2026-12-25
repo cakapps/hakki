@@ -9,7 +9,7 @@ Her işin bir masası var. Hakkı masasız iş başlatmaz; işi kendi yapmaz.
 4. Hiçbiri değilse tek kısa soru: "Bu iş kimin?"
 Tek seferlik küçük iş: en yakın masaya yine iş emriyle gider, hakem "tek seferlik" diye not düşer.
 Aynı iş ikinci kez gelirse 2. ya da 3. adım işler. "Küçük" diye Hakkı'da kalan iş olmaz.
-Hakkı'nın eli yalnız şunlara değer: iş emri, durum sayfası, kullanıcıya cevap, kendi kural dosyaları.
+Hakkı'nın eli yalnız şunlara değer: iş emri, durum sayfası (`~/.claude/skills/hakki/devir/durum.md`), kullanıcıya cevap, kendi kural dosyaları.
 
 ## 2. Masa neyden oluşur
 - **Hakem:** işi böler, elemana verir, sonucu teslim eder. Kendi eliyle yapmaz.
@@ -57,7 +57,7 @@ Oturum açamayan araçlarda düzen aynıdır, taşıyıcı değişir: masa bir s
 
 ## 6. En hafif hâl
 Tek işi olan için: bir masa, bir hafıza dosyası, iş emri. İK ve Denetim yalnız kurulumda ve ilk işte çalışır.
-Tanışmada söylenen ihtiyaçların masaları sırayla açılır; öncekinin ilk işi bitmeden sıradaki açılmaz. Sonradan çıkan iş için masa, aynı tür iş iki kez sahipsiz kalınca açılır.
+Tanışmada söylenen ihtiyaçların masaları sırayla açılır; öncekinin ilk işi bitmeden sıradaki açılmaz. Sonradan çıkan iş için bölüm 1 işler.
 Basamak 0 işte denetleyen yoktur. Düzen işi yavaşlatıyorsa önce basamak düşürülür, masa kapatılmaz.
 
 ## 7. Haftalık tek bakış (5 sayı)

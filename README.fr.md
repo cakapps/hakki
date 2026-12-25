@@ -23,7 +23,13 @@ Vous demandez le travail une seule fois. Hakkı décide quel bureau, quelle sess
 
 ## D'abord, il fait connaissance
 
-Au premier lancement, Hakkı pose jusqu'à six courtes questions, une à une, toutes facultatives. Il propose ensuite les bureaux prêts qui conviennent (ou en crée un) et les met en place un par un, seulement avec votre accord. Si vous les passez, il ne reste que Hakkı, Recrutement et Audit. Les fichiers vont dans `~/Hakki-isler`. Installation existante : la commande de mise à jour est dans le [README](README.md).
+Au premier lancement, Hakkı pose jusqu'à six courtes questions, une à une, toutes facultatives. Trois rôles sont fixes : Hakkı, Recrutement et Audit. Recrutement propose les bureaux prêts qui conviennent (ou en crée un) : d'abord 2-3, puis tous s'il en faut plus, un par un. Rien sans votre accord ; le suivant attend la première tâche du précédent. Si vous passez les questions ou dites « plus tard », il ne reste que les trois rôles fixes. Les réponses sont dans `~/.claude/skills/hakki/profil.md`, les fichiers dans `~/Hakki-isler`.
+
+Installation existante : lancez d'abord les commandes d'installation ci-dessous, puis celle-ci dans le dépôt. Elle ne remplace que les `SKILL.md` et garde les anciens en `SKILL.md.yedek` :
+
+```bash
+for f in skills/*/SKILL.md; do d=~/.claude/skills/${f#skills/}; [ -f "$d" ] && cp -n "$d" "$d.yedek"; cp "$f" "$d"; done
+```
 
 ## L'équipe : qui fait quoi
 
@@ -103,7 +109,7 @@ Les fichiers de skills, les agents et les pages sont en turc. Seuls les README s
 | Dossier | Contenu |
 |---|---|
 | `skills/hakki/` | Le skill du PDG, la routine commune « quand ça bloque », `duzeltmeler.py` (rassemble vos propres messages à partir des transcriptions ; sans modèle ni réseau) |
-| `skills/*-masasi/`, `skills/urun-masalari/` | Bureaux : sécurité, design, juridique, audit, YouTube, Instagram, recrutement et dépôts, recherche de clients, marketing et jeux |
+| `skills/*-masasi/`, `skills/urun-masalari/` | Bureaux : logiciel, éducation, entraide, finances, sécurité, design, juridique, audit, YouTube, Instagram, recrutement et dépôts, recherche de clients, marketing et jeux |
 | `agents/` | Vérificateur de sources, testeur utilisateur, producteur et critique vidéo, rédacteur, conseiller de style, Kamil Jr., chercheur de clients et rédacteur de réponses, vérificateur de distribution, opérateur du panneau, téléverseur |
 | `sablonlar/` | Modèles vides de journaux et de notes, standards d'audit, exemple de règle « mise en production » |
 | `sayfalar/` | Pages HTML locales du bureau, avec des données d'exemple |

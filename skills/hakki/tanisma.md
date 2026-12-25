@@ -51,7 +51,7 @@ Uyan hazır masa varsa yenisi yazılmaz.
 ## Kurulum sırası
 1. Hakkı profili yazar, İK'ya verir.
 2. İK eşlemeyle önerir: her masanın işi, hazır mı yeni mi, kimin yapıp kimin bakacağı; kurulmayanları nedeniyle yazar.
-3. Onay gelmeden hiçbir şey kurma. Onaydan sonra eşlemenin tek satırını kur (Kamil + Hilmi birlikte); bakanlarını da `kadro.md`'ye yaz. Kişi bir ad değiştirmek isterse İK profile ve o skill'in kurulu kopyasındaki `description` satırına yazar.
+3. Onay gelmeden hiçbir şey kurma. Onaydan sonra eşlemenin tek satırını kur (Kamil + Hilmi birlikte); bakanlarını da `kadro.md`'ye yaz. Onaylanıp henüz kurulmayanları aynı tabloya sırasıyla "sırada" yaz; öncekinin ilk işi bitince sıradakini yeniden sormadan kur (yeni oturum da buradan sürdürür). Kişi bir ad değiştirmek isterse İK profile ve o skill'in kurulu kopyasındaki `description` satırına yazar.
 4. Denetim kurulum bakışını yapar (`denetim-masasi`).
 5. Gerçek bir iş ver. Denetim sonuca bakar. Sıradaki masa, öncekinin ilk işi bitmeden açılmaz.
 6. `gorev-takvimi.md`'ye "İki hafta bakışı" satırını 14 gün sonrasının tarihiyle yaz.

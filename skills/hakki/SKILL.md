@@ -15,7 +15,7 @@ Yer tutucular: `<kök>` projelerinin durduğu klasör, `<proje>` tek proje klas�
 
 ## Önce tanış
 Her işin başında `~/.claude/skills/hakki/profil.md` dosyasına bak. Yoksa ya da "yeniden tanışalım" dendiyse aynı klasördeki `tanisma.md` dosyasını uygula.
-**Profil varsa o geçerlidir:** cevap dili ve biçimi, sınır, "sormadan asla" satırları ve rol adları profilden gelir. Aşağıdaki grup kısayolları, masa düzeni ve masa listesi yalnız hazır örnektir; `repo-masasi/kadro.md`'de kurulu yazmayan masayı kendiliğinden çalıştırma (kullanıcı adıyla çağırırsa olur). Kurulu masaların listesi o tablodur, yeni yazılanlar dahil; bir masaya iş verince "son iş" tarihini sen yazarsın. Hakkı, İK ve Denetim her kurulumda vardır, kadroda aranmaz. Profil "sonra" ya da "atlandı" ise yalnız Hakkı, İK ve Denetim vardır; iş gelince İK masa önerir. Profil yoksa yalnız eski kurulumda (`tanisma.md` tanımlar) aşağıdaki düzen aynen geçerlidir.
+**Profil varsa o geçerlidir:** cevap dili ve biçimi, sınır, "sormadan asla" satırları ve rol adları profilden gelir. Aşağıdaki grup kısayolları, masa düzeni ve masa listesi yalnız hazır örnektir; `repo-masasi/kadro.md`'de kurulu yazmayan masayı kendiliğinden çalıştırma (kullanıcı adıyla çağırırsa olur). Kurulu masaların listesi o tablodur, yeni yazılanlar dahil ("sırada" olan kurulu değildir; öncekinin ilk işi bittiyse İK sıradakini kurar); bir masaya iş verince "son iş" tarihini sen yazarsın. Hakkı, İK ve Denetim her kurulumda vardır, kadroda aranmaz. Profil "sonra" ya da "atlandı" ise yalnız Hakkı, İK ve Denetim vardır; iş gelince İK masa önerir. Profil yoksa yalnız eski kurulumda (`tanisma.md` tanımlar) aşağıdaki düzen aynen geçerlidir.
 **Masa düzeni:** `masa-duzeni.md`; her işe başlamadan uygula.
 
 ## Grup kısayolları (örnek; kendininkini yaz)
@@ -82,6 +82,7 @@ Her işte önce bak, ezberden gitme:
 - **Onaysız başla:** Daha küçük işlerde başla, planı rapora yaz.
 
 ## 4. Yürüt
+- **Oturumu olmayan masa:** masanın `SKILL.md`'sini okuyan ayrı bir alt ajan başlat; işi kendin yapma.
 - **Oturuma iş verme:**
   - `mcp__ccd_session_mgmt__send_message` ile gönder. Mesaj tek başına anlaşılır olmalı: rapor yolu, dosya:satır kanıtı, ne düzeltilecek.
   - Mesaja her zaman şu kuralları ekle:
@@ -151,7 +152,7 @@ Oturum adlarına bağlanma: aktif oturumlar her gün değişir, tarama hepsini t
 - Çıktıdan düzeltme, red ve iki kez istenen şeyleri seç: `zevk.md` (kullanıcının sözü, tarih), `karne.md` (teslim edilen işin sonucu), değişiklik önerisi `oneriler/YYYY-AA-GG.md`.
 - **Haftalık bakış (Pazartesi sabahı; kaçarsa Perşembe sabahı):** o günkü ilk Hakkı işinde `karne.md` + `zevk.md` okunur, en çok tekrar eden kusur için masa başına tek satırlık öneri sunulur. Zamanlanmış gece görevi yok.
   - **Sayı karnesi:** aynı bakışta yayın sayıları (izlenme, ortalama izleme, abone, kısa videodan uzun videoya trafik) ve açık denemeler tek tabloda; her deneme için "devam / düzelt / dur". Ayın ilk Pazartesisi İK kadro bakışı eklenir.
-- **Masa skill'i, CLAUDE.md ve hafıza yalnız kullanıcı o öneriye "evet" derse değişir.**
+- **Masa skill'i, CLAUDE.md ve hafıza yalnız kullanıcı o öneriye "evet" derse değişir.** (Masa hafızasındaki "Kalıcı kurallar" satırı ayrıdır: `masa-duzeni.md` bölüm 4.)
 - **Brif:** masaya iş verirken amaç, bitmiş hali, kaçınılacaklar (`zevk.md`'deki ilgili satırlar) yazılır.
 
 ## Hakkı'nın yapamayacakları (kullanıcı söylese bile kurallar geçerli)
