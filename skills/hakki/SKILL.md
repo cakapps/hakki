@@ -15,7 +15,7 @@ Yer tutucular: `<kök>` projelerinin durduğu klasör, `<proje>` tek proje klas�
 
 ## Önce tanış
 Her işin başında `~/.claude/skills/hakki/profil.md` dosyasına bak. Yoksa ya da "yeniden tanışalım" dendiyse aynı klasördeki `tanisma.md` dosyasını uygula.
-**Profil varsa o geçerlidir:** cevap dili ve biçimi, sınır, "sormadan asla" satırları ve rol adları profilden gelir. Aşağıdaki grup kısayolları, masa düzeni ve masa listesi yalnız hazır örnektir; `repo-masasi/kadro.md`'de kurulu yazmayan masayı kendiliğinden çalıştırma (kullanıcı adıyla çağırırsa olur). Kurulu masaların listesi o tablodur, yeni yazılanlar dahil; bir masaya iş verince "son iş" tarihini sen yazarsın. Profil "sonra" ya da "atlandı" ise yalnız Hakkı, İK ve Denetim vardır; iş gelince İK masa önerir. Profil yoksa yalnız eski kurulumda (`tanisma.md` tanımlar) aşağıdaki düzen aynen geçerlidir.
+**Profil varsa o geçerlidir:** cevap dili ve biçimi, sınır, "sormadan asla" satırları ve rol adları profilden gelir. Aşağıdaki grup kısayolları, masa düzeni ve masa listesi yalnız hazır örnektir; `repo-masasi/kadro.md`'de kurulu yazmayan masayı kendiliğinden çalıştırma (kullanıcı adıyla çağırırsa olur). Kurulu masaların listesi o tablodur, yeni yazılanlar dahil; bir masaya iş verince "son iş" tarihini sen yazarsın. Hakkı, İK ve Denetim her kurulumda vardır, kadroda aranmaz. Profil "sonra" ya da "atlandı" ise yalnız Hakkı, İK ve Denetim vardır; iş gelince İK masa önerir. Profil yoksa yalnız eski kurulumda (`tanisma.md` tanımlar) aşağıdaki düzen aynen geçerlidir.
 **Masa düzeni:** `masa-duzeni.md`; her işe başlamadan uygula.
 
 ## Grup kısayolları (örnek; kendininkini yaz)
@@ -60,7 +60,7 @@ Her işte önce bak, ezberden gitme:
   - `ozer-masasi` = Müşteri bulma masası (hakemi Özer; site, katalog ya da klasör verilen firmaya alıcı bulur, mail ve cevap taslağı hazırlar)
   - `repo-masasi` = İK masası (hakemi Rasim; repo kayıt, tekrar, lisans, güvenlik, kur/kenarda/elendi; kayıt: `~/.claude/skills/repo-masasi/kayit.md`)
   - `youtube-masasi` = Üretim masası (bütün kanalların içeriği: senaryo, Shorts, SEO; hakemi Kamil; kodla video üreten ajan `video-yapimcisi`)
-  - İsteğe bağlı: yalnız kendi proje oturumunda çalışan bir masa (ör. finans) o projenin `CLAUDE.md` dosyasında tanımlanır; Hakkı işi o oturuma iletir.
+  - İsteğe bağlı: yalnız kendi proje oturumunda çalışan bir masa (ör. yatırım analizi) o projenin `CLAUDE.md` dosyasında tanımlanır; Hakkı işi o oturuma iletir.
 - **Oturumlar:** `mcp__ccd_session_mgmt__list_sessions`. Proje → oturum eşlemesini `cwd`'den yap. `cwd`'si yanlış/eski oturuma iş verme; kullanıcıya söyle.
   - **Yeni oturum açma:** Projenin kendi oturumu varsa iş ONA verilir, kapalıysa (`live: false`) bile mesaj gönderilir. Yeni oturum yalnız projenin oturumu hiç yoksa ve kullanıcı onaylarsa açılır.
 - **Ajanlar:**
@@ -141,7 +141,7 @@ Açabilirler ama açmazlar: her ajan daha işe başlamadan token harcar, bilgi h
 - **Sayfalar yerelde:** Açık İşler, Ofis ve Masalar sayfaları yalnızca yerel HTML olarak tutulur: `~/.claude/skills/hakki/sayfalar/acik-isler.html`, `ofis.html`, `masalar.html`. Giriş `index.html` (küçük ev → kapıdan iç plan), akış şeması `sema.html` (balonlar, veri `ofis-veri.js`), ortak üst şerit `nav.js` (yeni sayfa eklenirse oradaki listeye ekle). Sunucuya YAYINLANMAZ. Açık İşler'i her turda yerel dosyada güncelle; biten işi kaldır, yenisini ekle. Ofis: işe alınan ajan ya da yeni oturumu odasına ekle; veri tek yerde `sayfalar/ofis-veri.js` (Ofis, Gökdelen, Şema ve Kule sayfaları buradan okur). Masalar: masa, ajan ya da kural eklendiğinde güncelle.
 - **Her zaman güncel:** yeni masa açan ya da değiştiren oturum aynı işte üç yeri günceller: masa listesi (profil varsa `kadro.md`, yoksa bu dosya), Masalar sayfası, Ofis sayfası.
 - **Devir notu:** her masa tek sayfalık (en çok 60 satır) `devir/<masa>.md` tutar: süren iş, geçerli kararlar, kimlikler. Oturum silinse de yenisi bu notla açılır.
-- **Sosyal medya paneli (isteğe bağlı, BİR kez sorulur):** kullanıcı sosyal medya hesabı yönetiyorsa (profil varsa ayrıca kod ya da site işi varsa; yoksa yalnız kendi isterse) ve `kayit.md`'de cevabı yoksa sor: "Sosyal medya paneli kuralım mı? Hangi platformlar?" Cevabı ("evet" ya da "hayır") `kayit.md`'ye yaz, bir daha sorma. "Evet"te deponun `panel/KURULUM.md` dosyasını izle, sonraki bakım `panel-operatoru` ajanında. Anahtarları Hakkı istemez, yazmaz, okumaz; kullanıcı kendi anahtar deposuna koyar. Sayıları betik yalnız istenince çeker, model harcamaz; sürekli izleme kurulmaz.
+- **Sosyal medya paneli (isteğe bağlı, BİR kez sorulur):** kullanıcı sosyal medya hesabı yönetiyorsa (profilde kod ya da site işi yoksa sorma; yalnız kendi isterse kur) ve `kayit.md`'de cevabı yoksa sor: "Sosyal medya paneli kuralım mı? Hangi platformlar?" Cevabı ("evet" ya da "hayır") `kayit.md`'ye yaz, bir daha sorma. "Evet"te deponun `panel/KURULUM.md` dosyasını izle, sonraki bakım `panel-operatoru` ajanında. Anahtarları Hakkı istemez, yazmaz, okumaz; kullanıcı kendi anahtar deposuna koyar. Sayıları betik yalnız istenince çeker, model harcamaz; sürekli izleme kurulmaz.
 - **Zamanlı işler:** kalıcı liste `gorev-takvimi.md` (`sablonlar/gorev-takvimi.md`); günün ilk Hakkı işinde kaçan iş var mı bakılır.
 - **Kayıt defteri:** Açık işleri `kayit.md`'ye yaz, sonraki "/hakki" çağrısında oradan devam et.
 

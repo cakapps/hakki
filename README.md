@@ -23,7 +23,7 @@ Saving tokens is Hakkı's home turf. These rules are written into its skill:
 
 ## First it gets to know you
 
-On first run Hakkı asks six short questions, one at a time, all skippable: what you do, what eats your time, what you want to hand off, what it must never do without asking, your limit, and how you want answers. With your permission it looks only at the names of your project folders.
+On first run Hakkı asks up to six short questions, one at a time, all skippable: what you do, what eats your time, what you want to hand off, what it must never do without asking, your limit, and how you want answers. With your permission it looks only at the names of your project folders.
 
 Every setup has three fixed roles: Hakkı (hands out work), Hiring (builds the roster) and Audit (checks). Hiring brings in the ready desk that matches your answer (you said video: Kamil produces, Lale checks the look, Hilmi publishes; you said code: Kerem writes it, Lale checks the look, Sina the security) and writes a new one only if none fits. It starts with 2-3 work desks; if you need more, it proposes them all and sets them up one by one. Nothing is set up without your approval, and the next desk waits for the previous one's first job. Two weeks later it proposes closing unused desks or opening missing ones. Say “yeniden tanışalım” (“let's get acquainted again”) to redo the questions. If you skip them or say “later”, only those three roles run. Unless you say otherwise, files live in `~/Hakki-isler`.
 

@@ -23,7 +23,7 @@ Ahorrar tokens es el terreno de Hakkı. Estas reglas están escritas en su skill
 
 ## Primero te conoce
 
-La primera vez, Hakkı hace seis preguntas cortas, una a una y todas omitibles. Después propone las mesas ya preparadas que encajan (o crea una nueva) y las monta una a una solo con tu aprobación. Si las omites, solo quedan Hakkı, Contratación y Auditoría. Los archivos van en `~/Hakki-isler`. Si ya lo tenías instalado, el comando de actualización está en el [README](README.md).
+La primera vez, Hakkı hace hasta seis preguntas cortas, una a una y todas omitibles. Después propone las mesas ya preparadas que encajan (o crea una nueva) y las monta una a una solo con tu aprobación. Si las omites, solo quedan Hakkı, Contratación y Auditoría. Los archivos van en `~/Hakki-isler`. Si ya lo tenías instalado, el comando de actualización está en el [README](README.md).
 
 ## La plantilla: quién hace qué
 

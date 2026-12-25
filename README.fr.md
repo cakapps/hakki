@@ -23,7 +23,7 @@ Vous demandez le travail une seule fois. Hakkı décide quel bureau, quelle sess
 
 ## D'abord, il fait connaissance
 
-Au premier lancement, Hakkı pose six courtes questions, une à une, toutes facultatives. Il propose ensuite les bureaux prêts qui conviennent (ou en crée un) et les met en place un par un, seulement avec votre accord. Si vous les passez, il ne reste que Hakkı, Recrutement et Audit. Les fichiers vont dans `~/Hakki-isler`. Installation existante : la commande de mise à jour est dans le [README](README.md).
+Au premier lancement, Hakkı pose jusqu'à six courtes questions, une à une, toutes facultatives. Il propose ensuite les bureaux prêts qui conviennent (ou en crée un) et les met en place un par un, seulement avec votre accord. Si vous les passez, il ne reste que Hakkı, Recrutement et Audit. Les fichiers vont dans `~/Hakki-isler`. Installation existante : la commande de mise à jour est dans le [README](README.md).
 
 ## L'équipe : qui fait quoi
 

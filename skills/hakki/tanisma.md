@@ -17,7 +17,7 @@ Her şeyi (selam, soru, seçenek, öneri) kişinin dilinde yaz; günlük sözle 
 2. En çok vaktini ne alıyor? a) yazışma b) tanıtım ve paylaşım c) evrak, hesap, kayıt
 3. Neyi bana tamamen bırakmak istersin? a) yazıları hazırlamak b) video ve görsel hazırlamak c) takip ve hatırlatma
 4. Neyi sormadan asla yapmayayım? a) mesaj gönderme, paylaşma b) dosya silme c) para harcama
-5. Harcama sınırın var mı? a) hiç ek para çıkmasın b) ayda şu kadar c) sınır yok
+5. (yalnız kod ya da site işi varsa) Harcama sınırın var mı? a) hiç ek para çıkmasın b) ayda şu kadar c) sınır yok
 6. Nasıl cevap vereyim? a) kısa, madde madde b) ayrıntılı c) başka dilde
 
 Başka soru sorma (ad, klasör, panel). Yalnız hangi masanın uyduğu belirsizse tek bir ek soru sor. Verilmeyen cevaba "belirtilmedi" yaz. Sır ya da üçüncü kişi bilgisi yazılırsa profile geçirme ve bunu söyle.

@@ -21,7 +21,7 @@ Tasarruf Hakkı'nın uzmanlık alanı. Skill'inde yazan kurallar şunlar:
 
 ## Önce seni tanır
 
-İlk açılışta Hakkı teker teker altı kısa soru sorar (hepsi atlanabilir): ne iş yapıyorsun, vaktini ne alıyor, neyi devretmek istersin, neyi sormadan yapmasın, sınırın ne, nasıl cevap istersin. İzin verirsen yalnız proje klasörlerinin adlarına bakar.
+İlk açılışta Hakkı teker teker en çok altı kısa soru sorar (hepsi atlanabilir): ne iş yapıyorsun, vaktini ne alıyor, neyi devretmek istersin, neyi sormadan yapmasın, sınırın ne, nasıl cevap istersin. İzin verirsen yalnız proje klasörlerinin adlarına bakar.
 
 Her kurulumda üç sabit rol vardır: Hakkı (dağıtır), İK (kadroyu kurar), Denetim (bakar). İK cevabına uyan hazır masayı getirir (video dedin: Kamil hazırlar, Lale görünüşüne bakar, Hilmi paylaşır; kod dedin: Kerem yazar, Lale görünüşüne, Sina güvenliğine bakar), uyan yoksa yenisini yazar. 2-3 masayla başlar; ihtiyacın çoksa hepsini önerip sırayla kurar. Onaylamadan kurulmaz, her masanın ilk işi bitmeden sıradaki açılmaz. İki hafta sonra kullanılmayanı kapatmayı, eksik olanı açmayı önerir. Anketi atlarsan ya da “sonra” dersen yalnız bu üçü çalışır. Dosyalar aksini söylemedikçe `~/Hakki-isler` altında tutulur. “Yeniden tanışalım” dersen sorular yenilenir.
 

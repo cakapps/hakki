@@ -23,7 +23,7 @@ Tokens sparen ist Hakkıs Heimspiel. Diese Regeln stehen in seinem Skill:
 
 ## Zuerst lernt er dich kennen
 
-Beim ersten Start stellt Hakkı sechs kurze Fragen, einzeln und alle überspringbar. Danach schlägt er die passenden fertigen Tische vor (oder legt einen neuen an) und richtet sie nur mit deiner Zustimmung nacheinander ein. Überspringst du die Fragen, gibt es nur Hakkı, Personal und Prüfung. Dateien liegen in `~/Hakki-isler`. Bestehende Installation: der Aktualisierungsbefehl steht im [README](README.md).
+Beim ersten Start stellt Hakkı bis zu sechs kurze Fragen, einzeln und alle überspringbar. Danach schlägt er die passenden fertigen Tische vor (oder legt einen neuen an) und richtet sie nur mit deiner Zustimmung nacheinander ein. Überspringst du die Fragen, gibt es nur Hakkı, Personal und Prüfung. Dateien liegen in `~/Hakki-isler`. Bestehende Installation: der Aktualisierungsbefehl steht im [README](README.md).
 
 ## Die Mannschaft: wer macht was
 

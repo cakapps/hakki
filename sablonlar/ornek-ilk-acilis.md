@@ -8,8 +8,6 @@
 **Sen:** Video ve görsel.
 **Hakkı:** Neyi sormadan asla yapmayayım? a) mesaj, paylaşım b) dosya silme c) para
 **Sen:** Paylaşım ve para.
-**Hakkı:** Harcama sınırın? a) ek para çıkmasın b) ayda belli tutar c) sınır yok
-**Sen:** Ek para çıkmasın.
 **Hakkı:** Nasıl cevap vereyim? a) kısa b) ayrıntılı c) başka dilde
 **Sen:** Kısa.
 **Hakkı:** Dosyalarını `Hakki-isler` klasöründe tutacağım.
